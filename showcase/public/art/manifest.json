@@ -1,0 +1,263 @@
+{
+  "gameId": "harbor-guild",
+  "artDirection": "Dusk Harbor Miniature Tabletop (original painterly gouache + ink-wash)",
+  "provenance": {
+    "origin": "Original Harbor Guild artwork: seven generated painted card illustrations and eleven Neon-authored vector card illustrations, with raster exports.",
+    "thirdPartyAssets": false,
+    "copyrightedFranchiseArt": false,
+    "generatedDate": "2026-12-09"
+  },
+  "palette": {
+    "harborWaterDeep": "#0F1823",
+    "harborWaterMid": "#162436",
+    "dockTimber": "#2D2520",
+    "lanternAmber": "#E8913A",
+    "beaconTeal": "#2BB6A3",
+    "parchmentCardLight": "#F5EFE6"
+  },
+  "arena": {
+    "aspectRatio": "16/9",
+    "recommendedObjectFit": "cover",
+    "recommendedObjectPosition": "center center",
+    "printIndependent": true,
+    "safeArea": {
+      "quietCentralPlayLane": {
+        "xMinPct": 16,
+        "xMaxPct": 84,
+        "yMinPct": 12,
+        "yMaxPct": 88,
+        "notes": "Low-detail dark twilight water basin sized for overlaid cards, cargo track, and vGPU flow canvas."
+      },
+      "leftDockBandPct": {
+        "xMin": 0,
+        "xMax": 16
+      },
+      "rightDockBandPct": {
+        "xMin": 84,
+        "xMax": 100
+      },
+      "filmCaptionSafeZonePct": {
+        "yMin": 89,
+        "yMax": 100
+      }
+    },
+    "variants": [
+      {
+        "path": "/art/arena-playmat-1920.webp",
+        "width": 1920,
+        "height": 1080,
+        "format": "image/webp",
+        "bytes": 208318
+      },
+      {
+        "path": "/art/arena-playmat-1440.webp",
+        "width": 1440,
+        "height": 810,
+        "format": "image/webp",
+        "bytes": 143348
+      },
+      {
+        "path": "/art/arena-playmat-960.webp",
+        "width": 960,
+        "height": 540,
+        "format": "image/webp",
+        "bytes": 66810
+      },
+      {
+        "path": "/art/arena-playmat-1440.jpg",
+        "width": 1440,
+        "height": 810,
+        "format": "image/jpeg",
+        "bytes": 189886
+      }
+    ]
+  },
+  "cards": {
+    "aspectRatio": "4/3",
+    "width": 640,
+    "height": 480,
+    "pdfLibCompatibleFormat": "image/jpeg",
+    "items": {
+      "tide_ledger": {
+        "title": "Tide Ledger",
+        "archetype": "smuggler",
+        "kind": "engine",
+        "webp": "/art/cards/tide_ledger.webp",
+        "jpg": "/art/cards/tide_ledger.jpg",
+        "webpBytes": 101022,
+        "jpgBytes": 105059,
+        "alt": "Open leather tide ledger with ink wave curves beside a warm brass oil lantern, compass, crimson wax seal, quill, and gold coins on a rain-damp harbor desk"
+      },
+      "bribe_dockmaster": {
+        "title": "Bribe Dockmaster",
+        "archetype": "smuggler",
+        "kind": "action",
+        "webp": "/art/cards/bribe_dockmaster.webp",
+        "jpg": "/art/cards/bribe_dockmaster.jpg",
+        "webpBytes": 87078,
+        "jpgBytes": 91838,
+        "alt": "Gloved hand sliding a velvet pouch spilling gold coins across a wet stone parapet toward a lantern-bearing dockmaster with brass keys"
+      },
+      "night_skiff": {
+        "title": "Night Skiff",
+        "archetype": "smuggler",
+        "kind": "action",
+        "webp": "/art/cards/night_skiff.webp",
+        "jpg": "/art/cards/night_skiff.jpg",
+        "webpBytes": 47888,
+        "jpgBytes": 63624,
+        "alt": "Cloaked smuggler rowing a low wooden skiff packed with crates and burlap sacks through misty dark harbor water by bow lantern light"
+      },
+      "customs_house": {
+        "title": "Customs House",
+        "archetype": "merchant",
+        "kind": "engine",
+        "webp": "/art/cards/customs_house.webp",
+        "jpg": "/art/cards/customs_house.jpg",
+        "webpBytes": 105922,
+        "jpgBytes": 109497,
+        "alt": "Lantern-lit timber and stone harbor customs pavilion housing a tall wrought-brass balance scale weighing spice chests and sealed parcels"
+      },
+      "spice_barge": {
+        "title": "Spice Barge",
+        "archetype": "merchant",
+        "kind": "action",
+        "webp": "/art/cards/spice_barge.webp",
+        "jpg": "/art/cards/spice_barge.jpg",
+        "webpBytes": 105458,
+        "jpgBytes": 109941,
+        "alt": "Cedar merchant cargo barge moored at a twilight stone wharf, piled with saffron and cinnamon sacks, bound chests, and barrels"
+      },
+      "harbor_chain": {
+        "title": "Harbor Chain",
+        "archetype": "dockwarden",
+        "kind": "engine",
+        "webp": "/art/cards/harbor_chain.webp",
+        "jpg": "/art/cards/harbor_chain.jpg",
+        "webpBytes": 81706,
+        "jpgBytes": 89219,
+        "alt": "Twin stone harbor watchtowers with glowing sea-glass teal beacons hoisting a heavy iron boom chain across churning twilight waves"
+      },
+      "patrol_cutter": {
+        "title": "Patrol Cutter",
+        "archetype": "dockwarden",
+        "kind": "action",
+        "webp": "/art/cards/patrol_cutter.webp",
+        "jpg": "/art/cards/patrol_cutter.jpg",
+        "webpBytes": 85608,
+        "jpgBytes": 92487,
+        "alt": "Sharp-prowed dark timber harbor patrol cutter slicing through dusk waves with a bright teal foredeck search lantern and warm cabin light"
+      },
+      "false_manifest": {
+        "title": "False Manifest",
+        "archetype": "smuggler",
+        "kind": "action",
+        "webp": "/art/cards/false_manifest.webp",
+        "jpg": "/art/cards/false_manifest.jpg",
+        "webpBytes": 25956,
+        "jpgBytes": 58004,
+        "alt": "Original twilight harbor illustration for False Manifest"
+      },
+      "fog_signal": {
+        "title": "Fog Signal",
+        "archetype": "smuggler",
+        "kind": "action",
+        "webp": "/art/cards/fog_signal.webp",
+        "jpg": "/art/cards/fog_signal.jpg",
+        "webpBytes": 18272,
+        "jpgBytes": 44046,
+        "alt": "Original twilight harbor illustration for Fog Signal"
+      },
+      "hidden_cove": {
+        "title": "Hidden Cove",
+        "archetype": "smuggler",
+        "kind": "action",
+        "webp": "/art/cards/hidden_cove.webp",
+        "jpg": "/art/cards/hidden_cove.jpg",
+        "webpBytes": 16252,
+        "jpgBytes": 39099,
+        "alt": "Original twilight harbor illustration for Hidden Cove"
+      },
+      "ledger_clerk": {
+        "title": "Ledger Clerk",
+        "archetype": "merchant",
+        "kind": "action",
+        "webp": "/art/cards/ledger_clerk.webp",
+        "jpg": "/art/cards/ledger_clerk.jpg",
+        "webpBytes": 19934,
+        "jpgBytes": 49646,
+        "alt": "Original twilight harbor illustration for Ledger Clerk"
+      },
+      "charter_broker": {
+        "title": "Charter Broker",
+        "archetype": "merchant",
+        "kind": "action",
+        "webp": "/art/cards/charter_broker.webp",
+        "jpg": "/art/cards/charter_broker.jpg",
+        "webpBytes": 16396,
+        "jpgBytes": 39315,
+        "alt": "Original twilight harbor illustration for Charter Broker"
+      },
+      "gilded_crane": {
+        "title": "Gilded Crane",
+        "archetype": "merchant",
+        "kind": "action",
+        "webp": "/art/cards/gilded_crane.webp",
+        "jpg": "/art/cards/gilded_crane.jpg",
+        "webpBytes": 20214,
+        "jpgBytes": 48819,
+        "alt": "Original twilight harbor illustration for Gilded Crane"
+      },
+      "harbor_convoy": {
+        "title": "Harbor Convoy",
+        "archetype": "merchant",
+        "kind": "action",
+        "webp": "/art/cards/harbor_convoy.webp",
+        "jpg": "/art/cards/harbor_convoy.jpg",
+        "webpBytes": 17870,
+        "jpgBytes": 43023,
+        "alt": "Original twilight harbor illustration for Harbor Convoy"
+      },
+      "toll_bell": {
+        "title": "Toll Bell",
+        "archetype": "dockwarden",
+        "kind": "action",
+        "webp": "/art/cards/toll_bell.webp",
+        "jpg": "/art/cards/toll_bell.jpg",
+        "webpBytes": 18396,
+        "jpgBytes": 44723,
+        "alt": "Original twilight harbor illustration for Toll Bell"
+      },
+      "signal_lantern": {
+        "title": "Signal Lantern",
+        "archetype": "dockwarden",
+        "kind": "action",
+        "webp": "/art/cards/signal_lantern.webp",
+        "jpg": "/art/cards/signal_lantern.jpg",
+        "webpBytes": 18402,
+        "jpgBytes": 45154,
+        "alt": "Original twilight harbor illustration for Signal Lantern"
+      },
+      "iron_pier": {
+        "title": "Iron Pier",
+        "archetype": "dockwarden",
+        "kind": "action",
+        "webp": "/art/cards/iron_pier.webp",
+        "jpg": "/art/cards/iron_pier.jpg",
+        "webpBytes": 20964,
+        "jpgBytes": 49250,
+        "alt": "Original twilight harbor illustration for Iron Pier"
+      },
+      "flagship_warrant": {
+        "title": "Flagship Warrant",
+        "archetype": "dockwarden",
+        "kind": "action",
+        "webp": "/art/cards/flagship_warrant.webp",
+        "jpg": "/art/cards/flagship_warrant.jpg",
+        "webpBytes": 25240,
+        "jpgBytes": 57516,
+        "alt": "Original twilight harbor illustration for Flagship Warrant"
+      }
+    }
+  }
+}

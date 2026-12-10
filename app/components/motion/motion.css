@@ -1,0 +1,926 @@
+/* ==========================================================================
+   PlaytestForge (Harbor Guild) — Modular Card & Zone Motion Styles
+   Self-contained (`pfm-*` namespace). Zero globals.css edits required.
+   Tuned for readable tabletop pacing, touch safety, keyboard focus parity,
+   and strict prefers-reduced-motion compliance.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CardMotionShell: 3-layer transform isolation (shell -> entrance -> tilt)
+   -------------------------------------------------------------------------- */
+
+.pfm-card-shell {
+  --pfm-accent: #e8913a;
+  --pfm-glow: rgba(232, 145, 58, 0.42);
+  --pfm-rim: #f6b468;
+  --pfm-tilt-x: 0deg;
+  --pfm-tilt-y: 0deg;
+  --pfm-glint-x: 50%;
+  --pfm-glint-y: 28%;
+  --pfm-fan-rotate: 0deg;
+  --pfm-fan-y: 0px;
+  --pfm-draw-delay: 0ms;
+
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  perspective: 920px;
+  transform-style: preserve-3d;
+  z-index: 1;
+  transition: z-index 0ms linear 180ms;
+}
+
+.pfm-card-shell[data-zone="codex"] {
+  display: flex;
+  width: 100%;
+}
+
+.pfm-card-shell[data-archetype="smuggler"] {
+  --pfm-accent: #e8913a;
+  --pfm-glow: rgba(232, 145, 58, 0.44);
+  --pfm-rim: #f8bc73;
+}
+
+.pfm-card-shell[data-archetype="merchant"] {
+  --pfm-accent: #eab949;
+  --pfm-glow: rgba(234, 185, 73, 0.42);
+  --pfm-rim: #fae08f;
+}
+
+.pfm-card-shell[data-archetype="dockwarden"] {
+  --pfm-accent: #2bb6a3;
+  --pfm-glow: rgba(43, 182, 163, 0.42);
+  --pfm-rim: #87e7d9;
+}
+
+.pfm-card-shell[data-selected="true"],
+.pfm-card-shell[data-inspecting="true"],
+.pfm-card-shell:focus-within {
+  z-index: 18;
+  transition-delay: 0ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pfm-card-shell:hover {
+    z-index: 20;
+    transition-delay: 0ms;
+  }
+}
+
+.pfm-card-entrance {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  will-change: transform, opacity;
+}
+
+.pfm-card-tilt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border-radius: 9px;
+  transform-origin: center 72%;
+  transform:
+    translate3d(0, var(--pfm-fan-y), 0)
+    rotate(var(--pfm-fan-rotate))
+    rotateX(var(--pfm-tilt-x))
+    rotateY(var(--pfm-tilt-y));
+  transition:
+    transform 230ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Playable card readiness in local hand */
+.pfm-card-shell[data-playable="true"] .pfm-card-tilt {
+  transform:
+    translate3d(0, calc(var(--pfm-fan-y) - 3px), 0)
+    rotate(var(--pfm-fan-rotate))
+    rotateX(var(--pfm-tilt-x))
+    rotateY(var(--pfm-tilt-y));
+}
+
+.pfm-card-shell[data-playable="true"] .pfm-card-ring {
+  opacity: 0.78;
+  box-shadow:
+    0 0 0 1.5px var(--pfm-rim),
+    0 0 14px var(--pfm-glow);
+  animation: pfm-playable-breathe 2.4s ease-in-out infinite;
+}
+
+/* Selected card emphasis */
+.pfm-card-shell[data-selected="true"] .pfm-card-tilt {
+  transform:
+    translate3d(0, -6px, 0)
+    scale(1.024)
+    rotate(0deg)
+    rotateX(var(--pfm-tilt-x))
+    rotateY(var(--pfm-tilt-y));
+  filter: drop-shadow(0 12px 22px rgba(9, 18, 28, 0.44));
+}
+
+.pfm-card-shell[data-selected="true"] .pfm-card-ring {
+  opacity: 0.96;
+  box-shadow:
+    0 0 0 2px var(--pfm-rim),
+    0 0 18px var(--pfm-glow);
+}
+
+/* Hover + Keyboard Focus Parity for Inspection */
+.pfm-card-shell[data-inspecting="true"] .pfm-card-tilt,
+.pfm-card-shell:focus-within .pfm-card-tilt {
+  transform:
+    translate3d(0, -10px, 0)
+    scale(1.036)
+    rotate(0deg)
+    rotateX(var(--pfm-tilt-x))
+    rotateY(var(--pfm-tilt-y));
+  filter: drop-shadow(0 16px 26px rgba(9, 18, 28, 0.5));
+}
+
+.pfm-card-shell[data-zone="codex"][data-inspecting="true"] .pfm-card-tilt,
+.pfm-card-shell[data-zone="codex"]:focus-within .pfm-card-tilt {
+  transform:
+    translate3d(0, -5px, 0)
+    scale(1.018)
+    rotateX(var(--pfm-tilt-x))
+    rotateY(var(--pfm-tilt-y));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pfm-card-shell:hover .pfm-card-tilt {
+    transform:
+      translate3d(0, -10px, 0)
+      scale(1.036)
+      rotate(0deg)
+      rotateX(var(--pfm-tilt-x))
+      rotateY(var(--pfm-tilt-y));
+    filter: drop-shadow(0 16px 26px rgba(9, 18, 28, 0.5));
+  }
+
+  .pfm-card-shell[data-zone="codex"]:hover .pfm-card-tilt {
+    transform:
+      translate3d(0, -5px, 0)
+      scale(1.018)
+      rotateX(var(--pfm-tilt-x))
+      rotateY(var(--pfm-tilt-y));
+  }
+
+  .pfm-card-shell:hover .pfm-card-sheen {
+    opacity: 1;
+  }
+
+  .pfm-card-shell:hover .pfm-card-ring {
+    opacity: 1;
+    box-shadow:
+      0 0 0 2px var(--pfm-rim),
+      0 0 20px var(--pfm-glow);
+  }
+}
+
+.pfm-card-shell[data-inspecting="true"] .pfm-card-sheen,
+.pfm-card-shell:focus-within .pfm-card-sheen {
+  opacity: 0.92;
+}
+
+.pfm-card-shell[data-inspecting="true"] .pfm-card-ring,
+.pfm-card-shell:focus-within .pfm-card-ring {
+  opacity: 1;
+  box-shadow:
+    0 0 0 2px var(--pfm-rim),
+    0 0 20px var(--pfm-glow);
+}
+
+/* Tactile press feedback */
+.pfm-card-shell:active .pfm-card-tilt {
+  transform: translate3d(0, -3px, 0) scale(0.99);
+  transition-duration: 90ms;
+}
+
+/* Pointer-events-none parchment specular sheen + lantern rim */
+.pfm-card-sheen {
+  position: absolute;
+  inset: 1px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 4;
+  background: radial-gradient(
+    circle at var(--pfm-glint-x) var(--pfm-glint-y),
+    rgba(255, 248, 224, 0.34) 0%,
+    rgba(255, 232, 182, 0.12) 34%,
+    transparent 68%
+  );
+  mix-blend-mode: soft-light;
+  transition: opacity 200ms ease;
+}
+
+.pfm-card-ring {
+  position: absolute;
+  inset: -1px;
+  border-radius: 9px;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 3;
+  transition: opacity 200ms ease, box-shadow 200ms ease;
+}
+
+.pfm-card-play-badge {
+  position: absolute;
+  top: -9px;
+  right: 8px;
+  z-index: 6;
+  pointer-events: none;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #132330;
+  border: 1px solid var(--pfm-rim);
+  color: #fff3d6;
+  font-family: var(--ui-font-mono, monospace);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  box-shadow: 0 3px 10px rgba(9, 18, 28, 0.45);
+  animation: pfm-badge-pop 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Deck -> Hand Draw Entrance */
+.pfm-card-shell[data-motion-phase="drawn"] .pfm-card-entrance {
+  animation: pfm-deck-to-hand 490ms cubic-bezier(0.2, 0.92, 0.28, 1) var(--pfm-draw-delay) both;
+}
+
+/* Hand -> Table Action Play Arc */
+.pfm-card-shell[data-motion-phase="played-action"] .pfm-card-entrance {
+  animation: pfm-hand-to-table 470ms cubic-bezier(0.2, 0.94, 0.3, 1) both;
+}
+
+/* Hand -> Berth Engine Mooring Stamp */
+.pfm-card-shell[data-motion-phase="played-engine"] .pfm-card-entrance {
+  animation: pfm-engine-moor 540ms cubic-bezier(0.18, 0.95, 0.32, 1) both;
+}
+
+.pfm-card-shell[data-motion-phase="played-action"] .pfm-card-ring,
+.pfm-card-shell[data-motion-phase="played-engine"] .pfm-card-ring {
+  animation: pfm-land-flash 560ms ease-out both;
+}
+
+/* Card Entrance Keyframes */
+@keyframes pfm-deck-to-hand {
+  0% {
+    opacity: 0;
+    transform: translate3d(-104px, 26px, 0) scale(0.76) rotate(-11deg);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(5px, -8px, 0) scale(1.03) rotate(1.6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pfm-hand-to-table {
+  0% {
+    opacity: 0;
+    transform: translate3d(-18px, 68px, 0) scale(0.9) rotate(-4.5deg);
+  }
+  42% {
+    opacity: 1;
+    transform: translate3d(3px, -11px, 0) scale(1.055) rotate(1.2deg);
+  }
+  74% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(0.992) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes pfm-engine-moor {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) scale(0.92);
+  }
+  38% {
+    opacity: 1;
+    transform: translate3d(0, -14px, 0) scale(1.08);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes pfm-land-flash {
+  0% {
+    opacity: 0.95;
+    box-shadow: 0 0 0 3px var(--pfm-rim), 0 0 28px var(--pfm-glow);
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 8px transparent, 0 0 0 transparent;
+  }
+}
+
+@keyframes pfm-playable-breathe {
+  0%,
+  100% {
+    opacity: 0.56;
+    box-shadow: 0 0 0 1.5px var(--pfm-rim), 0 0 10px var(--pfm-glow);
+  }
+  50% {
+    opacity: 0.92;
+    box-shadow: 0 0 0 2px var(--pfm-rim), 0 0 18px var(--pfm-glow);
+  }
+}
+
+@keyframes pfm-badge-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Reduced Motion for CardMotionShell */
+.pfm-card-shell[data-reduced-motion="true"] .pfm-card-entrance,
+.pfm-card-shell[data-reduced-motion="true"] .pfm-card-ring,
+.pfm-card-shell[data-reduced-motion="true"] .pfm-card-play-badge {
+  animation: none !important;
+}
+
+.pfm-card-shell[data-reduced-motion="true"] .pfm-card-tilt {
+  transition: box-shadow 120ms ease, filter 120ms ease;
+  transform: none !important;
+}
+
+.pfm-card-shell[data-reduced-motion="true"][data-playable="true"] .pfm-card-ring {
+  opacity: 0.72;
+  animation: none;
+}
+
+/* --------------------------------------------------------------------------
+   PlayEffectBurst: Quiet-basin signature effects + resource arcs (pointer-events: none)
+   -------------------------------------------------------------------------- */
+
+.pfm-burst-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 6;
+  user-select: none;
+}
+
+.pfm-burst-basin {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 11%;
+  bottom: 11%;
+  pointer-events: none;
+}
+
+.pfm-burst-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* Master fade envelope: fast crisp arrival, readable hold, clean fade */
+.pfm-burst-envelope {
+  position: absolute;
+  inset: 0;
+  animation: pfm-burst-life 1360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pfm-burst-life {
+  0% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Signature SVG strokes & stamps */
+.pfm-stroke-draw {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: pfm-draw-stroke 540ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.pfm-stroke-draw-delayed {
+  stroke-dasharray: 360;
+  stroke-dashoffset: 360;
+  animation: pfm-draw-stroke 520ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards;
+}
+
+@keyframes pfm-draw-stroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.pfm-stamp-drop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pfm-wax-stamp 420ms cubic-bezier(0.18, 0.96, 0.3, 1.08) 80ms both;
+}
+
+@keyframes pfm-wax-stamp {
+  0% {
+    opacity: 0;
+    transform: scale(1.62) rotate(-14deg);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(0.95) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.pfm-ripple-expand {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pfm-water-ripple 860ms cubic-bezier(0.16, 0.88, 0.32, 1) forwards;
+}
+
+.pfm-ripple-expand-2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pfm-water-ripple 940ms cubic-bezier(0.16, 0.88, 0.32, 1) 140ms both;
+}
+
+@keyframes pfm-water-ripple {
+  0% {
+    opacity: 0.86;
+    transform: scale(0.42);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.55);
+  }
+}
+
+.pfm-skiff-glide {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pfm-skiff-pass 760ms cubic-bezier(0.2, 0.86, 0.28, 1) forwards;
+}
+
+@keyframes pfm-skiff-pass {
+  0% {
+    opacity: 0;
+    transform: translate(-110px, 26px) scale(0.84);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+    transform: translate(96px, -20px) scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(128px, -26px) scale(1.06);
+  }
+}
+
+.pfm-beam-sweep {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: pfm-searchlight 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pfm-searchlight {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scaleX(0.7);
+  }
+  25% {
+    opacity: 0.85;
+  }
+  78% {
+    opacity: 0.72;
+    transform: rotate(12deg) scaleX(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(16deg) scaleX(1.06);
+  }
+}
+
+.pfm-scale-tip {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pfm-balance-rock 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes pfm-balance-rock {
+  0% {
+    transform: rotate(-10deg);
+  }
+  45% {
+    transform: rotate(5deg);
+  }
+  75% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Resource Callout Chips inside quiet basin (legible at 1280x720 & 1440x810) */
+.pfm-callout-cluster {
+  position: absolute;
+  left: 50%;
+  top: 12%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  max-width: 92%;
+  pointer-events: none;
+}
+
+.pfm-callout-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--ui-font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(7, 14, 22, 0.56);
+  backdrop-filter: blur(5px);
+  animation: pfm-callout-rise 440ms cubic-bezier(0.2, 0.94, 0.3, 1) both;
+}
+
+.pfm-callout-chip[data-delay="1"] {
+  animation-delay: 90ms;
+}
+
+.pfm-callout-chip[data-delay="2"] {
+  animation-delay: 170ms;
+}
+
+.pfm-callout-chip[data-delay="3"] {
+  animation-delay: 240ms;
+}
+
+.pfm-callout-signature {
+  background: rgba(15, 24, 35, 0.92);
+  border: 1.5px solid rgba(246, 200, 114, 0.68);
+  color: #fff3d6;
+}
+
+.pfm-callout-cargo {
+  background: rgba(13, 47, 36, 0.94);
+  border: 1.5px solid #63dfa5;
+  color: #c8ffe4;
+}
+
+.pfm-callout-refund {
+  background: rgba(58, 34, 10, 0.94);
+  border: 1.5px solid #f4c15d;
+  color: #ffeab3;
+}
+
+.pfm-callout-draw {
+  background: rgba(12, 52, 56, 0.94);
+  border: 1.5px solid #48d5c2;
+  color: #ccfff8;
+}
+
+.pfm-callout-suppressed {
+  background: rgba(44, 34, 30, 0.94);
+  border: 1.5px dashed #e79e88;
+  color: #ffd7cb;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.pfm-callout-tax {
+  background: rgba(62, 20, 20, 0.94);
+  border: 1.5px solid #f08a7e;
+  color: #ffd8d3;
+}
+
+@keyframes pfm-callout-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Deck -> Hand miniature parchment card-slip flight */
+.pfm-draw-slip {
+  position: absolute;
+  left: 6%;
+  bottom: 14%;
+  width: 44px;
+  height: 60px;
+  border-radius: 6px;
+  background: linear-gradient(155deg, #fbf4e3 0%, #eadbbf 100%);
+  border: 1.5px solid #d4a656;
+  box-shadow: 0 8px 18px rgba(8, 16, 24, 0.56);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pfm-slip-to-hand 680ms cubic-bezier(0.22, 0.92, 0.3, 1) 120ms both;
+}
+
+.pfm-draw-slip[data-seat="2"] {
+  bottom: auto;
+  top: 14%;
+  animation-name: pfm-slip-to-hand-top;
+}
+
+.pfm-draw-slip-inner {
+  width: 30px;
+  height: 46px;
+  border-radius: 3px;
+  border: 1px solid rgba(154, 99, 16, 0.55);
+  background: radial-gradient(circle at center, rgba(43, 182, 163, 0.28), rgba(22, 36, 54, 0.14));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #184e54;
+  font-family: var(--ui-font-mono, monospace);
+  font-size: 0.62rem;
+  font-weight: 800;
+}
+
+@keyframes pfm-slip-to-hand {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, -18px, 0) scale(0.72) rotate(-14deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(150px, -46px, 0) scale(0.98) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(290px, 28px, 0) scale(0.78) rotate(10deg);
+  }
+}
+
+@keyframes pfm-slip-to-hand-top {
+  0% {
+    opacity: 0;
+    transform: translate3d(-24px, 18px, 0) scale(0.72) rotate(14deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  65% {
+    opacity: 1;
+    transform: translate3d(150px, 42px, 0) scale(0.98) rotate(-5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(290px, -24px, 0) scale(0.78) rotate(-10deg);
+  }
+}
+
+/* Coin Refund glowing token arc */
+.pfm-coin-token {
+  position: absolute;
+  left: 24%;
+  bottom: 24%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff0b8, #e8913a 75%);
+  border: 1.5px solid #fff5d4;
+  box-shadow: 0 0 14px rgba(232, 145, 58, 0.78);
+  color: #4f2804;
+  font-family: var(--ui-font-mono, monospace);
+  font-size: 0.66rem;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: pfm-coin-arc 660ms cubic-bezier(0.22, 0.9, 0.3, 1) 110ms both;
+}
+
+.pfm-coin-token[data-seat="2"] {
+  bottom: auto;
+  top: 24%;
+  animation-name: pfm-coin-arc-top;
+}
+
+@keyframes pfm-coin-arc {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.68);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(70px, -54px, 0) scale(1.12);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(185px, -16px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(245px, 34px, 0) scale(0.74);
+  }
+}
+
+@keyframes pfm-coin-arc-top {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.68);
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(70px, 50px, 0) scale(1.12);
+  }
+  78% {
+    opacity: 1;
+    transform: translate3d(185px, 14px, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(245px, -32px, 0) scale(0.74);
+  }
+}
+
+/* Reduced Motion for PlayEffectBurst: calm static presentation, zero displacement */
+.pfm-burst-layer[data-reduced-motion="true"] .pfm-burst-envelope {
+  animation: none;
+  opacity: 1;
+}
+
+.pfm-burst-layer[data-reduced-motion="true"] .pfm-callout-chip {
+  animation: none;
+  opacity: 1;
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   ZoneCardFlight: Declarative cross-zone card silhouette flights
+   -------------------------------------------------------------------------- */
+
+.pfm-flight-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 7;
+}
+
+.pfm-flight-card {
+  position: absolute;
+  width: 62px;
+  height: 84px;
+  border-radius: 7px;
+  background: linear-gradient(155deg, #fffdf8 0%, #efe5d0 100%);
+  border: 2px solid var(--pfm-flight-border, #e8913a);
+  box-shadow: 0 12px 24px rgba(8, 16, 24, 0.52);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 5px;
+  text-align: center;
+}
+
+.pfm-flight-card[data-kind="deck_to_hand"] {
+  left: 16%;
+  bottom: 18%;
+  animation: pfm-flight-deck-hand 560ms cubic-bezier(0.22, 0.92, 0.3, 1) forwards;
+}
+
+.pfm-flight-card[data-kind="hand_to_table"] {
+  left: 44%;
+  bottom: 12%;
+  animation: pfm-flight-hand-table 500ms cubic-bezier(0.2, 0.94, 0.3, 1) forwards;
+}
+
+.pfm-flight-card[data-kind="hand_to_engine"] {
+  left: 36%;
+  bottom: 12%;
+  animation: pfm-flight-hand-engine 540ms cubic-bezier(0.2, 0.94, 0.3, 1) forwards;
+}
+
+.pfm-flight-label {
+  font-family: var(--ui-font-mono, monospace);
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: #16232e;
+  line-height: 1.15;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+@keyframes pfm-flight-deck-hand {
+  0% {
+    opacity: 0;
+    transform: translate3d(-34px, -16px, 0) scale(0.74) rotate(-14deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(130px, -42px, 0) scale(0.96) rotate(4deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(250px, 16px, 0) scale(0.84) rotate(8deg);
+  }
+}
+
+@keyframes pfm-flight-hand-table {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.86) rotate(-4deg);
+  }
+  26% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(16px, -126px, 0) scale(1.06) rotate(1deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(22px, -148px, 0) scale(0.96) rotate(0deg);
+  }
+}
+
+@keyframes pfm-flight-hand-engine {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 34px, 0) scale(0.88);
+  }
+  30% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 1;
+    transform: translate3d(-120px, -54px, 0) scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-155px, -30px, 0) scale(0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pfm-card-shell *,
+  .pfm-burst-layer *,
+  .pfm-flight-layer * {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+  }
+}

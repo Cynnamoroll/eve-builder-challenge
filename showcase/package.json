@@ -1,0 +1,29 @@
+{
+  "name": "playtestforge-showcase",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3010",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "@vgpu/wgsl": "0.6.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vgpu": "0.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "26.x",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": "26.x"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "description": "Sanitized shareable excerpt of recorded eve tool calls and tool results for PlaytestForge film builds. Contains zero model private reasoning and removes any runtime dependency on local .eve/ trace directories.",
+  "legacyDiagnosticTrace": {
+    "traceIdPrefix": "54e3d375",
+    "harness": "legacy 50-pair local diagnostic (separate from controlled 200-seed fresh holdouts)",
+    "model": "qwen3-4b-instruct (local)",
+    "sourceType": "recorded tool calls and tool results only (no private reasoning)",
+    "approvalResponder": "automated test driver (not a human)",
+    "liveWritesPerformed": false,
+    "steps": [
+      {
+        "step": 1,
+        "tool": "inspect_game",
+        "result": {
+          "cardId": "tide_ledger",
+          "name": "Tide Ledger",
+          "cost": 2,
+          "coinRefund": 2,
+          "draw": 1,
+          "triggersPerTurn": 3,
+          "rulesText": "Engine (up to 3x/turn): When you play a Contraband card, gain +2 Coin and draw 1 card."
+        }
+      },
+      {
+        "step": 2,
+        "tool": "run_exploration",
+        "arguments": {
+          "startSeed": 1,
+          "pairCount": 50
+        },
+        "result": {
+          "smugglerMean": 0.87,
+          "merchantMean": 0.325,
+          "dockwardenMean": 0.305,
+          "tideLedgerWinRateLift": 0.9109947643979057,
+          "tideLedgerGamesPlayedIn": 191,
+          "source": "simulated heuristic bots"
+        }
+      },
+      {
+        "step": 3,
+        "tool": "propose_patch",
+        "selectionMode": "model_selected_independently",
+        "arguments": {
+          "cardId": "tide_ledger",
+          "field": "draw",
+          "from": 1,
+          "to": 0
+        }
+      },
+      {
+        "step": 4,
+        "event": "agent.approval",
+        "kind": "tool-approval",
+        "options": ["Approve", "Deny"],
+        "outcome": "approved",
+        "responder": "automated test driver (not a human)"
+      }
+    ]
+  }
+}

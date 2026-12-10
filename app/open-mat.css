@@ -1,0 +1,782 @@
+/* Full-bleed 100dvw x 100dvh open-mat arena (app/open-mat.css & showcase/app/open-mat.css).
+   Optional structural notes: moving <picture class="hg-mat-picture"> directly under .hg-table/.ptf-arena-board
+   lets .hg-open-mat keep position:relative; placing .ptf-arena-board first in replay DOM removes flex order. */
+html:has(.hg-table-shell, .ptf-arena-board), body:has(.hg-table-shell, .ptf-arena-board) {
+  margin: 0; padding: 0; width: 100%; min-height: 100dvh; background: #07171c; overflow-x: clip;
+}
+html:has(.guild-shell[data-room="table"] .hg-table-shell, .hg-standalone .hg-table-shell),
+body:has(.guild-shell[data-room="table"] .hg-table-shell, .hg-standalone .hg-table-shell),
+html body .guild-shell[data-room="table"]:has(.hg-table-shell),
+html body .hg-standalone:has(.hg-table-shell) { height: 100dvh; overflow: hidden; }
+html body .guild-shell:has(.hg-table-shell, .ptf-arena-board),
+html body .guild-room:has(.hg-table-shell, .ptf-arena-board),
+html body .hg-standalone:has(.hg-table-shell) { min-height: 100dvh; margin: 0; padding: 0; background: #07171c; }
+html body .hg-standalone:has(.hg-table-shell) > a {
+  position: fixed; top: 8px; left: 8px; z-index: 40; margin: 0; padding: 4px 10px; border-radius: 999px;
+  background: rgba(8, 20, 25, 0.78); border: 1px solid rgba(229, 185, 99, 0.38); text-decoration: none; backdrop-filter: blur(6px);
+}
+html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) > .guild-nav {
+  position: fixed; top: 8px; left: 8px; z-index: 40; width: fit-content; max-width: min(calc(50dvw - 190px), 440px);
+  margin: 0; padding: 3px 6px; gap: 4px; overflow: visible; border-radius: 999px;
+  border: 1px solid rgba(229, 185, 99, 0.38); background: rgba(8, 20, 25, 0.78); backdrop-filter: blur(6px);
+}
+html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) .hq-menu[open] > div { left: 0; right: auto; }
+/* Spectator replay: full-bleed hero table first, inspector & controls scroll below */
+html body .guild-room:has(.ptf-arena-board) { display: flex; flex-direction: column; }
+html body .guild-room:has(.ptf-arena-board) > :has(.ptf-arena-board),
+html body .ptf-section-body:has(.ptf-arena-board) > :has(.ptf-arena-board),
+html body .ptf-arena-board.ptf-arena-board { order: -1; }
+html body .guild-room .ptf-section:has(.ptf-arena-board) {
+  display: flex; flex-direction: column; max-width: none; width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+}
+html body .guild-room .ptf-section:has(.ptf-arena-board) > .ptf-section-header {
+  order: 2; max-width: 74rem; width: 100%; margin: 0.75rem auto 0; box-sizing: border-box; border-radius: 0.5rem 0.5rem 0 0;
+}
+html body .guild-room .ptf-section:has(.ptf-arena-board) > .ptf-section-body {
+  order: 1; display: flex; flex-direction: column; padding: 0; overflow: visible; color: var(--ink, #efe6d5);
+}
+html body .ptf-section-body:has(.ptf-arena-board) > :not(.ptf-arena-board):not(:has(.ptf-arena-board)) {
+  max-width: 74rem; width: 100%; margin-inline: auto; padding-inline: clamp(0.5rem, 1.5vw, 1rem); box-sizing: border-box;
+}
+/* Full-bleed 100dvw x 100dvh arena shell & transparent active water */
+html body .hg-table-shell.hg-table-shell, html body .ptf-arena-board.ptf-arena-board {
+  position: relative; width: 100dvw; height: 100dvh; min-height: 100dvh; max-width: none;
+  margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; isolation: isolate; background: #07171c;
+}
+html body .hg-table.hg-table, html body .ptf-arena-content.ptf-arena-content {
+  position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  align-content: stretch; gap: 0; width: 100%; height: 100%; min-height: 100%; margin: 0; padding: 0; overflow: hidden; isolation: isolate;
+  background: transparent; background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html body :is(.hg-table, .ptf-arena-board) .ptf-arena-art-layer,
+html body .hg-table-shell > :is(.hg-marquee, .hg-foot) { display: none; }
+html body :is(.hg-table, .hg-water, .hg-open-mat, .hg-mat-picture, .ptf-arena-board, .ptf-arena-content, .ptf-channel-lane, .hq-quay, .hq-near, .hq-far)::before,
+html body :is(.hg-table, .hg-water, .hg-open-mat, .hg-mat-picture, .ptf-arena-board, .ptf-arena-content, .ptf-channel-lane, .hq-quay, .hq-near, .hq-far)::after {
+  content: none; display: none; background: none; background-image: none; box-shadow: none;
+}
+html body .hg-open-mat.hg-open-mat, html body .hg-water.hg-water, html body .ptf-channel-lane.ptf-channel-lane {
+  position: static; z-index: auto; isolation: auto; width: 100%; max-width: none; height: 100%; min-height: 0; aspect-ratio: auto;
+  margin: 0; padding: 8px clamp(10px, 3vw, 28px); box-sizing: border-box; overflow: visible;
+  background: transparent; background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html body .hg-water.hg-open-mat { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; justify-items: center; align-content: center; gap: clamp(8px, 2vw, 24px); }
+html body .hg-replay-water.hg-open-mat { display: flex; flex-direction: column; justify-content: space-around; align-items: center; gap: 8px; }
+html body .ptf-channel-lane.hg-open-mat { display: grid; place-items: center; }
+html body .hg-mat-picture.hg-mat-picture {
+  position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%;
+  margin: 0; padding: 0; pointer-events: none; user-select: none; background: none; filter: none; opacity: 1;
+}
+html body .hg-mat-picture.hg-mat-picture img {
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto;
+  object-fit: cover; object-position: 50% 50%; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: none; opacity: 1;
+}
+@media (orientation: portrait), (max-aspect-ratio: 4/5) { html body .hg-mat-picture.hg-mat-picture img { object-position: 22% 48%; } }
+/* Transparent captain stations, tokens, localized vGPU flow, PlayEffectBurst & flight layer */
+html body :is(.hg-table, .ptf-arena-content) :is(.hq-quay.hq-quay, .hq-near.hq-near, .hq-far.hq-far) {
+  position: relative; inset: auto; z-index: 3; width: 100%; height: auto; min-height: 0; margin: 0; padding: 6px 8px;
+  border: 0; box-shadow: none; box-sizing: border-box; background: transparent; background-image: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html body :is(.hg-table, .ptf-arena-content) .hq-near.hq-near { z-index: 4; padding: 0 6px 6px; }
+html body :is(.hg-table, .ptf-arena-content) .hq-captain-line {
+  width: fit-content; max-width: calc(100% - 8px); min-height: 44px; margin: 0 auto; padding: 2px 10px;
+  border-radius: 999px; background: rgba(8, 19, 24, 0.72); border: 1px solid rgba(229, 185, 99, 0.34); backdrop-filter: blur(5px);
+}
+html body .hg-table > .hg-flight-layer.hg-flight-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
+html body .hg-open-mat > :not(.hg-mat-picture):not(.hg-localized-flow):not(.pfm-burst-layer) { position: relative; z-index: 2; }
+html body .hg-open-mat .hg-tide.hg-tide {
+  position: relative; inset: auto; transform: none; z-index: 2; display: grid; justify-items: center; gap: 2px; padding: 4px 12px;
+  border-radius: 999px; pointer-events: auto; user-select: none; cursor: default; background: rgba(8, 19, 24, 0.56); border: 1px solid rgba(229, 185, 99, 0.32); backdrop-filter: blur(4px);
+}
+html body .hg-open-mat .hq-token-empty {
+  display: inline-block; padding: 5px 10px; border-radius: 999px; background: rgba(8, 19, 24, 0.56);
+  border: 1px dashed rgba(229, 185, 99, 0.45); color: #f0dfb9; font: 600 10px/1.2 ui-monospace, monospace; letter-spacing: 0.05em; text-transform: uppercase;
+}
+html body .hg-open-mat :is(.hq-token, button, [role="button"], [draggable="true"], [data-slot], select, input) { z-index: 3; pointer-events: auto; }
+html body .hg-open-mat :is(.hq-token.hq-token, [draggable="true"]) { z-index: 4; touch-action: none; }
+html body .hg-localized-flow.hg-localized-flow, html body .ptf-vgpu-layer.ptf-vgpu-layer {
+  position: absolute; left: 50%; top: 49%; transform: translate(-50%, -50%); z-index: 1; width: min(160px, 32%); height: min(76px, 24%);
+  max-width: 160px; max-height: 76px; overflow: hidden; contain: layout paint size; pointer-events: none; opacity: 0; visibility: hidden; background: none;
+}
+html body .hg-localized-flow.hg-localized-flow[data-active-flow="true"] { opacity: 1; visibility: visible; }
+html body .hg-localized-flow[data-active-flow="true"] .ptf-vgpu-layer.ptf-vgpu-layer {
+  inset: 0; left: 0; top: 0; transform: none; width: 100%; height: 100%; max-width: 100%; max-height: 100%; opacity: 1; visibility: visible;
+}
+html body .pfm-burst-layer.pfm-burst-layer {
+  position: absolute; left: 50%; top: 43%; transform: translateX(-50%); z-index: 6;
+  width: min(680px, calc(100% - 24px)); height: clamp(106px, 14.5dvh, 122px);
+  max-width: min(680px, calc(100% - 24px)); max-height: 132px;
+  overflow: visible; contain: none; pointer-events: none; background: none; box-shadow: none;
+}
+html body .pfm-burst-layer.pfm-burst-layer .pfm-burst-basin {
+  inset: 0; left: 0; right: 0; top: 0; bottom: 0;
+}
+html body .pfm-burst-layer.pfm-burst-layer .pfm-burst-envelope {
+  animation-duration: 1220ms;
+}
+html body .pfm-burst-layer.pfm-burst-layer .pfm-callout-cluster {
+  top: 2px; width: 100%; max-width: 100%; gap: 6px;
+}
+html body .pfm-burst-layer.pfm-burst-layer .pfm-burst-svg {
+  top: 22px; height: calc(100% - 20px); overflow: visible;
+}
+html body .ptf-vgpu-layer :is(svg, canvas) { display: block; max-width: 100%; max-height: 100%; overflow: hidden; pointer-events: none; }
+html body .pfm-burst-layer :is(svg, canvas) { display: block; max-width: 100%; max-height: 100%; overflow: visible; pointer-events: none; }
+/* Fanned unclipped hand & compact floating HUD chips */
+html body .hg-table .hq-near.hq-near .hg-hand {
+  --fan-w: clamp(144px, 12.2vw, 160px); --fan-deg: 13deg; --fan-drop: 12px; --fan-lift: -10px; --fan-pad-x: 22px;
+  --fan-overlap: clamp(10px, calc(1.4vw + (var(--fan-n, 5) - 2) * 6px), calc(var(--fan-w) * 0.34));
+  margin: 0 auto; padding: 18px var(--fan-pad-x) 10px; max-width: 100%; overflow-x: auto; overflow-y: hidden; background: transparent;
+}
+html body .hg-table .hq-near.hq-near .hg-slot { flex: 0 0 var(--fan-w); width: var(--fan-w); padding-bottom: calc(var(--fan-y) + 14px); }
+html body .hg-table .hq-near.hq-near .hg-slot :is(.hg-inspect-card, .ptf-card) { height: auto; max-height: none; overflow: visible; }
+html body .hg-table-shell > .hg-controls {
+  position: absolute; top: 8px; right: 8px; z-index: 15; width: auto; max-width: min(calc(50dvw - 190px), 420px);
+  padding: 4px 6px; gap: 6px; border-radius: 999px; background: rgba(8, 20, 25, 0.78); border: 1px solid rgba(229, 185, 99, 0.38); backdrop-filter: blur(6px);
+}
+html body .hg-table-shell > .hg-command {
+  position: absolute; right: 10px; bottom: 10px; z-index: 15; flex-direction: column; align-items: stretch; gap: 6px; width: auto; max-width: min(270px, 24dvw);
+  padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(229, 185, 99, 0.42); background: rgba(8, 20, 25, 0.82); backdrop-filter: blur(6px);
+}
+html body .hg-table-shell > .hg-command .hg-buttons { justify-content: flex-end; gap: 6px; }
+html body .hg-table-shell > .hg-log {
+  position: absolute; left: 10px; bottom: 10px; z-index: 14; width: auto; max-width: min(260px, 24dvw); padding: 6px 10px;
+  border-radius: 8px; border: 1px solid rgba(229, 185, 99, 0.3); background: rgba(8, 20, 25, 0.76); backdrop-filter: blur(6px); font-size: 11px; line-height: 1.3; pointer-events: none;
+}
+@media (max-width: 1080px) {
+  html body .hg-table .hq-near.hq-near { padding-bottom: 48px; }
+  html body .hg-table-shell > .hg-command { right: 6px; bottom: 6px; max-width: calc(100dvw - 12px); flex-direction: row; align-items: center; padding: 4px 6px; border-radius: 999px; }
+  html body .hg-table-shell > .hg-command .hg-inspection { max-width: 34dvw; }
+  html body .hg-table-shell > .hg-command .hg-inspection span { display: none; }
+  html body .hg-table-shell > .hg-log { left: 6px; bottom: 6px; max-width: calc(44dvw - 12px); padding: 5px 8px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 960px) {
+  html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) > .guild-nav, html body .hg-table-shell > .hg-controls { max-width: calc(50dvw - 8px); }
+  html body :is(.hg-table, .ptf-arena-content) .hq-far.hq-far { padding-top: 38px; }
+}
+@media (max-width: 640px) {
+  html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) > .guild-nav { top: 4px; left: 4px; padding: 2px 5px; font-size: 11px; }
+  html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) > .guild-nav:not(:has(.hq-menu)) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) .guild-nav-status, html body .hg-table-shell > .hg-command .hg-inspection { display: none; }
+  html body .hg-table-shell > .hg-controls { top: 4px; right: 4px; padding: 2px 4px; gap: 4px; }
+  html body .hg-table-shell > .hg-controls :is(.ptf-seg-item, .hg-reset) { padding: 4px 6px; font-size: 10px; }
+  html body :is(.hg-table, .ptf-arena-content) .hq-far.hq-far { padding-top: 34px; }
+  html body .hg-table .hq-near.hq-near { padding: 0 2px 44px; }
+  html body .hg-open-mat .hg-tide.hg-tide { padding: 3px 8px; }
+  html body .hg-open-mat .hg-tide.hg-tide small { display: block; font-size: 7px; }
+  html body .hg-open-mat .hg-tide.hg-tide b { font-size: clamp(20px, 6vw, 26px); }
+  html body .pfm-burst-layer.pfm-burst-layer { top: 40%; width: calc(100% - 16px); height: 96px; }
+  html body .pfm-burst-layer.pfm-burst-layer .pfm-callout-chip { padding: 3px 8px; font-size: 0.68rem; }
+  html body .hg-table .hq-near.hq-near .hg-hand {
+    --fan-w: 142px; --fan-deg: 10deg; --fan-drop: 7px; --fan-lift: -8px; --fan-pad-x: 14px;
+    --fan-overlap: clamp(8px, calc((var(--fan-n, 5) - 3) * 10px), 26px); padding: 12px var(--fan-pad-x) 8px; -webkit-overflow-scrolling: touch;
+  }
+  html body .hg-table-shell > .hg-command :is(.hg-play, .hg-end) { padding: 6px 9px; font-size: 11px; max-width: 124px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .hg-table-shell > .hg-log { max-width: calc(100dvw - 206px); font-size: 10px; }
+}
+html body :is(.hg-open-mat, .hg-table, .ptf-arena-content, .hg-table-shell) :is(button, [role="button"], [tabindex], .hq-token):focus-visible { outline: 2px solid #f4d06f; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html body .hg-open-mat *, html body .hg-localized-flow, html body .ptf-vgpu-layer, html body .pfm-burst-layer { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+/* Compact full-bleed top-left nav, top-right rules dropdown, and hand scrollbar */
+html body nav.guild-nav {
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: auto;
+  max-width: calc(100vw - 16px);
+  box-sizing: border-box;
+  z-index: 46;
+}
+
+html body nav.guild-nav:has(> button[aria-current="page"]) {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  right: auto;
+  margin: 0;
+}
+
+html body nav.guild-nav:has(details[open]) {
+  z-index: 65;
+}
+
+html body nav.guild-nav > .guild-nav-brand,
+html body nav.guild-nav > .guild-nav-status,
+html body nav.guild-nav > button,
+html body nav.guild-nav > details.hq-menu > summary {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+html body nav.guild-nav > details.hq-menu {
+  position: relative;
+}
+
+html body nav.guild-nav > details.hq-menu > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 212, 174, 0.28);
+  background: rgba(14, 20, 27, 0.88);
+  color: #f4ecdc;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html body nav.guild-nav > details.hq-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+html body nav.guild-nav > details.hq-menu > summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 0.8;
+  transition: transform 140ms ease;
+}
+
+html body nav.guild-nav > details.hq-menu[open] > summary::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+html body nav.guild-nav > details.hq-menu > .hq-menu-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: auto;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 176px;
+  max-width: min(240px, calc(100vw - 16px));
+  padding: 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 212, 174, 0.26);
+  background: rgba(14, 20, 27, 0.96);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+  box-sizing: border-box;
+}
+
+html body nav.guild-nav > details.hq-menu > .hq-menu-panel button {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  text-align: left;
+  border-radius: 8px;
+}
+
+html body nav.guild-nav button:focus-visible,
+html body nav.guild-nav summary:focus-visible {
+  outline: 2px solid #f0c46c;
+  outline-offset: 2px;
+}
+
+/* Top-right compact rules + reset dropdown */
+html body .hg-controls,
+html body .hg-table .hg-controls {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  left: auto;
+  bottom: auto;
+  z-index: 46;
+  display: inline-flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  width: auto;
+  max-width: calc(100vw - 16px);
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  box-sizing: border-box;
+}
+
+html body .hg-controls:has(details[open]),
+html body .hg-table .hg-controls:has(details[open]) {
+  z-index: 65;
+}
+
+html body .hg-controls .hg-objective,
+html body .hg-table .hg-controls .hg-objective {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 212, 174, 0.2);
+  background: rgba(14, 20, 27, 0.78);
+  color: rgba(244, 236, 220, 0.88);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+html body .hg-controls .hg-rules-menu,
+html body .hg-table .hg-controls .hg-rules-menu {
+  position: relative;
+  margin: 0;
+}
+
+html body .hg-controls .hg-rules-trigger,
+html body .hg-table .hg-controls .hg-rules-trigger {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(232, 212, 174, 0.28);
+  background: rgba(14, 20, 27, 0.88);
+  color: #f4ecdc;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html body .hg-controls .hg-rules-trigger::-webkit-details-marker,
+html body .hg-table .hg-controls .hg-rules-trigger::-webkit-details-marker {
+  display: none;
+}
+
+html body .hg-controls .hg-rules-trigger::after,
+html body .hg-table .hg-controls .hg-rules-trigger::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-1px) rotate(45deg);
+  opacity: 0.8;
+  transition: transform 140ms ease;
+}
+
+html body .hg-controls .hg-rules-menu[open] > .hg-rules-trigger::after,
+html body .hg-table .hg-controls .hg-rules-menu[open] > .hg-rules-trigger::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+html body .hg-controls .hg-rules-panel,
+html body .hg-table .hg-controls .hg-rules-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 224px;
+  max-width: calc(100vw - 16px);
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 212, 174, 0.28);
+  background: rgba(14, 20, 27, 0.96);
+  color: #f4ecdc;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.52);
+  box-sizing: border-box;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html body .hg-controls .hg-rules-note,
+html body .hg-table .hg-controls .hg-rules-note {
+  display: none;
+  margin: 0;
+  padding: 0 2px 4px;
+  border-bottom: 1px solid rgba(232, 212, 174, 0.16);
+  color: rgba(244, 236, 220, 0.78);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+html body .hg-controls .hg-rules-panel .ptf-seg,
+html body .hg-table .hg-controls .hg-rules-panel .ptf-seg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(232, 212, 174, 0.16);
+  box-sizing: border-box;
+}
+
+html body .hg-controls .hg-rules-panel .ptf-seg-indicator,
+html body .hg-table .hg-controls .hg-rules-panel .ptf-seg-indicator {
+  display: none;
+}
+
+html body .hg-controls .hg-rules-panel .ptf-seg-item,
+html body .hg-table .hg-controls .hg-rules-panel .ptf-seg-item {
+  position: relative;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: rgba(244, 236, 220, 0.84);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  justify-content: flex-start;
+  white-space: nowrap;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+html body .hg-controls .hg-rules-panel .ptf-seg-item:is(.is-selected, [aria-checked="true"], [aria-pressed="true"], [aria-selected="true"], [data-state="checked"], [data-state="on"], [data-checked], [data-checked="true"], [data-active="true"]),
+html body .hg-table .hg-controls .hg-rules-panel .ptf-seg-item:is(.is-selected, [aria-checked="true"], [aria-pressed="true"], [aria-selected="true"], [data-state="checked"], [data-state="on"], [data-checked], [data-checked="true"], [data-active="true"]) {
+  background: rgba(240, 196, 108, 0.2);
+  border-color: rgba(240, 196, 108, 0.55);
+  color: #fff6e3;
+}
+
+html body .hg-controls .hg-rules-actions,
+html body .hg-table .hg-controls .hg-rules-actions {
+  display: flex;
+  width: 100%;
+  padding-top: 6px;
+  border-top: 1px solid rgba(232, 212, 174, 0.16);
+}
+
+html body .hg-controls .hg-rules-panel .hg-reset,
+html body .hg-table .hg-controls .hg-rules-panel .hg-reset {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 212, 174, 0.28);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4ecdc;
+  font-size: 12.5px;
+  font-weight: 600;
+  justify-content: center;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+html body .hg-controls .hg-rules-panel .hg-reset:disabled,
+html body .hg-table .hg-controls .hg-rules-panel .hg-reset:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+html body .hg-controls summary:focus-visible,
+html body .hg-controls button:focus-visible,
+html body .hg-controls .ptf-seg-item:focus-visible,
+html body .hg-table .hg-controls summary:focus-visible,
+html body .hg-table .hg-controls button:focus-visible,
+html body .hg-table .hg-controls .ptf-seg-item:focus-visible {
+  outline: 2px solid #f0c46c;
+  outline-offset: 2px;
+}
+
+/* Mobile compaction: single row, no overlap with far pirate station */
+@media (max-width: 720px) {
+  html body nav.guild-nav:has(> button[aria-current="page"]) {
+    top: max(6px, env(safe-area-inset-top));
+    left: max(6px, env(safe-area-inset-left));
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    gap: 5px;
+  }
+
+  html body nav.guild-nav > .guild-nav-status,
+  html body nav.guild-nav > button[aria-current="page"] {
+    display: none;
+  }
+
+  html body nav.guild-nav > .guild-nav-brand {
+    font-size: 11.5px;
+    max-width: 7.2rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  html body nav.guild-nav > details.hq-menu > summary {
+    min-height: 30px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  html body .hg-controls,
+  html body .hg-table .hg-controls {
+    top: max(6px, env(safe-area-inset-top));
+    right: max(6px, env(safe-area-inset-right));
+  }
+
+  html body .hg-controls .hg-objective,
+  html body .hg-table .hg-controls .hg-objective {
+    display: none;
+  }
+
+  html body .hg-controls .hg-rules-note,
+  html body .hg-table .hg-controls .hg-rules-note {
+    display: block;
+  }
+
+  html body .hg-controls .hg-rules-trigger,
+  html body .hg-table .hg-controls .hg-rules-trigger {
+    min-height: 30px;
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+
+  html body .hg-controls .hg-rules-panel,
+  html body .hg-table .hg-controls .hg-rules-panel {
+    right: 0;
+    left: auto;
+    width: min(224px, calc(100vw - 12px));
+    max-width: calc(100vw - 12px);
+  }
+}
+
+@media (max-width: 480px) {
+  html body nav.guild-nav:has(> button[aria-current="page"]) > .guild-nav-brand {
+    display: none;
+  }
+}
+
+/* Hand tray scrollbar: hidden when cards fit, subtle when overflowing, touch-safe */
+html body .hg-table .hg-hand {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-gutter: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 236, 220, 0.3) transparent;
+}
+
+html body .hg-table .hg-hand::-webkit-scrollbar {
+  height: 5px;
+  width: 5px;
+}
+
+html body .hg-table .hg-hand::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html body .hg-table .hg-hand::-webkit-scrollbar-thumb {
+  background: rgba(244, 236, 220, 0.28);
+  border-radius: 999px;
+}
+
+html body .hg-table .hg-hand::-webkit-scrollbar-thumb:hover {
+  background: rgba(244, 236, 220, 0.48);
+}
+/* Harbor Guild hand fan readability & angled-overlap guard (append last) */
+
+/* Move printed cost + cargo pip to top-left so right-side neighbor overlap never hides them;
+   leave font sizes untouched globally so enlarged inspection text stays intact. */
+.ptf-card--arena .ptf-card-medallions {
+  position: static;
+}
+.ptf-card--arena .ptf-card-cost {
+  left: 3px;
+  right: auto;
+  top: 3px;
+  z-index: 4;
+}
+.ptf-card--arena .ptf-card-cargo-pip {
+  left: 4px;
+  right: auto;
+  top: 30px;
+  z-index: 4;
+}
+.ptf-card--arena .ptf-card-patch-callout {
+  left: 30px;
+  right: 6px;
+  max-width: none;
+  z-index: 4;
+}
+
+/* Compact fanned hand: modest blank-edge overlap, guarded rules/name/ribbon gutters,
+   natural height with no cropping/ellipsis, horizontal browsing on phone without a panel. */
+html body .hg-table .hq-near.hq-near .hg-hand {
+  --fan-w: clamp(142px, 38cqw, 156px);
+  --fan-deg: 7deg;
+  --fan-drop: 10px;
+  --fan-lift: -10px;
+  --fan-pad-x: 18px;
+  --fan-overlap: 14px;
+  --fan-inspect-gap: 4px;
+  --fan-rules-gutter: 22px;
+  --fan-head-gutter: 8px;
+  --fan-ribbon-gutter: 12px;
+  --fan-art-h: 62px;
+  width: fit-content;
+  max-width: 100%;
+  margin: -14px auto 0;
+  padding: 18px var(--fan-pad-x) 12px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(208, 172, 105, 0.45) transparent;
+}
+
+html body .hg-table .hq-near.hq-near .hg-slot {
+  --fan-y: calc(var(--fan-abs, 0) * var(--fan-abs, 0) * var(--fan-drop));
+  --fan-rot: clamp(-7deg, calc(var(--fan-pos, 0) * var(--fan-deg)), 7deg);
+  flex: 0 0 var(--fan-w);
+  padding-bottom: calc(var(--fan-y) + 20px);
+}
+
+html body .hg-table .hq-near.hq-near .hg-slot + .hg-slot {
+  margin-inline-start: calc(var(--fan-overlap) * -1);
+}
+
+/* Keep inspect priority unobstructed without letting an inspected first/middle card
+   straighten into or cover its neighbor's left cost or rules at rest. */
+html body .hg-table .hq-near.hq-near .hg-slot[data-inspected="true"] + .hg-slot {
+  margin-inline-start: var(--fan-inspect-gap);
+}
+
+html body .hg-table .hq-near.hq-near .hg-slot[data-inspected="true"] .hg-inspect-card {
+  transform: translateY(calc(var(--fan-y) - 8px)) rotate(var(--fan-rot));
+}
+
+html body .hg-table .hq-near.hq-near .hg-slot:is(:hover, :focus-within) .hg-inspect-card {
+  transform: translateY(var(--fan-lift)) rotate(0deg) scale(1.03);
+}
+
+/* Natural card height & readable uncropped text inside the fanned hand */
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card.ptf-card--arena {
+  width: 100%;
+  aspect-ratio: auto;
+  height: auto;
+  min-height: 0;
+  grid-template-rows: var(--fan-art-h) auto auto auto;
+  align-content: start;
+  overflow: visible;
+}
+
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card--arena .ptf-card-art {
+  height: 100%;
+  min-height: 0;
+}
+
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card--arena .ptf-card-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card--arena .ptf-card-head {
+  height: auto;
+  min-height: 26px;
+  padding: 3px var(--fan-head-gutter) 3px 5px;
+  overflow: visible;
+}
+
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card--arena .ptf-card-name {
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  line-height: 1.12;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  -webkit-line-clamp: unset;
+}
+
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card--arena .ptf-card-rules {
+  display: block;
+  height: auto;
+  max-height: none;
+  min-height: 4.2em;
+  padding: 5px var(--fan-rules-gutter) 6px 7px;
+  font-size: 13px;
+  line-height: 1.28;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+  -webkit-line-clamp: unset;
+  clip-path: none;
+}
+
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card--arena .ptf-card-ribbon {
+  padding-inline: 3px var(--fan-ribbon-gutter);
+}
+
+/* Desktop fan (+/-10deg): compact n=5 hand without gratuitous horizontal scroll */
+@container (min-width: 531px) {
+  html body .hg-table .hq-near.hq-near .hg-hand {
+    --fan-w: clamp(146px, 15.6cqw, 162px);
+    --fan-deg: 10deg;
+    --fan-drop: 16px;
+    --fan-lift: -12px;
+    --fan-pad-x: 24px;
+    --fan-overlap: 18px;
+    --fan-inspect-gap: 6px;
+    --fan-rules-gutter: 26px;
+    --fan-head-gutter: 10px;
+    --fan-ribbon-gutter: 16px;
+    --fan-art-h: 66px;
+    margin-top: -18px;
+    padding-top: 24px;
+  }
+
+  html body .hg-table .hq-near.hq-near .hg-slot {
+    --fan-rot: clamp(-10deg, calc(var(--fan-pos, 0) * var(--fan-deg)), 10deg);
+  }
+}
+
+/* Phone headroom so .hq-far clears the compact nav */
+@media (max-width: 530px) {
+  html body .hg-table .hq-far.hq-far {
+    margin-block-start: 8px;
+  }
+}
+
+/* Keep the printed status clear of the neighboring card edge. */
+html body .hg-table .hq-near.hq-near .hg-hand .ptf-card--arena .ptf-card-ribbon {
+  justify-content: center; gap: 5px; padding-inline: 3px var(--fan-overlap);
+}
+@media (max-width: 530px) {
+  html body .hg-table .hq-far .hq-manifest { flex: 0 0 auto; }
+  html body .hg-table .hq-far .hq-manifest small { white-space: nowrap; }
+  html body .hg-table-shell > .hg-log {
+    white-space: normal; overflow-wrap: anywhere; line-height: 1.2;
+    max-width: min(45vw, calc(100vw - 162px));
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+  }
+}

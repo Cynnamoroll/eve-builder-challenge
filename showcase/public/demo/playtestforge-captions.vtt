@@ -1,0 +1,111 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:03.000
+[Harbor Guild · Original Rules]
+Smuggler wins nearly 9 games in 10 (simulated bots).
+
+2
+00:00:03.100 --> 00:00:05.900
+Tide Ledger fires +1 bonus draw after Bribe Dockmaster:
+the hand refills to 5 cards (Deck 5).
+
+3
+00:00:06.200 --> 00:00:09.200
+Tide Ledger lifts into eve's audit view.
+Legacy trace 54e3d375 measures Smuggler at 87.0%.
+
+4
+00:00:09.300 --> 00:00:11.600
+Model proposes Tide Ledger draw: 1 -> 0,
+keeping the +2 Coin refund intact.
+
+5
+00:00:11.700 --> 00:00:15.100
+Hard pause at agent.approval: automated test driver approved
+(not human). Live Harbor Guild files stay unchanged.
+
+6
+00:00:15.400 --> 00:00:18.800
+Why cut bonus draw instead of +2 Coin?
+Original: 87.2%. Cutting coin refund misses target (76.5% / 23.0%).
+
+7
+00:00:18.900 --> 00:00:22.300
+Cutting bonus draw (1 -> 0) lands Smuggler at 46.2%
+while keeping Tide Ledger's +2 Coin engine.
+
+8
+00:00:22.500 --> 00:00:25.000
+[Same Opening Play · Candidate Rules (draw: 0)]
+Bonus draw is removed; +2 Coin refund still fires.
+
+9
+00:00:25.100 --> 00:00:27.450
+Four cards settle where five sat before (Deck 6).
+The hand-refill loop stops.
+
+10
+00:00:27.550 --> 00:00:29.750
+5 cards vs. 4 cards on one matched play.
+Next: test 1,200 matched simulated games per arm.
+
+11
+00:00:30.000 --> 00:00:34.400
+[Separate Fresh Trial · Driver Supplied & Approved]
+Testing Tide Ledger draw: 1 -> 0 across all three guilds.
+
+12
+00:00:34.500 --> 00:00:40.000
+Smuggler 89.9% -> 52.8%, Merchant 31.5% -> 50.1%,
+Dockwarden 28.6% -> 47.1%. All 3 inside 45-55% (8/8 PASS).
+
+13
+00:00:40.400 --> 00:00:45.200
+Four-batch replication (1,200 games/arm each):
+Batch 1-3 fail strict 8/8 checks; only Batch 4 passes.
+
+14
+00:00:45.300 --> 00:00:49.650
+Decision: HOLD THE BASELINE (1 of 4 batches passed).
+No live game files are modified.
+
+15
+00:00:49.950 --> 00:00:53.300
+[Different Game · Arena Duel (1v1 combat, no cards)]
+Vanguard vs. Ranger · Edit: Vanguard strike damage 12 -> 10.
+
+16
+00:00:53.500 --> 00:00:57.600
+Arena Duel holdout (400 simulated duels/arm):
+Vanguard 86.8% -> 48.8% (347 -> 195 / 400).
+
+17
+00:00:57.700 --> 00:01:00.650
+Ranger rises 13.2% -> 51.2% (53 -> 205 / 400).
+Both fighters land inside 45-55% (PASS).
+
+18
+00:01:01.000 --> 00:01:04.000
+[Portability Rule] With a simulator (Harbor Guild,
+Arena Duel): eve runs a verified holdout trial.
+
+19
+00:01:04.100 --> 00:01:06.650
+With logs only (no simulator adapter):
+eve records a hypothesis only (trial: null).
+
+20
+00:01:07.000 --> 00:01:11.050
+[Back to Harbor Guild · Archived Print-Sheet PDF]
+Built under an older 42-58% rule; blocked under 45-55%.
+
+21
+00:01:11.400 --> 00:01:14.600
+[Harbor Guild Summary] Inspect. Pause. Verify.
+Eve tests a candidate; the baseline stays.
+
+22
+00:01:14.700 --> 00:01:17.600
+Simulated bots · Test driver approved recorded runs.
+Live Harbor Guild files remain unchanged.

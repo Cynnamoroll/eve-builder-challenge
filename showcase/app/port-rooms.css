@@ -1,0 +1,287 @@
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) {
+  --pf-sea: #07111b;
+  --pf-paper: #efe4cd;
+  --pf-paper-alt: #e5d6b8;
+  --pf-ink: #142230;
+  --pf-ink-muted: #465462;
+  --pf-rule: rgba(20, 34, 48, 0.22);
+  --pf-rule-strong: rgba(20, 34, 48, 0.42);
+  --pf-brass: #c7a059;
+  --pf-oxblood: #521a21;
+  --pf-teal: #1b5c63;
+  --pf-pass: #1d5a37;
+  --pf-fail: #852020;
+  --pf-warn: #7c4f0d;
+  --pf-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --pf-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --pf-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  min-height: 100dvh;
+  overflow: visible;
+  color: var(--pf-paper);
+  font-family: var(--pf-sans);
+  background: linear-gradient(180deg, rgba(7, 17, 27, 0.78), rgba(7, 17, 27, 0.88) 44%, rgba(7, 17, 27, 0.94)), url("/art/arena-playmat-1440.webp") center top / cover no-repeat fixed #07111b;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .guild-nav {
+  position: relative;
+  z-index: 30;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px 28px 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-summary,
+html body .guild-shell[data-room="table"] .guild-log-details[open] > .guild-log-summary {
+  background: linear-gradient(180deg, #521a21, #3c1117);
+  color: #efe4cd;
+  border: 1px solid rgba(199, 160, 89, 0.65);
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(239, 228, 205, 0.08), 0 6px 18px rgba(4, 10, 17, 0.45);
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: 0.03em;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-nav-emblem,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-nav-emblem { color: #c7a059; }
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-room,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-log-room { color: #efe4cd; }
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-details[open] .guild-log-panel,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-log-panel {
+  background: linear-gradient(180deg, #521a21, #381016);
+  color: #efe4cd;
+  border: 1px solid rgba(199, 160, 89, 0.65);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(239, 228, 205, 0.09), 0 20px 44px rgba(3, 8, 14, 0.72);
+  padding: 12px;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-details[open] .guild-log-brand,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-log-brand {
+  color: #c7a059;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(199, 160, 89, 0.35);
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-details[open] .guild-log-rooms,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-log-rooms { display: flex; flex-direction: column; gap: 3px; }
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-details[open] .guild-log-btn,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-log-btn {
+  color: #efe4cd;
+  background: transparent;
+  border: 1px solid transparent;
+  border-left: 2px solid transparent;
+  border-radius: 2px;
+  padding: 7px 10px;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-details[open] .guild-log-btn:hover,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-log-btn:hover {
+  background: rgba(199, 160, 89, 0.16);
+  border-left-color: #c7a059;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-details[open] .guild-log-btn:is([aria-current="page"], [aria-pressed="true"], [data-active="true"], .is-active),
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-log-btn:is([aria-current="page"], [aria-pressed="true"], [data-active="true"], .is-active) {
+  background: #efe4cd;
+  color: #142230;
+  border-color: #c7a059;
+  border-left: 3px solid #c7a059;
+  font-weight: 600;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]) .guild-log-details[open] .guild-nav-status,
+html body .guild-shell[data-room="table"] .guild-log-details[open] .guild-nav-status {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(199, 160, 89, 0.28);
+  color: #d8ccb3;
+  font-size: 0.72rem;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) main.guild-room {
+  display: block;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 28px 64px;
+  box-sizing: border-box;
+  background: transparent;
+  overflow: visible;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .guild-room-panel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+  overflow: visible;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .port-heading {
+  margin: 0 0 24px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid rgba(199, 160, 89, 0.45);
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .port-heading .port-kicker {
+  margin: 0 0 6px;
+  color: var(--pf-brass);
+  font-family: var(--pf-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .port-heading h1 {
+  margin: 0 0 6px;
+  color: var(--pf-paper);
+  font-family: var(--pf-serif);
+  font-size: clamp(2.15rem, 4.25vw, 4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .port-heading p:not(.port-kicker) {
+  margin: 0;
+  max-width: 68ch;
+  color: #d7ccb4;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-section {
+  background: linear-gradient(180deg, #f3ead7, #efe4cd 180px, #ebe0c8);
+  color: var(--pf-ink);
+  border: 1px solid rgba(199, 160, 89, 0.72);
+  border-radius: 2px;
+  box-shadow: 0 0 0 7px #521a21, 0 0 0 8px rgba(199, 160, 89, 0.48), 0 24px 54px rgba(3, 8, 14, 0.64);
+  overflow: visible;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-section-header {
+  padding: 20px 26px 16px;
+  background: rgba(20, 34, 48, 0.03);
+  border-bottom: 1px solid var(--pf-rule-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 18px;
+}
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-section-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-section-eyebrow { color: var(--pf-oxblood); font-family: var(--pf-mono); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-section-title { margin: 0; color: var(--pf-ink); font-family: var(--pf-serif); font-size: clamp(1.25rem, 2.2vw, 1.65rem); font-weight: 700; line-height: 1.2; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-section-body { padding: 20px 26px 26px; color: var(--pf-ink); font-size: 0.94rem; line-height: 1.55; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-mono { font-family: var(--pf-mono); font-variant-numeric: tabular-nums; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-provenance-strip { margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--pf-rule); color: var(--pf-ink-muted); font-size: 0.76rem; }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-badge { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 2px; border: 1px solid var(--pf-rule-strong); background: rgba(20, 34, 48, 0.06); color: var(--pf-ink); font-family: var(--pf-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-badge-pass { color: var(--pf-pass); border-color: rgba(29, 90, 55, 0.45); background: rgba(29, 90, 55, 0.09); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-badge-fail { color: var(--pf-fail); border-color: rgba(133, 32, 32, 0.45); background: rgba(133, 32, 32, 0.09); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-badge-teal { color: var(--pf-teal); border-color: rgba(27, 92, 99, 0.45); background: rgba(27, 92, 99, 0.09); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-badge-warn { color: var(--pf-warn); border-color: rgba(124, 79, 13, 0.45); background: rgba(124, 79, 13, 0.1); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-btn { background: transparent; color: var(--pf-ink); border: 1px solid var(--pf-rule-strong); border-radius: 2px; padding: 6px 12px; font-weight: 600; cursor: pointer; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-btn-primary { background: var(--pf-oxblood); color: var(--pf-paper); border-color: var(--pf-brass); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-btn-sm { padding: 4px 10px; font-size: 0.78rem; }
+
+html body .guild-shell[data-room]:not([data-room="table"]) :is(.guild-log-summary, .guild-log-btn, .ptf-btn, .ptf-seg-item, .ptf-tabs-tab, .ptf-chapter-btn):focus-visible,
+html body .guild-shell[data-room="table"] .guild-log-details[open] :is(.guild-log-summary, .guild-log-btn):focus-visible { outline: 2px solid #c7a059; outline-offset: 2px; box-shadow: 0 0 0 4px rgba(82, 26, 33, 0.32); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-seg { position: relative; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 3px; background: rgba(20, 34, 48, 0.07); border: 1px solid var(--pf-rule-strong); border-radius: 2px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-seg-indicator { background: var(--pf-oxblood); border: 1px solid rgba(199, 160, 89, 0.75); border-radius: 2px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-seg-item { position: relative; z-index: 1; background: transparent; color: var(--pf-ink); border: 0; border-radius: 2px; padding: 5px 11px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-seg-item:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [data-checked], [data-active="true"]) { color: var(--pf-paper); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-seg:not(:has(.ptf-seg-indicator)) .ptf-seg-item:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [data-checked], [data-active="true"]) { background: var(--pf-oxblood); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) :is(.ptf-codex-grid, .ptf-codex-grid--showcase) { gap: 24px 20px; align-items: start; padding-top: 8px; }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-tabs-list { display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid var(--pf-rule-strong); margin-bottom: 18px; background: transparent; padding: 0; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-tabs-tab { background: transparent; color: var(--pf-ink-muted); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 14px; font-family: var(--pf-serif); font-size: 0.95rem; font-weight: 600; cursor: pointer; margin-bottom: -1px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-tabs-tab:is([aria-selected="true"], [data-selected], [data-active="true"]) { color: var(--pf-oxblood); border-bottom-color: var(--pf-oxblood); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-gate-banner { background: rgba(20, 34, 48, 0.045); color: var(--pf-ink); border: 0; border-top: 1px solid var(--pf-rule-strong); border-bottom: 1px solid var(--pf-rule-strong); border-left: 3px solid var(--pf-oxblood); border-radius: 0; padding: 10px 14px; margin-bottom: 18px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-diff-numbers { display: inline-flex; align-items: baseline; gap: 8px; font-variant-numeric: tabular-nums; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-diff-old { color: var(--pf-ink-muted); text-decoration: line-through; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-diff-new { color: var(--pf-teal); font-weight: 700; }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0; border-top: 1px solid var(--pf-rule-strong); border-bottom: 1px solid var(--pf-rule-strong); margin-bottom: 20px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-card { background: transparent; border: 0; border-right: 1px solid var(--pf-rule); border-radius: 0; box-shadow: none; padding: 12px 14px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-card:last-child { border-right: 0; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-label { color: var(--pf-ink-muted); font-family: var(--pf-mono); font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-value { color: var(--pf-ink); font-family: var(--pf-serif); font-size: 1.45rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-sub { color: var(--pf-ink-muted); font-size: 0.78rem; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-meter-track { background: rgba(20, 34, 48, 0.15); border-radius: 1px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-meter-indicator { background: var(--pf-oxblood); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; background: transparent; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-table th { text-align: left; padding: 8px 10px; color: var(--pf-ink-muted); font-family: var(--pf-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1.5px solid var(--pf-ink); background: transparent; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-table td { padding: 8px 10px; color: var(--pf-ink); border-bottom: 1px solid var(--pf-rule); vertical-align: middle; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-table tbody tr:hover { background: rgba(20, 34, 48, 0.04); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-matchup-list { border-top: 1px solid var(--pf-rule-strong); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-matchup-row { background: transparent; border: 0; border-bottom: 1px solid var(--pf-rule); border-radius: 0; box-shadow: none; padding: 9px 4px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-ci-track { background: rgba(20, 34, 48, 0.14); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-ci-midline { background: var(--pf-rule-strong); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-ci-band { background: rgba(27, 92, 99, 0.24); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-ci-whisker { background: var(--pf-ink); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-ci-dot { background: var(--pf-oxblood); border-color: var(--pf-paper); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-ci-dot-before { background: var(--pf-ink-muted); border-color: var(--pf-paper); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-data-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-card-panel { background: transparent; border: 0; border-top: 1px solid var(--pf-rule-strong); border-radius: 0; box-shadow: none; padding: 14px 0 0; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-denial-card { background: rgba(133, 32, 32, 0.06); border: 0; border-top: 1px solid rgba(133, 32, 32, 0.4); border-left: 3px solid var(--pf-fail); border-radius: 0; box-shadow: none; padding: 12px 14px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-caveat-box { background: rgba(199, 160, 89, 0.14); color: var(--pf-ink); border: 0; border-left: 3px solid var(--pf-brass); border-radius: 0; padding: 11px 14px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-timeline { border-left: 1px solid var(--pf-brass); padding-left: 16px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-timeline-item { border-bottom: 1px solid var(--pf-rule); padding: 10px 10px 10px 28px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-timeline-marker { left: 9px; top: 14px; background: var(--pf-oxblood); border: 2px solid var(--pf-brass); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-film-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(260px, 1fr); gap: 22px; align-items: start; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-film-player-wrap { background: var(--pf-sea); border: 1px solid rgba(199, 160, 89, 0.65); border-radius: 2px; box-shadow: inset 0 0 0 1px rgba(239, 228, 205, 0.08), 0 12px 28px rgba(7, 17, 27, 0.35); overflow: hidden; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-film-video { display: block; width: 100%; background: #07111b; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-film-controls-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; background: #0d1b28; color: var(--pf-paper); border-top: 1px solid rgba(199, 160, 89, 0.35); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-film-controls-bar .ptf-btn:not(.ptf-btn-primary) { color: var(--pf-paper); border-color: rgba(199, 160, 89, 0.45); }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-film-chapters { background: transparent; border: 0; border-top: 1px solid var(--pf-rule-strong); border-radius: 0; padding: 12px 0 0; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-chapter-list { display: flex; flex-direction: column; gap: 0; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-chapter-btn { width: 100%; text-align: left; background: transparent; color: var(--pf-ink); border: 0; border-bottom: 1px solid var(--pf-rule); border-left: 3px solid transparent; border-radius: 0; padding: 10px 10px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-chapter-btn:hover { background: rgba(199, 160, 89, 0.14); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-chapter-btn:is([aria-current="true"], [aria-pressed="true"], [data-active="true"], .is-active) { background: rgba(82, 26, 33, 0.09); border-left-color: var(--pf-oxblood); }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-chapter-time { color: var(--pf-oxblood); font-family: var(--pf-mono); font-size: 0.78rem; font-weight: 700; flex-shrink: 0; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-chapter-copy { color: var(--pf-ink); font-size: 0.88rem; line-height: 1.4; }
+
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-film-pending { background: radial-gradient(circle at 48% 30%, rgba(82, 26, 33, 0.34), #07111b 74%); color: var(--pf-paper); border: 1px dashed rgba(199, 160, 89, 0.58); border-radius: 2px; padding: 26px 22px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-contract-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-contract-chip { background: rgba(239, 228, 205, 0.07); color: var(--pf-paper); border: 1px solid rgba(199, 160, 89, 0.38); border-radius: 2px; padding: 4px 9px; font-family: var(--pf-mono); font-size: 0.75rem; }
+
+@media (max-width: 820px) {
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) { background-attachment: scroll; }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .guild-nav { padding: 12px 14px 0; }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) main.guild-room { padding: 14px 14px 44px; }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-section { box-shadow: 0 0 0 5px #521a21, 0 0 0 6px rgba(199, 160, 89, 0.48), 0 16px 34px rgba(3, 8, 14, 0.56); }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) :is(.ptf-section-header, .ptf-section-body) { padding: 14px 16px; }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) :is(.ptf-film-grid, .ptf-data-grid-2) { grid-template-columns: 1fr; }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-card { border-right: 0; border-bottom: 1px solid var(--pf-rule); }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-kpi-card:last-child { border-bottom: 0; }
+  html body .guild-shell[data-room]:not([data-room="table"]):not([data-room="exports"]) .ptf-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+}

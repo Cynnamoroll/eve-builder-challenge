@@ -1,0 +1,35 @@
+section,subject,metric,baseline_value,patched_value,paired_delta,ci95_lower,ci95_upper,split_label,reused_split,gate_status,notes
+meta,patch-tide-ledger-draw-0,patch_title,,Remove Tide Ledger Trigger Draw (draw 1 -> 0),,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,Measured strictly under deterministic heuristic bots (Greedy-Tempo and Engine-First) on seeded side-swapped pairs. Results diagnose bot-policy balance and do not prove the game is balanced for human meta-play.
+patch_edit,tide_ledger,draw,1,0,-1,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,Tide Ledger holds the highest card-played win-rate lift and fuels self-refilling Contraband chains; removing its bonus trigger draw (draw 1 -> 0) preserves its +2 Coin engine identity while cutting runaway chains.
+archetype_summary,smuggler,win_rate,0.9012,0.4713,-0.4300,-0.4688,-0.3900,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,Paired bootstrap 95% CI over 400 seed pairs (1000 resamples)
+archetype_summary,merchant,win_rate,0.3000,0.5288,0.2288,0.1913,0.2675,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,Paired bootstrap 95% CI over 400 seed pairs (1000 resamples)
+archetype_summary,dockwarden,win_rate,0.2988,0.5000,0.2013,0.1688,0.2362,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,Paired bootstrap 95% CI over 400 seed pairs (1000 resamples)
+matchup_delta,smuggler_vs_merchant,deck_a_win_rate,0.8900,0.4325,-0.4575,-0.5150,-0.4025,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,median_turn 2.0 -> 4.0; stalemate 0.0% -> 0.0%
+matchup_delta,smuggler_vs_dockwarden,deck_a_win_rate,0.9125,0.5100,-0.4025,-0.4575,-0.3500,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,median_turn 3.0 -> 4.0; stalemate 0.0% -> 0.0%
+matchup_delta,merchant_vs_dockwarden,deck_a_win_rate,0.4900,0.4900,0.0000,0.0000,0.0000,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,median_turn 4.0 -> 4.0; stalemate 0.0% -> 0.0%
+gate_check,archetype_wr_smuggler,smuggler overall win rate (bot policy),,47.1%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: 42%–58%
+gate_check,archetype_wr_merchant,merchant overall win rate (bot policy),,52.9%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: 42%–58%
+gate_check,archetype_wr_dockwarden,dockwarden overall win rate (bot policy),,50.0%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: 42%–58%
+gate_check,matchup_wr_smuggler_vs_merchant,smuggler vs merchant win rate,,43.3%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: 36%–64%
+gate_check,matchup_wr_smuggler_vs_dockwarden,smuggler vs dockwarden win rate,,51.0%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: 36%–64%
+gate_check,matchup_wr_merchant_vs_dockwarden,merchant vs dockwarden win rate,,49.0%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: 36%–64%
+gate_check,stalemate_cap,Overall turn-cap stalemate rate,,0.0%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: <= 25%
+gate_check,stalemate_increase,Stalemate rate increase vs baseline,,+0.0%,,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,threshold: <= +8%
+card_lift,harbor_convoy,Harbor Convoy,0.5237,0.5603,0.0366,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=merchant; games_played=443; avg_turn=2.84
+card_lift,customs_house,Customs House,0.3279,0.5494,0.2215,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=merchant; games_played=770; avg_turn=1.43
+card_lift,hidden_cove,Hidden Cove,0.0931,0.5047,0.4116,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=smuggler; games_played=747; avg_turn=2.54
+card_lift,tide_ledger,Tide Ledger,0.9173,0.4796,-0.4377,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=smuggler; games_played=786; avg_turn=1.32
+card_lift,night_skiff,Night Skiff,0.9081,0.4778,-0.4302,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=smuggler; games_played=789; avg_turn=1.99
+card_lift,bribe_dockmaster,Bribe Dockmaster,0.9081,0.3905,-0.5175,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=smuggler; games_played=752; avg_turn=1.85
+card_lift,ledger_clerk,Ledger Clerk,0.3347,0.3691,0.0344,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=merchant; games_played=607; avg_turn=2.25
+card_lift,harbor_chain,Harbor Chain,0.2792,0.3194,0.0402,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=dockwarden; games_played=720; avg_turn=1.45
+card_lift,toll_bell,Toll Bell,0.2748,0.2907,0.0159,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=dockwarden; games_played=702; avg_turn=1.93
+card_lift,fog_signal,Fog Signal,-0.0869,0.2771,0.3640,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=smuggler; games_played=719; avg_turn=2.42
+card_lift,flagship_warrant,Flagship Warrant,0.3766,0.2557,-0.1208,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=dockwarden; games_played=114; avg_turn=3.31
+card_lift,iron_pier,Iron Pier,0.2565,0.2417,-0.0148,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=dockwarden; games_played=629; avg_turn=2.71
+card_lift,false_manifest,False Manifest,0.1316,0.1187,-0.0130,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=smuggler; games_played=750; avg_turn=2.07
+card_lift,spice_barge,Spice Barge,0.2272,0.0343,-0.1929,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=merchant; games_played=537; avg_turn=2.58
+card_lift,signal_lantern,Signal Lantern,0.1597,0.0271,-0.1326,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=dockwarden; games_played=512; avg_turn=2.60
+card_lift,patrol_cutter,Patrol Cutter,0.1791,0.0062,-0.1729,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=dockwarden; games_played=709; avg_turn=2.18
+card_lift,charter_broker,Charter Broker,0.0369,-0.0122,-0.0491,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=merchant; games_played=398; avg_turn=2.39
+card_lift,gilded_crane,Gilded Crane,-0.0566,-0.0240,0.0326,,,Fresh Retune Validation Split (seeds 20001-20200),false,PASSED,archetype=merchant; games_played=545; avg_turn=2.32

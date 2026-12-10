@@ -1,0 +1,177 @@
+{
+  "schemaVersion": 1,
+  "profile": {
+    "gameId": "bastion-skirmish",
+    "rulesVersion": "0.4.0",
+    "metric": {
+      "id": "win-rate",
+      "unit": "fraction",
+      "group": "striker",
+      "target": [
+        0.45,
+        0.55
+      ],
+      "minSamples": 20
+    },
+    "tunables": [
+      {
+        "id": "striker.dash_cooldown_ms",
+        "current": 3000,
+        "min": 2000,
+        "max": 5000,
+        "step": 500
+      },
+      {
+        "id": "striker.base_damage",
+        "current": 18,
+        "min": 12,
+        "max": 24,
+        "step": 1
+      }
+    ]
+  },
+  "data": {
+    "id": "observed-playtest-batch-04",
+    "gameId": "bastion-skirmish",
+    "rulesVersion": "0.4.0",
+    "metricId": "win-rate",
+    "source": "observed",
+    "rows": [
+      {
+        "matchId": "m-01",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-02",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-03",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-04",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-05",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-06",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-07",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-08",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-09",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-10",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-11",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-12",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-13",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-14",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-15",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-16",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-17",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-18",
+        "group": "striker",
+        "value": 1
+      },
+      {
+        "matchId": "m-19",
+        "group": "striker",
+        "value": 0
+      },
+      {
+        "matchId": "m-20",
+        "group": "striker",
+        "value": 0
+      },
+      {
+        "matchId": "m-21",
+        "group": "striker",
+        "value": 0
+      },
+      {
+        "matchId": "m-22",
+        "group": "striker",
+        "value": 0
+      },
+      {
+        "matchId": "m-23",
+        "group": "striker",
+        "value": 0
+      },
+      {
+        "matchId": "m-24",
+        "group": "striker",
+        "value": 0
+      },
+      {
+        "matchId": "m-25",
+        "group": "striker",
+        "value": null
+      },
+      {
+        "matchId": "m-01",
+        "group": "warden",
+        "value": 0
+      },
+      {
+        "matchId": "m-19",
+        "group": "warden",
+        "value": 1
+      }
+    ]
+  }
+}

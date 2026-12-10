@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "profile": {
+    "gameId": "cinder-run",
+    "rulesVersion": "0.1.0",
+    "metric": {
+      "id": "match_duration",
+      "unit": "s",
+      "group": "standard",
+      "target": [180, 210],
+      "minSamples": 10
+    },
+    "tunables": [
+      {
+        "id": "wave_count",
+        "current": 8,
+        "min": 4,
+        "max": 12,
+        "step": 1
+      },
+      {
+        "id": "spawn_interval_s",
+        "current": 15,
+        "min": 8,
+        "max": 25,
+        "step": 1
+      },
+      {
+        "id": "boss_hp",
+        "current": 400,
+        "min": 200,
+        "max": 800,
+        "step": 25
+      }
+    ]
+  },
+  "data": {
+    "id": "sim-batch-01",
+    "gameId": "cinder-run",
+    "rulesVersion": "0.1.0",
+    "metricId": "match_duration",
+    "source": "simulated",
+    "rows": [
+      { "matchId": "m-01", "group": "standard", "value": 232, "seed": 101 },
+      { "matchId": "m-02", "group": "standard", "value": 241, "seed": 102 },
+      { "matchId": "m-03", "group": "standard", "value": 229, "seed": 103 },
+      { "matchId": "m-04", "group": "standard", "value": 246, "seed": 104 },
+      { "matchId": "m-05", "group": "standard", "value": 238, "seed": 105 },
+      { "matchId": "m-06", "group": "standard", "value": 235, "seed": 106 },
+      { "matchId": "m-07", "group": "standard", "value": 244, "seed": 107 },
+      { "matchId": "m-08", "group": "standard", "value": 231, "seed": 108 },
+      { "matchId": "m-09", "group": "standard", "value": 240, "seed": 109 },
+      { "matchId": "m-10", "group": "standard", "value": 236, "seed": 110 },
+      { "matchId": "m-11", "group": "standard", "value": 245, "seed": 111 },
+      { "matchId": "m-12", "group": "standard", "value": 239, "seed": 112 },
+      { "matchId": "m-13", "group": "standard", "value": null, "seed": 113 },
+      { "matchId": "m-14", "group": "blitz", "value": 124, "seed": 114 },
+      { "matchId": "m-15", "group": "blitz", "value": 128, "seed": 115 }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "version": "v2-locked",
+  "title": "PlaytestForge \u2014 The Tide Ledger Trial",
+  "durationSec": 78.0,
+  "fps": 30,
+  "frames": 2340,
+  "lockedVideoSha256": "39ab9fa2b9da4c80ed934ab0191354161d482aa7956ce4a96595995c3d4e2c09",
+  "chapters": [
+    {
+      "id": "ch-01",
+      "title": "Harbor Guild: Broken Hand",
+      "startSec": 0.0,
+      "endSec": 6.0,
+      "summary": "Original rules on Seed #10001: Tide Ledger fires +1 bonus draw and refills the hand to 5 cards."
+    },
+    {
+      "id": "ch-02",
+      "title": "Trace & Approval Gate",
+      "startSec": 6.0,
+      "endSec": 15.2,
+      "summary": "Legacy trace 54e3d375 flags Tide Ledger draw: 1 -> 0; eve pauses at agent.approval (test driver approved)."
+    },
+    {
+      "id": "ch-03",
+      "title": "Why Cut Draw, Not +2 Coin",
+      "startSec": 15.2,
+      "endSec": 22.4,
+      "summary": "Four-edit check shows draw: 1 -> 0 lands at 46.2% while keeping Tide Ledger's +2 Coin identity."
+    },
+    {
+      "id": "ch-04",
+      "title": "Same Opening Play (4 Cards)",
+      "startSec": 22.4,
+      "endSec": 29.8,
+      "summary": "Candidate rules on Seed #10001 settle at 4 cards with +2 Coin kept, bridging to 1,200 simulated games."
+    },
+    {
+      "id": "ch-05",
+      "title": "Fresh 200-Seed Holdout",
+      "startSec": 29.8,
+      "endSec": 40.2,
+      "summary": "All 3 guilds land inside 45-55%: Smuggler 89.9% -> 52.8%, Merchant 31.5% -> 50.1%, Dockwarden 28.6% -> 47.1% (8/8 PASS)."
+    },
+    {
+      "id": "ch-06",
+      "title": "Four-Batch Replication: Hold",
+      "startSec": 40.2,
+      "endSec": 49.8,
+      "summary": "Across four 200-seed batches, only 1 of 4 passes all 8 checks; baseline is held and live files stay unchanged."
+    },
+    {
+      "id": "ch-07",
+      "title": "Different Game: Arena Duel",
+      "startSec": 49.8,
+      "endSec": 60.8,
+      "summary": "Non-card 1v1 combat (Vanguard strike 12 -> 10, armor 2 kept): Vanguard 86.8% -> 48.8%, Ranger 13.2% -> 51.2% (PASS)."
+    },
+    {
+      "id": "ch-08",
+      "title": "Portability Rule",
+      "startSec": 60.8,
+      "endSec": 66.8,
+      "summary": "With a simulator (Harbor Guild, Arena Duel): Verified Trial. Logs only (no simulator): Hypothesis Only (trial: null)."
+    },
+    {
+      "id": "ch-09",
+      "title": "Back to Harbor: Archive Caveat",
+      "startSec": 66.8,
+      "endSec": 71.2,
+      "summary": "Archived sample print-sheet PDF reflects an older 42-58% rule and is blocked under today's 45-55% policy."
+    },
+    {
+      "id": "ch-10",
+      "title": "Harbor Guild Summary",
+      "startSec": 71.2,
+      "endSec": 78.0,
+      "summary": "Inspect, pause, verify: eve tests candidates on locked holdouts while live Harbor Guild files stay unchanged."
+    }
+  ]
+}

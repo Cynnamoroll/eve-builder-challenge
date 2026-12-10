@@ -1,15 +1,23 @@
+import { type AuthFn, localDev, vercelOidc } from "eve/channels/auth";
 import { eveChannel } from "eve/channels/eve";
-import { localDev, placeholderAuth, vercelOidc } from "eve/channels/auth";
+import { authenticateRequest } from "../lib/auth";
 
+const labSessionAuth: AuthFn<Request> = async (request) => {
+  const principal = authenticateRequest(request);
+  // Let localDev() handle local development when no explicit cookie/bearer was sent
+  if (!principal || principal.authenticator === "local-dev") {
+    return null;
+  }
+  return {
+    authenticator: principal.authenticator,
+    principalId: principal.principalId,
+    principalType: principal.principalType,
+    attributes: { role: "designer" },
+  };
+};
+
+// Protected route policy: NEVER uses none().
+// Production/hosted requests fail closed (401) unless authenticated via lab access session/bearer or Vercel OIDC.
 export default eveChannel({
-  auth: [
-    // Lets the eve TUI and your Vercel deployments reach the deployed agent.
-    vercelOidc(),
-    // Open on localhost for `eve dev` and the REPL; ignored in production.
-    localDev(),
-    // This placeholder will not allow browser requests in production.
-    // Replace it with your app's auth provider, like Auth.js or Clerk,
-    // or use none() for a public demo.
-    placeholderAuth(),
-  ],
+  auth: [labSessionAuth, vercelOidc(), localDev()],
 });

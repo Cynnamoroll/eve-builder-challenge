@@ -1,0 +1,200 @@
+/* Full-bleed 100dvw x 100dvh open-mat arena (app/open-mat.css & showcase/app/open-mat.css).
+   Optional structural notes: moving <picture class="hg-mat-picture"> directly under .hg-table/.ptf-arena-board
+   lets .hg-open-mat keep position:relative; placing .ptf-arena-board first in replay DOM removes flex order. */
+html:has(.hg-table-shell, .ptf-arena-board), body:has(.hg-table-shell, .ptf-arena-board) {
+  margin: 0; padding: 0; width: 100%; min-height: 100dvh; background: #07171c; overflow-x: clip;
+}
+.guild-shell { position: relative; min-height: 100dvh; }
+.guild-nav--floating { position: fixed; top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; z-index: 60; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; padding: 0; background: transparent; border: 0; box-shadow: none; pointer-events: none; }
+.guild-log-details { position: relative; pointer-events: auto; }
+.guild-log-summary { list-style: none; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; background: rgba(9, 15, 24, 0.84); border: 1px solid rgba(214, 180, 114, 0.34); color: #f3ead8; font-size: 0.8rem; font-weight: 600; cursor: pointer; backdrop-filter: blur(10px); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.38); }
+.guild-log-summary::-webkit-details-marker { display: none; }
+.guild-log-summary:focus-visible { outline: 2px solid #f2c97d; outline-offset: 2px; }
+.guild-log-room { padding: 1px 7px; border-radius: 999px; background: rgba(242, 201, 125, 0.16); color: #f6d58e; font-size: 0.72rem; }
+.guild-log-panel { position: absolute; top: calc(100% + 8px); left: 0; min-width: 196px; padding: 10px; border-radius: 12px; background: rgba(10, 17, 27, 0.96); border: 1px solid rgba(214, 180, 114, 0.32); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); backdrop-filter: blur(12px); }
+.guild-log-brand { font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(235, 223, 198, 0.72); padding: 2px 8px 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.08); margin-bottom: 6px; }
+.guild-log-rooms { display: flex; flex-direction: column; gap: 4px; }
+.guild-log-btn { width: 100%; text-align: left; padding: 7px 10px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #e9eef6; font-size: 0.84rem; font-weight: 500; cursor: pointer; }
+.guild-log-btn:hover, .guild-log-btn:focus-visible { background: rgba(255, 255, 255, 0.08); outline: 2px solid #f2c97d; outline-offset: -2px; }
+.guild-log-btn.is-active { background: rgba(242, 201, 125, 0.18); border-color: rgba(242, 201, 125, 0.42); color: #fbe1a8; font-weight: 700; }
+.guild-nav--floating .guild-nav-status { pointer-events: auto; display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 999px; background: rgba(9, 15, 24, 0.84); border: 1px solid rgba(155, 242, 198, 0.28); color: #cdeee0; font-size: 0.74rem; font-weight: 600; backdrop-filter: blur(10px); white-space: nowrap; }
+.hg-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.guild-room[data-room="table"] { padding: 0; margin: 0; max-width: none; }
+.guild-room:not([data-room="table"]) { padding-top: 60px; }
+#harbor-replay.hg-table-stage { padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#harbor-replay.hg-table-stage .ptf-arena-board--showcase { position: relative; min-height: 100dvh; width: 100%; border-radius: 0; margin: 0; }
+#harbor-replay.hg-table-stage .ptf-arena-board--showcase .ptf-arena-content { min-height: 100dvh; padding-top: 52px; padding-bottom: 84px; }
+.hg-watch-helm { position: absolute; left: 50%; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 30; display: flex; align-items: center; gap: 10px; max-width: min(calc(100% - 20px), 660px); width: max-content; padding: 7px 12px; border-radius: 999px; background: rgba(8, 14, 22, 0.86); border: 1px solid rgba(214, 180, 114, 0.34); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48); backdrop-filter: blur(10px); pointer-events: auto; }
+.hg-watch-helm .ptf-slider { flex: 1 1 140px; min-width: 96px; }
+.hg-watch-helm button, .hg-watch-helm .ptf-slider-thumb { touch-action: manipulation; }
+.hg-below-stage { max-width: 1360px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.hg-match-settings { border: 1px solid rgba(214, 180, 114, 0.24); border-radius: 12px; background: rgba(12, 19, 30, 0.78); overflow: hidden; }
+.hg-match-settings-summary { list-style: none; cursor: pointer; padding: 10px 14px; font-size: 0.84rem; font-weight: 600; color: #f2e8d5; display: flex; align-items: center; justify-content: space-between; }
+.hg-match-settings-summary::-webkit-details-marker { display: none; }
+.hg-match-settings-summary::after { content: "▾"; opacity: 0.75; font-size: 0.85em; }
+.hg-match-settings[open] .hg-match-settings-summary::after { content: "▴"; }
+.hg-match-settings-summary:focus-visible { outline: 2px solid #f2c97d; outline-offset: -2px; }
+.hg-match-settings-body { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+.hg-match-settings-version { padding: 10px 0 0; margin: 0; border: 0; background: transparent; }
+@media (max-width: 640px) { .hg-watch-helm { width: calc(100% - 16px); max-width: calc(100% - 16px); border-radius: 14px; flex-wrap: wrap; justify-content: center; gap: 6px 8px; padding: 8px 10px; } .hg-watch-helm .ptf-slider { flex: 1 1 100%; order: 3; min-width: 0; } #harbor-replay.hg-table-stage .ptf-arena-board--showcase .ptf-arena-content { padding-bottom: 118px; } }
+html body .guild-shell:has(.ptf-arena-board) > .guild-nav.guild-nav--floating { width: auto; max-width: none; right: 8px; background: transparent; border: 0; box-shadow: none; backdrop-filter: none; overflow: visible; }
+html body .guild-nav--floating .guild-nav-status {display: inline-flex;}
+html:has(.hg-table-shell):not(:has(.ptf-arena-board)):not(:has(.ptf-section)),
+body:has(.hg-table-shell):not(:has(.ptf-arena-board)):not(:has(.ptf-section)),
+html body .guild-shell:has(.hg-table-shell):not(:has(.ptf-arena-board)):not(:has(.ptf-section)),
+html body .hg-standalone:has(.hg-table-shell) { height: 100dvh; overflow: hidden; }
+html body .guild-shell:has(.hg-table-shell, .ptf-arena-board),
+html body .guild-room:has(.hg-table-shell, .ptf-arena-board),
+html body .hg-standalone:has(.hg-table-shell) { min-height: 100dvh; margin: 0; padding: 0; background: #07171c; }
+html body .hg-standalone:has(.hg-table-shell) > a {
+  position: fixed; top: 8px; left: 8px; z-index: 40; margin: 0; padding: 4px 10px; border-radius: 999px;
+  background: rgba(8, 20, 25, 0.78); border: 1px solid rgba(229, 185, 99, 0.38); text-decoration: none; backdrop-filter: blur(6px);
+}
+html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) > .guild-nav {
+  position: fixed; top: 8px; left: 8px; z-index: 40; width: fit-content; max-width: min(calc(50dvw - 190px), 440px);
+  margin: 0; padding: 3px 6px; gap: 4px; overflow: visible; border-radius: 999px;
+  border: 1px solid rgba(229, 185, 99, 0.38); background: rgba(8, 20, 25, 0.78); backdrop-filter: blur(6px);
+}
+html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) .hq-menu[open] > div { left: 0; right: auto; }
+/* Spectator replay: full-bleed hero table first, inspector & controls scroll below */
+html body .guild-room:has(.ptf-arena-board) { display: flex; flex-direction: column; }
+html body .guild-room:has(.ptf-arena-board) > :has(.ptf-arena-board),
+html body .ptf-section-body:has(.ptf-arena-board) > :has(.ptf-arena-board),
+html body .ptf-arena-board.ptf-arena-board { order: -1; }
+html body .guild-room .ptf-section:has(.ptf-arena-board) {
+  display: flex; flex-direction: column; max-width: none; width: 100%; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: transparent;
+}
+html body .guild-room .ptf-section:has(.ptf-arena-board) > .ptf-section-header {
+  order: 2; max-width: 74rem; width: 100%; margin: 0.75rem auto 0; box-sizing: border-box; border-radius: 0.5rem 0.5rem 0 0;
+}
+html body .guild-room .ptf-section:has(.ptf-arena-board) > .ptf-section-body {
+  order: 1; display: flex; flex-direction: column; padding: 0; overflow: visible; color: var(--ink, #efe6d5);
+}
+html body .ptf-section-body:has(.ptf-arena-board) > :not(.ptf-arena-board):not(:has(.ptf-arena-board)) {
+  max-width: 74rem; width: 100%; margin-inline: auto; padding-inline: clamp(0.5rem, 1.5vw, 1rem); box-sizing: border-box;
+}
+/* Full-bleed 100dvw x 100dvh arena shell & transparent active water */
+html body .hg-table-shell.hg-table-shell, html body .ptf-arena-board.ptf-arena-board {
+  position: relative; width: 100dvw; height: 100dvh; min-height: 100dvh; max-width: none;
+  margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; overflow: hidden; isolation: isolate; background: #07171c;
+}
+html body .hg-table.hg-table, html body .ptf-arena-content.ptf-arena-content {
+  position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  align-content: stretch; gap: 0; width: 100%; height: 100%; min-height: 100%; margin: 0; padding: 0; overflow: hidden; isolation: isolate;
+  background: transparent; background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html body :is(.hg-table, .ptf-arena-board) .ptf-arena-art-layer,
+html body .hg-table-shell > :is(.hg-marquee, .hg-foot) { display: none; }
+html body :is(.hg-table, .hg-water, .hg-open-mat, .hg-mat-picture, .ptf-arena-board, .ptf-arena-content, .ptf-channel-lane, .hq-quay, .hq-near, .hq-far)::before,
+html body :is(.hg-table, .hg-water, .hg-open-mat, .hg-mat-picture, .ptf-arena-board, .ptf-arena-content, .ptf-channel-lane, .hq-quay, .hq-near, .hq-far)::after {
+  content: none; display: none; background: none; background-image: none; box-shadow: none;
+}
+html body .hg-open-mat.hg-open-mat, html body .hg-water.hg-water, html body .ptf-channel-lane.ptf-channel-lane {
+  position: static; z-index: auto; isolation: auto; width: 100%; max-width: none; height: 100%; min-height: 0; aspect-ratio: auto;
+  margin: 0; padding: 8px clamp(10px, 3vw, 28px); box-sizing: border-box; overflow: visible;
+  background: transparent; background-image: none; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html body .hg-water.hg-open-mat { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; justify-items: center; align-content: center; gap: clamp(8px, 2vw, 24px); }
+html body .hg-replay-water.hg-open-mat { display: flex; flex-direction: column; justify-content: space-around; align-items: center; gap: 8px; }
+html body .ptf-channel-lane.hg-open-mat { display: grid; place-items: center; }
+html body .hg-mat-picture.hg-mat-picture {
+  position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%;
+  margin: 0; padding: 0; pointer-events: none; user-select: none; background: none; filter: none; opacity: 1;
+}
+html body .hg-mat-picture.hg-mat-picture img {
+  display: block; width: 100%; height: 100%; max-width: none; max-height: none; aspect-ratio: auto;
+  object-fit: cover; object-position: 50% 50%; pointer-events: none; user-select: none; -webkit-user-drag: none; filter: none; opacity: 1;
+}
+@media (orientation: portrait), (max-aspect-ratio: 4/5) { html body .hg-mat-picture.hg-mat-picture img { object-position: 22% 48%; } }
+/* Transparent captain stations, tokens, localized vGPU flow, PlayEffectBurst & flight layer */
+html body :is(.hg-table, .ptf-arena-content) :is(.hq-quay.hq-quay, .hq-near.hq-near, .hq-far.hq-far) {
+  position: relative; inset: auto; z-index: 3; width: 100%; height: auto; min-height: 0; margin: 0; padding: 6px 8px;
+  border: 0; box-shadow: none; box-sizing: border-box; background: transparent; background-image: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+html body :is(.hg-table, .ptf-arena-content) .hq-near.hq-near { z-index: 4; padding: 0 6px 6px; }
+html body :is(.hg-table, .ptf-arena-content) .hq-captain-line {
+  width: fit-content; max-width: calc(100% - 8px); min-height: 44px; margin: 0 auto; padding: 2px 10px;
+  border-radius: 999px; background: rgba(8, 19, 24, 0.72); border: 1px solid rgba(229, 185, 99, 0.34); backdrop-filter: blur(5px);
+}
+html body .hg-table > .hg-flight-layer.hg-flight-layer { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 8; pointer-events: none; }
+html body .hg-open-mat > :not(.hg-mat-picture):not(.hg-localized-flow):not(.pfm-burst-layer) { position: relative; z-index: 2; }
+html body .hg-open-mat .hg-tide.hg-tide {
+  position: relative; inset: auto; transform: none; z-index: 2; display: grid; justify-items: center; gap: 2px; padding: 4px 12px;
+  border-radius: 999px; pointer-events: auto; background: rgba(8, 19, 24, 0.56); border: 1px solid rgba(229, 185, 99, 0.32); backdrop-filter: blur(4px);
+}
+html body .hg-open-mat .hq-token-empty {
+  display: inline-block; padding: 5px 10px; border-radius: 999px; background: rgba(8, 19, 24, 0.56);
+  border: 1px dashed rgba(229, 185, 99, 0.45); color: #f0dfb9; font: 600 10px/1.2 ui-monospace, monospace; letter-spacing: 0.05em; text-transform: uppercase;
+}
+html body .hg-open-mat :is(.hq-token, button, [role="button"], [draggable="true"], [data-slot], select, input) { z-index: 3; pointer-events: auto; }
+html body .hg-open-mat :is(.hq-token.hq-token, [draggable="true"]) { z-index: 4; touch-action: none; }
+html body .hg-localized-flow.hg-localized-flow, html body .ptf-vgpu-layer.ptf-vgpu-layer {
+  position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); z-index: 1; width: min(120px, 25%); height: min(68px, 25%);
+  max-width: 120px; max-height: 68px; overflow: hidden; contain: layout paint size; pointer-events: none; opacity: 0; visibility: hidden; background: none;
+}
+html body .hg-localized-flow.hg-localized-flow[data-active-flow="true"] { opacity: 1; visibility: visible; }
+html body .hg-localized-flow[data-active-flow="true"] .ptf-vgpu-layer.ptf-vgpu-layer {
+  inset: 0; left: 0; top: 0; transform: none; width: 100%; height: 100%; max-width: 100%; max-height: 100%; opacity: 1; visibility: visible;
+}
+html body .pfm-burst-layer.pfm-burst-layer {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); z-index: 6; width: min(200px, 46%); height: min(100px, 34%);
+  max-width: 200px; max-height: 100px; overflow: hidden; contain: layout paint; pointer-events: none; background: none; box-shadow: none;
+}
+html body :is(.ptf-vgpu-layer, .pfm-burst-layer) :is(svg, canvas) { display: block; max-width: 100%; max-height: 100%; overflow: hidden; pointer-events: none; }
+/* Fanned unclipped hand & compact floating HUD chips */
+html body .hg-table .hq-near.hq-near .hg-hand {
+  --fan-w: clamp(144px, 12.2vw, 160px); --fan-deg: 13deg; --fan-drop: 12px; --fan-lift: -10px; --fan-pad-x: 22px;
+  --fan-overlap: clamp(10px, calc(1.4vw + (var(--fan-n, 5) - 2) * 6px), calc(var(--fan-w) * 0.34));
+  margin: 0 auto; padding: 18px var(--fan-pad-x) 10px; max-width: 100%; overflow-x: auto; overflow-y: hidden; background: transparent;
+}
+html body .hg-table .hq-near.hq-near .hg-slot { flex: 0 0 var(--fan-w); width: var(--fan-w); padding-bottom: calc(var(--fan-y) + 14px); }
+html body .hg-table .hq-near.hq-near .hg-slot :is(.hg-inspect-card, .ptf-card) { height: auto; max-height: none; overflow: visible; }
+html body .hg-table-shell > .hg-controls {
+  position: absolute; top: 8px; right: 8px; z-index: 15; width: auto; max-width: min(calc(50dvw - 190px), 420px);
+  padding: 4px 6px; gap: 6px; border-radius: 999px; background: rgba(8, 20, 25, 0.78); border: 1px solid rgba(229, 185, 99, 0.38); backdrop-filter: blur(6px);
+}
+html body .hg-table-shell > .hg-command {
+  position: absolute; right: 10px; bottom: 10px; z-index: 15; flex-direction: column; align-items: stretch; gap: 6px; width: auto; max-width: min(270px, 24dvw);
+  padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(229, 185, 99, 0.42); background: rgba(8, 20, 25, 0.82); backdrop-filter: blur(6px);
+}
+html body .hg-table-shell > .hg-command .hg-buttons { justify-content: flex-end; gap: 6px; }
+html body .hg-table-shell > .hg-log {
+  position: absolute; left: 10px; bottom: 10px; z-index: 14; width: auto; max-width: min(260px, 24dvw); padding: 6px 10px;
+  border-radius: 8px; border: 1px solid rgba(229, 185, 99, 0.3); background: rgba(8, 20, 25, 0.76); backdrop-filter: blur(6px); font-size: 11px; line-height: 1.3; pointer-events: none;
+}
+@media (max-width: 1080px) {
+  html body .hg-table .hq-near.hq-near { padding-bottom: 48px; }
+  html body .hg-table-shell > .hg-command { right: 6px; bottom: 6px; max-width: calc(100dvw - 12px); flex-direction: row; align-items: center; padding: 4px 6px; border-radius: 999px; }
+  html body .hg-table-shell > .hg-command .hg-inspection { max-width: 34dvw; }
+  html body .hg-table-shell > .hg-command .hg-inspection span { display: none; }
+  html body .hg-table-shell > .hg-log { left: 6px; bottom: 6px; max-width: calc(44dvw - 12px); padding: 5px 8px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 960px) {
+  html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) > .guild-nav, html body .hg-table-shell > .hg-controls { max-width: calc(50dvw - 8px); }
+  html body :is(.hg-table, .ptf-arena-content) .hq-far.hq-far { padding-top: 38px; }
+}
+@media (max-width: 640px) {
+  html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) > .guild-nav { top: 4px; left: 4px; padding: 2px 5px; font-size: 11px; }
+  html body .guild-shell:has(.ptf-arena-board) > .guild-nav:has(.guild-log-details) { overflow: visible; flex-wrap: nowrap; }
+  html body .guild-shell:has(.hg-table-shell, .ptf-arena-board) .guild-nav-status, html body .hg-table-shell > .hg-command .hg-inspection { display: none; }
+  html body .hg-table-shell > .hg-controls { top: 4px; right: 4px; padding: 2px 4px; gap: 4px; }
+  html body .hg-table-shell > .hg-controls :is(.ptf-seg-item, .hg-reset) { padding: 4px 6px; font-size: 10px; }
+  html body :is(.hg-table, .ptf-arena-content) .hq-far.hq-far { padding-top: 34px; }
+  html body .hg-table .hq-near.hq-near { padding: 0 2px 44px; }
+  html body .hg-open-mat .hg-tide.hg-tide { padding: 3px 8px; }
+  html body .hg-open-mat .hg-tide.hg-tide small { display: block; font-size: 7px; }
+  html body .hg-open-mat .hg-tide.hg-tide b { font-size: clamp(20px, 6vw, 26px); }
+  html body .hg-table .hq-near.hq-near .hg-hand {
+    --fan-w: 142px; --fan-deg: 10deg; --fan-drop: 7px; --fan-lift: -8px; --fan-pad-x: 14px;
+    --fan-overlap: clamp(8px, calc((var(--fan-n, 5) - 3) * 10px), 26px); padding: 12px var(--fan-pad-x) 8px; -webkit-overflow-scrolling: touch;
+  }
+  html body .hg-table-shell > .hg-command :is(.hg-play, .hg-end) { padding: 6px 9px; font-size: 11px; max-width: 124px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .hg-table-shell > .hg-log { max-width: calc(100dvw - 206px); font-size: 10px; }
+}
+html body :is(.hg-open-mat, .hg-table, .ptf-arena-content, .hg-table-shell) :is(button, [role="button"], [tabindex], .hq-token):focus-visible { outline: 2px solid #f4d06f; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  html body .hg-open-mat *, html body .hg-localized-flow, html body .ptf-vgpu-layer, html body .pfm-burst-layer { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+html body .guild-shell:has(.ptf-arena-board) > .guild-nav.guild-nav--floating { flex-wrap: nowrap; justify-content: space-between; }
+html body .guild-shell:has(.ptf-arena-board) > .guild-nav.guild-nav--floating .guild-nav-status { display:inline-flex; }
+html body .ptf-channel-lane.hg-open-mat {justify-items:center;align-content:center;}

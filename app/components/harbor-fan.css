@@ -1,0 +1,48 @@
+/* Harbor Guild shallow curved fan hand override */
+.hg-table .hq-near { padding-bottom: 2px; }
+.hg-table .hq-near .hq-captain-line { position: relative; z-index: 1; }
+.hg-table .hq-near .hg-hand {
+  --fan-w: clamp(144px, 37cqw, 154px);
+  --fan-deg: 11deg;
+  --fan-drop: 18px;
+  --fan-lift: -12px;
+  --fan-pad-x: 22px;
+  --fan-overlap: clamp(14px, calc(2.2cqw + (var(--fan-n, 5) - 2) * 7.5px), calc(var(--fan-w) * 0.42));
+  position: relative; z-index: 2;
+  display: flex; align-items: flex-start; justify-content: flex-start; gap: 0;
+  width: fit-content; max-width: 100%;
+  margin: -18px auto 0; padding: 22px var(--fan-pad-x) 10px;
+  overflow-x: auto; overflow-y: hidden;
+  scroll-padding-inline: var(--fan-pad-x); scroll-snap-type: x proximity;
+  mask-image: none; -webkit-mask-image: none;
+  touch-action: pan-x pinch-zoom; user-select: none; -webkit-user-drag: none;
+}
+.hg-table .hq-near .hg-slot {
+  --fan-y: calc(var(--fan-abs, 0) * var(--fan-abs, 0) * var(--fan-drop));
+  --fan-rot: clamp(-14deg, calc(var(--fan-pos, 0) * var(--fan-deg)), 14deg);
+  position: relative; z-index: calc(2 + var(--fan-i, 0));
+  flex: 0 0 var(--fan-w); min-width: 0;
+  padding-bottom: calc(var(--fan-y) + 16px); transform: none;
+  scroll-snap-align: center; touch-action: pan-x pinch-zoom;
+}
+.hg-table .hq-near .hg-slot + .hg-slot { margin-inline-start: calc(var(--fan-overlap) * -1); }
+.hg-table .hq-near .hg-slot[data-inspected="true"] { z-index: 20; }
+.hg-table .hq-near .hg-slot:is(:hover, :focus-within) { z-index: 30; }
+.hg-table .hq-near .hg-inspect-card {
+  display: block; width: 100%;
+  transform-origin: 50% 50%;
+  transform: translateY(var(--fan-y)) rotate(var(--fan-rot));
+  transition: transform 170ms cubic-bezier(.22, 1, .36, 1);
+  touch-action: pan-x pinch-zoom; user-select: none; -webkit-user-drag: none;
+}
+.hg-table .hq-near .hg-slot[data-inspected="true"] .hg-inspect-card { transform: translateY(-10px) rotate(0deg); }
+.hg-table .hq-near .hg-slot:is(:hover, :focus-within) .hg-inspect-card { transform: translateY(var(--fan-lift)) rotate(0deg) scale(1.03); }
+.hg-table .hq-near .hg-slot img { -webkit-user-drag: none; user-select: none; }
+@container (min-width: 531px) {
+  .hg-table .hq-near .hg-hand {
+    --fan-w: clamp(148px, 15.2cqw, 160px);
+    --fan-deg: 14deg; --fan-drop: 24px; --fan-lift: -14px;
+    --fan-pad-x: clamp(26px, 2.6cqw, 30px);
+    margin-top: -22px; padding-top: 26px;
+  }
+}

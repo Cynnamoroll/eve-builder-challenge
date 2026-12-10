@@ -1,0 +1,5999 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "scripts/reproduce-balance-record.ts",
+  "rulesVersion": "1.0.0",
+  "checksums": {
+    "coreSha256": "68f0b747536ed4e6e3745e4dd521ef521ada1153bf7f87c2af5a996f772222b9",
+    "fileSha256": {
+      "game/cards.json": "f24a217d7bf85ab09bde84e18cab0cc44be2f726b86a31463c7ed31077cbba55",
+      "game/engine.ts": "5d157aa3225dd9fe82e13d2432463f7204887fd30fec02b80f42321110667b16",
+      "game/bots.ts": "788418bfd11754eb756fc90a02fa6b31dde46754d6963be4a1dd612b9ca99dc2",
+      "game/simulate.ts": "1430d0fa4e86d7cf12ba22025593a36f4439b7ae6a177e2faf65e3db07047bed",
+      "game/patch.ts": "814520ab2268a733916fb10b6dda57eb90175bc7c7470ad7e66626170bfb0d04",
+      "game/catalog.ts": "9be4c54573efb6c8d97da94aa0192a2cd04270e35d595287a6d1d9a3163ec8d5",
+      "game/rng.ts": "44062516c2fe381dbe2c1837dba206806eddee3b7a486dab4e9496a45e4eb0e4"
+    },
+    "archivedSampleExports": {
+      "pdfPath": "shared/sample-exports/harbor-guild-tide-ledger-draw-0.pdf",
+      "pdfSha256": "093dbfaa249700355ad3b5c0377147c424e1c7d7b27e3878588d9afd98324b1e",
+      "csvPath": "shared/sample-exports/harbor-guild-tide-ledger-draw-0.csv",
+      "csvSha256": "c842cb29141b1251926810ba4b073572f287cf3f9b06b8935bf2e50bf17a1458",
+      "editionNote": "Historical print-and-play edition from archived 42-58% guild / 36-64% matchup gate on seeds 20001-20200. Not a current-policy release."
+    }
+  },
+  "harborStudyDigestCurrent": "68c06b11e077408a504c0a4b64f215419d6d5c11e866871883dbe1fa1447aa1f",
+  "trialRaceStudyDigest": "735240e5749dd7634e1da7b8f94f2283947b94fa59be217a267de354ec43a540",
+  "cinderRunStudyDigest": "adcf71850da0dac3b7903d89f705d73eef9ca8c74da4249172f443abd9114494",
+  "arenaDuelStudyDigest": "19aa1fd51f19ce320fcc62b038eba70f3772da4f5eaaa7eb0966be5f2f406d30",
+  "bastionSkirmishStudyDigest": "c8315d173e568236de48931e1142e6ac9b6bc4e0746b6dbaf40025c8157c4564",
+  "policies": {
+    "archivedPrintEdition": {
+      "name": "archived_42_58_guild_36_64_matchup",
+      "minArchetypeWinRate": 0.42,
+      "maxArchetypeWinRate": 0.58,
+      "minMatchupWinRate": 0.36,
+      "maxMatchupWinRate": 0.64,
+      "maxStalemateRate": 0.25,
+      "maxStalemateIncrease": 0.08,
+      "note": "Older gate that produced the archived PDF/CSV on seeds 20001-20200. Blocked from generating new exports under current code."
+    },
+    "current": {
+      "name": "current_45_55_all_guilds_and_matchups",
+      "minArchetypeWinRate": 0.45,
+      "maxArchetypeWinRate": 0.55,
+      "minMatchupWinRate": 0.45,
+      "maxMatchupWinRate": 0.55,
+      "maxStalemateRate": 0.25,
+      "maxStalemateIncrease": 0.08,
+      "note": "Unrounded inclusive 45-55% gate for every guild and every individual matchup plus unchanged stalemate guardrails (8 checks total)."
+    },
+    "patchGuardrails": {
+      "maxCardsEdited": 2,
+      "maxTotalEdits": 4,
+      "fieldBounds": {
+        "cost": {
+          "min": 1,
+          "max": 5
+        },
+        "cargo": {
+          "min": 0,
+          "max": 4
+        },
+        "coinRefund": {
+          "min": 0,
+          "max": 2
+        },
+        "triggersPerTurn": {
+          "min": 1,
+          "max": 3
+        },
+        "comboBonus": {
+          "min": 0,
+          "max": 3
+        },
+        "draw": {
+          "min": 0,
+          "max": 2
+        },
+        "coinGain": {
+          "min": 0,
+          "max": 4
+        },
+        "taxCoin": {
+          "min": 0,
+          "max": 3
+        }
+      }
+    }
+  },
+  "botAndStatisticalScope": {
+    "botPolicies": [
+      "greedy-tempo",
+      "engine-first"
+    ],
+    "botPolicyAssignment": "odd seeds = greedy-tempo, even seeds = engine-first",
+    "sideSwapping": "every seed runs both seat orders (Deck A as P1 and Deck B as P1) with identical shuffles across baseline and patched arms",
+    "standard200SeedCounts": {
+      "seeds": 200,
+      "matchupPairs": 3,
+      "seatOrders": 2,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400
+    },
+    "bootstrapResamples": 1000,
+    "confidenceIntervalNote": "Seed-paired bootstrap 95% confidence intervals describe sampling uncertainty over paired seed units; gate passage is determined by unrounded mean rates, not CIs.",
+    "policyCaveat": "Measured strictly under deterministic heuristic bots (Greedy-Tempo and Engine-First) on seeded side-swapped pairs. Results diagnose bot-policy balance and do not prove the game is balanced for human meta-play.",
+    "baselineDecision": "Keep baseline unchanged. Across four matched 200-seed batches of tide_ledger.draw 1 -> 0, the newest holdout (30401-30600) passed 8/8 while three earlier batches missed at least one current 45-55% check. No new print edition was issued."
+  },
+  "headlineSummary": {
+    "holdoutSeeds": [
+      30401,
+      30600
+    ],
+    "edit": "tide_ledger.draw: 1 -> 0 (+2 Coin refund and 3x/turn retained)",
+    "smugglerWinsBefore": 719,
+    "smugglerWinsAfter": 422,
+    "smugglerAppearancesPerArm": 800,
+    "smugglerRateBefore": 0.89875,
+    "smugglerRateAfter": 0.5275,
+    "spreadBeforePp": 61.25,
+    "spreadAfterPp": 5.625,
+    "freshChecksPassed": "8/8",
+    "priorBatchesFailedUnderCurrentPolicy": 3,
+    "priorBatchesTotal": 3,
+    "approver": "automated test driver (prescribed edit payload and supplied approval, not a human)"
+  },
+  "discoveryCohorts": [
+    {
+      "id": "discovery-1-200",
+      "label": "Primary Study Discovery Cohort (seeds 1-200)",
+      "startSeed": 1,
+      "endSeed": 200,
+      "pairCount": 200,
+      "totalMatches": 1200,
+      "appearancesPerGuild": 800,
+      "matchesPerMatchup": 400,
+      "spreadPp": 60.75,
+      "overallP1WinRate": 0.581667,
+      "overallStalemateRate": 0,
+      "guilds": {
+        "smuggler": {
+          "wins": 717,
+          "appearances": 800,
+          "mean": 0.89625,
+          "lower95": 0.86875,
+          "upper95": 0.92125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 252,
+          "appearances": 800,
+          "mean": 0.315,
+          "lower95": 0.27875,
+          "upper95": 0.35375,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 231,
+          "appearances": 800,
+          "mean": 0.28875,
+          "lower95": 0.25375,
+          "upper95": 0.325,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "winsA": 355,
+          "games": 400,
+          "winRateA": 0.8875,
+          "lower95": 0.8475,
+          "upper95": 0.925,
+          "medianWinTurn": 2,
+          "stalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "winsA": 362,
+          "games": 400,
+          "winRateA": 0.905,
+          "lower95": 0.865,
+          "upper95": 0.9425,
+          "medianWinTurn": 3,
+          "stalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "winsA": 207,
+          "games": 400,
+          "winRateA": 0.5175,
+          "lower95": 0.465,
+          "upper95": 0.57,
+          "medianWinTurn": 4,
+          "stalemateRate": 0
+        }
+      ],
+      "topCardLift": [
+        {
+          "cardId": "tide_ledger",
+          "cardName": "Tide Ledger",
+          "archetype": "smuggler",
+          "gamesPlayedIn": 779,
+          "winRateWhenPlayed": 0.9204,
+          "winRateWhenNotPlayed": 0,
+          "winRateLift": 0.9204
+        },
+        {
+          "cardId": "night_skiff",
+          "cardName": "Night Skiff",
+          "archetype": "smuggler",
+          "gamesPlayedIn": 795,
+          "winRateWhenPlayed": 0.9019,
+          "winRateWhenNotPlayed": 0,
+          "winRateLift": 0.9019
+        },
+        {
+          "cardId": "bribe_dockmaster",
+          "cardName": "Bribe Dockmaster",
+          "archetype": "smuggler",
+          "gamesPlayedIn": 798,
+          "winRateWhenPlayed": 0.8985,
+          "winRateWhenNotPlayed": 0,
+          "winRateLift": 0.8985
+        },
+        {
+          "cardId": "harbor_convoy",
+          "cardName": "Harbor Convoy",
+          "archetype": "merchant",
+          "gamesPlayedIn": 356,
+          "winRateWhenPlayed": 0.6208,
+          "winRateWhenNotPlayed": 0.0698,
+          "winRateLift": 0.551
+        },
+        {
+          "cardId": "ledger_clerk",
+          "cardName": "Ledger Clerk",
+          "archetype": "merchant",
+          "gamesPlayedIn": 534,
+          "winRateWhenPlayed": 0.4438,
+          "winRateWhenNotPlayed": 0.0564,
+          "winRateLift": 0.3874
+        }
+      ],
+      "note": "Baseline simulated cohort packaged in built-in harbor-guild study (2,400 guild-appearance rows, 800 Smuggler appearances, 0 missing)."
+    },
+    {
+      "id": "exploration-1001-1200",
+      "label": "Legacy Engine Exploration Split (seeds 1001-1200)",
+      "startSeed": 1001,
+      "endSeed": 1200,
+      "pairCount": 200,
+      "totalMatches": 1200,
+      "appearancesPerGuild": 800,
+      "matchesPerMatchup": 400,
+      "spreadPp": 58,
+      "overallP1WinRate": 0.591667,
+      "overallStalemateRate": 0,
+      "guilds": {
+        "smuggler": {
+          "wins": 708,
+          "appearances": 800,
+          "mean": 0.885,
+          "lower95": 0.86,
+          "upper95": 0.91125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 248,
+          "appearances": 800,
+          "mean": 0.31,
+          "lower95": 0.27125,
+          "upper95": 0.35,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 244,
+          "appearances": 800,
+          "mean": 0.305,
+          "lower95": 0.26875,
+          "upper95": 0.3425,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "winsA": 352,
+          "games": 400,
+          "winRateA": 0.88,
+          "lower95": 0.835,
+          "upper95": 0.9225,
+          "medianWinTurn": 2,
+          "stalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "winsA": 356,
+          "games": 400,
+          "winRateA": 0.89,
+          "lower95": 0.855,
+          "upper95": 0.925,
+          "medianWinTurn": 3,
+          "stalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "winsA": 200,
+          "games": 400,
+          "winRateA": 0.5,
+          "lower95": 0.4525,
+          "upper95": 0.5525,
+          "medianWinTurn": 4,
+          "stalemateRate": 0
+        }
+      ],
+      "topCardLift": [
+        {
+          "cardId": "tide_ledger",
+          "cardName": "Tide Ledger",
+          "archetype": "smuggler",
+          "gamesPlayedIn": 783,
+          "winRateWhenPlayed": 0.9042,
+          "winRateWhenNotPlayed": 0,
+          "winRateLift": 0.9042
+        },
+        {
+          "cardId": "bribe_dockmaster",
+          "cardName": "Bribe Dockmaster",
+          "archetype": "smuggler",
+          "gamesPlayedIn": 797,
+          "winRateWhenPlayed": 0.8883,
+          "winRateWhenNotPlayed": 0,
+          "winRateLift": 0.8883
+        },
+        {
+          "cardId": "night_skiff",
+          "cardName": "Night Skiff",
+          "archetype": "smuggler",
+          "gamesPlayedIn": 797,
+          "winRateWhenPlayed": 0.8883,
+          "winRateWhenNotPlayed": 0,
+          "winRateLift": 0.8883
+        },
+        {
+          "cardId": "harbor_convoy",
+          "cardName": "Harbor Convoy",
+          "archetype": "merchant",
+          "gamesPlayedIn": 341,
+          "winRateWhenPlayed": 0.5982,
+          "winRateWhenNotPlayed": 0.0959,
+          "winRateLift": 0.5024
+        },
+        {
+          "cardId": "ledger_clerk",
+          "cardName": "Ledger Clerk",
+          "archetype": "merchant",
+          "gamesPlayedIn": 513,
+          "winRateWhenPlayed": 0.4308,
+          "winRateWhenNotPlayed": 0.0941,
+          "winRateLift": 0.3367
+        }
+      ],
+      "note": "Disjoint baseline exploration split used in frozen v1.0.0 engine handoffs."
+    }
+  ],
+  "primaryMatchedBatches": [
+    {
+      "id": "draw-0-batch-20001-20200",
+      "label": "Archived Print Edition / Retune Split (seeds 20001-20200)",
+      "category": "primary_draw_patch_batch",
+      "evidenceType": "direct_simulator_archive",
+      "freshness": "archival_recheck",
+      "startSeed": 20001,
+      "endSeed": 20200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 60.25,
+      "patchedSpreadPp": 5.75,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 721,
+          "appearances": 800,
+          "mean": 0.90125,
+          "lower95": 0.87375,
+          "upper95": 0.92625,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 240,
+          "appearances": 800,
+          "mean": 0.3,
+          "lower95": 0.26,
+          "upper95": 0.3425,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 239,
+          "appearances": 800,
+          "mean": 0.29875,
+          "lower95": 0.26,
+          "upper95": 0.33875,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 377,
+          "appearances": 800,
+          "mean": 0.47125,
+          "lower95": 0.42875,
+          "upper95": 0.51375,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 423,
+          "appearances": 800,
+          "mean": 0.52875,
+          "lower95": 0.4875,
+          "upper95": 0.57,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 400,
+          "appearances": 800,
+          "mean": 0.5,
+          "lower95": 0.46125,
+          "upper95": 0.53875,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.43,
+          "lower95": -0.46875,
+          "upper95": -0.39,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.22875,
+          "lower95": 0.19125,
+          "upper95": 0.2675,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.20125,
+          "lower95": 0.16875,
+          "upper95": 0.23625,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 356,
+          "patchedWinsA": 173,
+          "baselineWinRate": 0.89,
+          "patchedWinRate": 0.4325,
+          "delta": -0.4575,
+          "deltaLower95": -0.515,
+          "deltaUpper95": -0.4025,
+          "baselineMedianTurn": 2,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 365,
+          "patchedWinsA": 204,
+          "baselineWinRate": 0.9125,
+          "patchedWinRate": 0.51,
+          "delta": -0.4025,
+          "deltaLower95": -0.4575,
+          "deltaUpper95": -0.35,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 196,
+          "patchedWinsA": 196,
+          "baselineWinRate": 0.49,
+          "patchedWinRate": 0.49,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.125%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.875%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "43.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "51.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 7,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "matchup_wr_smuggler_vs_merchant"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.125%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.875%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "43.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "51.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Passed archived 42-58% guild / 36-64% matchup gate (8/8) and produced the historical PDF/CSV. Fails current 45-55% gate (7/8; Smuggler vs Merchant = 43.25%)."
+    },
+    {
+      "id": "draw-0-batch-30001-30200",
+      "label": "Live eve Holdout Slot 0 (seeds 30001-30200)",
+      "category": "primary_draw_patch_batch",
+      "evidenceType": "live_eve_session_and_same_seed_recheck",
+      "freshness": "archival_recheck",
+      "startSeed": 30001,
+      "endSeed": 30200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 59.625,
+      "patchedSpreadPp": 8.625,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 703,
+          "appearances": 800,
+          "mean": 0.87875,
+          "lower95": 0.84875,
+          "upper95": 0.905,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 271,
+          "appearances": 800,
+          "mean": 0.33875,
+          "lower95": 0.29875,
+          "upper95": 0.37875,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 226,
+          "appearances": 800,
+          "mean": 0.2825,
+          "lower95": 0.245,
+          "upper95": 0.3175,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 371,
+          "appearances": 800,
+          "mean": 0.46375,
+          "lower95": 0.4225,
+          "upper95": 0.50625,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 440,
+          "appearances": 800,
+          "mean": 0.55,
+          "lower95": 0.50875,
+          "upper95": 0.5875,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 389,
+          "appearances": 800,
+          "mean": 0.48625,
+          "lower95": 0.44625,
+          "upper95": 0.5225,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.415,
+          "lower95": -0.45,
+          "upper95": -0.3775,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.21125,
+          "lower95": 0.175,
+          "upper95": 0.245,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.20375,
+          "lower95": 0.16875,
+          "upper95": 0.2375,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 343,
+          "patchedWinsA": 174,
+          "baselineWinRate": 0.8575,
+          "patchedWinRate": 0.435,
+          "delta": -0.4225,
+          "deltaLower95": -0.4775,
+          "deltaUpper95": -0.365,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 360,
+          "patchedWinsA": 197,
+          "baselineWinRate": 0.9,
+          "patchedWinRate": 0.4925,
+          "delta": -0.4075,
+          "deltaLower95": -0.4625,
+          "deltaUpper95": -0.3575,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 214,
+          "patchedWinsA": 214,
+          "baselineWinRate": 0.535,
+          "patchedWinRate": 0.535,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "46.375%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "55.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.625%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "43.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "53.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 7,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "matchup_wr_smuggler_vs_merchant"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "46.375%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "55.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.625%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "43.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "53.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Live local eve session (automated test driver approval) under archived 42-58% gate (passed at run time). Fails current 45-55% gate on recheck (7/8; Smuggler vs Merchant = 43.50%)."
+    },
+    {
+      "id": "draw-0-batch-30201-30400",
+      "label": "Live eve Holdout Slot 1 (seeds 30201-30400)",
+      "category": "primary_draw_patch_batch",
+      "evidenceType": "live_eve_session_and_same_seed_recheck",
+      "freshness": "archival_recheck",
+      "startSeed": 30201,
+      "endSeed": 30400,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 56,
+      "patchedSpreadPp": 19,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 698,
+          "appearances": 800,
+          "mean": 0.8725,
+          "lower95": 0.84375,
+          "upper95": 0.9,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 250,
+          "appearances": 800,
+          "mean": 0.3125,
+          "lower95": 0.2725,
+          "upper95": 0.35125,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 252,
+          "appearances": 800,
+          "mean": 0.315,
+          "lower95": 0.2775,
+          "upper95": 0.35625,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 299,
+          "appearances": 800,
+          "mean": 0.37375,
+          "lower95": 0.33625,
+          "upper95": 0.41125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 451,
+          "appearances": 800,
+          "mean": 0.56375,
+          "lower95": 0.5225,
+          "upper95": 0.605,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 450,
+          "appearances": 800,
+          "mean": 0.5625,
+          "lower95": 0.52625,
+          "upper95": 0.60125,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.49875,
+          "lower95": -0.535,
+          "upper95": -0.46125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.25125,
+          "lower95": 0.21375,
+          "upper95": 0.29,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.2475,
+          "lower95": 0.2125,
+          "upper95": 0.2825,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 344,
+          "patchedWinsA": 143,
+          "baselineWinRate": 0.86,
+          "patchedWinRate": 0.3575,
+          "delta": -0.5025,
+          "deltaLower95": -0.555,
+          "deltaUpper95": -0.45,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 354,
+          "patchedWinsA": 156,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.39,
+          "delta": -0.495,
+          "deltaLower95": -0.55,
+          "deltaUpper95": -0.4425,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 194,
+          "patchedWinsA": 194,
+          "baselineWinRate": 0.485,
+          "patchedWinRate": 0.485,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": false,
+        "passedCount": 6,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "matchup_wr_smuggler_vs_merchant"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "37.375%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "56.375%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "56.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "35.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "39.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "48.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "37.375%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "56.375%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "56.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "35.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "39.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "48.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Live local eve session (automated test driver approval). Failed archived 42-58% gate (Smuggler 37.375%) and fails 5 of 8 checks under current 45-55% gate (3/8 passed)."
+    },
+    {
+      "id": "draw-0-batch-30401-30600",
+      "label": "Fresh Current-Policy Live eve Holdout Slot 2 (seeds 30401-30600)",
+      "category": "primary_draw_patch_batch",
+      "evidenceType": "live_eve_session_and_same_seed_recheck",
+      "freshness": "fresh_holdout",
+      "startSeed": 30401,
+      "endSeed": 30600,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 61.25,
+      "patchedSpreadPp": 5.625,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 719,
+          "appearances": 800,
+          "mean": 0.89875,
+          "lower95": 0.8725,
+          "upper95": 0.92375,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 252,
+          "appearances": 800,
+          "mean": 0.315,
+          "lower95": 0.27625,
+          "upper95": 0.3525,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 229,
+          "appearances": 800,
+          "mean": 0.28625,
+          "lower95": 0.25125,
+          "upper95": 0.32625,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 422,
+          "appearances": 800,
+          "mean": 0.5275,
+          "lower95": 0.48875,
+          "upper95": 0.565,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 401,
+          "appearances": 800,
+          "mean": 0.50125,
+          "lower95": 0.46125,
+          "upper95": 0.53875,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 377,
+          "appearances": 800,
+          "mean": 0.47125,
+          "lower95": 0.43375,
+          "upper95": 0.51,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.37125,
+          "lower95": -0.40875,
+          "upper95": -0.335,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.18625,
+          "lower95": 0.15375,
+          "upper95": 0.21875,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.185,
+          "lower95": 0.15375,
+          "upper95": 0.21625,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 358,
+          "patchedWinsA": 209,
+          "baselineWinRate": 0.895,
+          "patchedWinRate": 0.5225,
+          "delta": -0.3725,
+          "deltaLower95": -0.43,
+          "deltaUpper95": -0.315,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 361,
+          "patchedWinsA": 213,
+          "baselineWinRate": 0.9025,
+          "patchedWinRate": 0.5325,
+          "delta": -0.37,
+          "deltaLower95": -0.42,
+          "deltaUpper95": -0.3175,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 210,
+          "patchedWinsA": 210,
+          "baselineWinRate": 0.525,
+          "patchedWinRate": 0.525,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.750%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.125%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.125%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "52.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "53.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.750%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.125%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.125%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "52.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "53.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Headline fresh holdout via live local eve session (automated test driver, not human). Passed 8/8 current 45-55% checks (Smuggler 719 -> 422 / 800; spread 61.25 -> 5.625 pp). Baseline kept unchanged because 3 prior batches failed."
+    }
+  ],
+  "additionalDrawSplits": [
+    {
+      "id": "draw-0-exploration-1001-1200",
+      "label": "Direct Simulator Exploration Sensitivity (seeds 1001-1200)",
+      "category": "additional_draw_patch_split",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 1001,
+      "endSeed": 1200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 58,
+      "patchedSpreadPp": 10,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 708,
+          "appearances": 800,
+          "mean": 0.885,
+          "lower95": 0.86,
+          "upper95": 0.91125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 248,
+          "appearances": 800,
+          "mean": 0.31,
+          "lower95": 0.27125,
+          "upper95": 0.35,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 244,
+          "appearances": 800,
+          "mean": 0.305,
+          "lower95": 0.26875,
+          "upper95": 0.3425,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 356,
+          "appearances": 800,
+          "mean": 0.445,
+          "lower95": 0.40625,
+          "upper95": 0.485,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 436,
+          "appearances": 800,
+          "mean": 0.545,
+          "lower95": 0.50875,
+          "upper95": 0.58625,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 408,
+          "appearances": 800,
+          "mean": 0.51,
+          "lower95": 0.475,
+          "upper95": 0.55125,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.44,
+          "lower95": -0.48,
+          "upper95": -0.4,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.235,
+          "lower95": 0.2,
+          "upper95": 0.2725,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.205,
+          "lower95": 0.17125,
+          "upper95": 0.24,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 352,
+          "patchedWinsA": 164,
+          "baselineWinRate": 0.88,
+          "patchedWinRate": 0.41,
+          "delta": -0.47,
+          "deltaLower95": -0.5275,
+          "deltaUpper95": -0.4125,
+          "baselineMedianTurn": 2,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 356,
+          "patchedWinsA": 192,
+          "baselineWinRate": 0.89,
+          "patchedWinRate": 0.48,
+          "delta": -0.41,
+          "deltaLower95": -0.4625,
+          "deltaUpper95": -0.36,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 200,
+          "patchedWinsA": 200,
+          "baselineWinRate": 0.5,
+          "patchedWinRate": 0.5,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "44.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "54.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "51.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "41.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "48.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "50.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 6,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "matchup_wr_smuggler_vs_merchant"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "44.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "54.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "51.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "41.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "48.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "50.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Direct simulator check from frozen engine handoff. Passed archived 42-58%/36-64% gate (8/8); fails current 45-55% gate (6/8; Smuggler 44.50%, Smuggler vs Merchant 41.00%)."
+    },
+    {
+      "id": "draw-0-validation-10001-10200",
+      "label": "Direct Simulator Disjoint Validation (seeds 10001-10200)",
+      "category": "additional_draw_patch_split",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 10001,
+      "endSeed": 10200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 57.875,
+      "patchedSpreadPp": 8.25,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 698,
+          "appearances": 800,
+          "mean": 0.8725,
+          "lower95": 0.84375,
+          "upper95": 0.9,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 267,
+          "appearances": 800,
+          "mean": 0.33375,
+          "lower95": 0.2925,
+          "upper95": 0.37375,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 235,
+          "appearances": 800,
+          "mean": 0.29375,
+          "lower95": 0.25625,
+          "upper95": 0.3325,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 370,
+          "appearances": 800,
+          "mean": 0.4625,
+          "lower95": 0.42125,
+          "upper95": 0.50125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 436,
+          "appearances": 800,
+          "mean": 0.545,
+          "lower95": 0.5025,
+          "upper95": 0.58125,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 394,
+          "appearances": 800,
+          "mean": 0.4925,
+          "lower95": 0.455,
+          "upper95": 0.53125,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.41,
+          "lower95": -0.45,
+          "upper95": -0.37125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.21125,
+          "lower95": 0.1775,
+          "upper95": 0.24875,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.19875,
+          "lower95": 0.16625,
+          "upper95": 0.235,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 344,
+          "patchedWinsA": 175,
+          "baselineWinRate": 0.86,
+          "patchedWinRate": 0.4375,
+          "delta": -0.4225,
+          "deltaLower95": -0.48,
+          "deltaUpper95": -0.365,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 354,
+          "patchedWinsA": 195,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.4875,
+          "delta": -0.3975,
+          "deltaLower95": -0.4525,
+          "deltaUpper95": -0.345,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 211,
+          "patchedWinsA": 211,
+          "baselineWinRate": 0.5275,
+          "patchedWinRate": 0.5275,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "46.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "54.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "49.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "43.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "48.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 7,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "matchup_wr_smuggler_vs_merchant"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "46.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "54.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "49.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "43.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "48.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Direct simulator validation split from frozen engine handoff. Passed archived 42-58%/36-64% gate (8/8); fails current 45-55% gate (7/8; Smuggler vs Merchant 43.75%)."
+    },
+    {
+      "id": "draw-0-validation-10001-10100",
+      "label": "Direct Simulator Validation-100 Subset (seeds 10001-10100)",
+      "category": "additional_draw_patch_split",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "diagnostic_subset",
+      "startSeed": 10001,
+      "endSeed": 10100,
+      "pairCount": 100,
+      "matchesPerArm": 600,
+      "appearancesPerGuildPerArm": 400,
+      "matchesPerMatchupPerArm": 200,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 61.5,
+      "patchedSpreadPp": 6.25,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 357,
+          "appearances": 400,
+          "mean": 0.8925,
+          "lower95": 0.855,
+          "upper95": 0.9275,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 132,
+          "appearances": 400,
+          "mean": 0.33,
+          "lower95": 0.2775,
+          "upper95": 0.385,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 111,
+          "appearances": 400,
+          "mean": 0.2775,
+          "lower95": 0.23,
+          "upper95": 0.3275,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 203,
+          "appearances": 400,
+          "mean": 0.5075,
+          "lower95": 0.45,
+          "upper95": 0.565,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 211,
+          "appearances": 400,
+          "mean": 0.5275,
+          "lower95": 0.475,
+          "upper95": 0.585,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 186,
+          "appearances": 400,
+          "mean": 0.465,
+          "lower95": 0.415,
+          "upper95": 0.515,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.385,
+          "lower95": -0.44,
+          "upper95": -0.335,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.1975,
+          "lower95": 0.1525,
+          "upper95": 0.245,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.1875,
+          "lower95": 0.145,
+          "upper95": 0.235,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 200,
+          "baselineWinsA": 177,
+          "patchedWinsA": 98,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.49,
+          "delta": -0.395,
+          "deltaLower95": -0.47,
+          "deltaUpper95": -0.315,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 200,
+          "baselineWinsA": 180,
+          "patchedWinsA": 105,
+          "baselineWinRate": 0.9,
+          "patchedWinRate": 0.525,
+          "delta": -0.375,
+          "deltaLower95": -0.45,
+          "deltaUpper95": -0.3,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 200,
+          "baselineWinsA": 109,
+          "patchedWinsA": 109,
+          "baselineWinRate": 0.545,
+          "patchedWinRate": 0.545,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.750%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.750%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "46.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.750%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.750%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "46.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "100-pair subset of 10001-10200 (600 matches/arm) documented in frozen engine handoff; not an independent cohort."
+    },
+    {
+      "id": "draw-0-diagnostic-10001-10050",
+      "label": "Local Diagnostic 50-Pair Subset (seeds 10001-10050)",
+      "category": "additional_draw_patch_split",
+      "evidenceType": "direct_simulator_diagnostic_reproduction",
+      "freshness": "diagnostic_subset",
+      "startSeed": 10001,
+      "endSeed": 10050,
+      "pairCount": 50,
+      "matchesPerArm": 300,
+      "appearancesPerGuildPerArm": 200,
+      "matchesPerMatchupPerArm": 100,
+      "patch": {
+        "patchId": "patch-tide-ledger-draw-0",
+        "title": "Remove Tide Ledger Bonus Draw (draw: 1 -> 0)",
+        "rationale": "Disable Tide Ledger bonus draw while keeping +2 Coin refund and 3 triggers/turn intact.",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "draw",
+            "from": 1,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 63.5,
+      "patchedSpreadPp": 4.5,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 183,
+          "appearances": 200,
+          "mean": 0.915,
+          "lower95": 0.865,
+          "upper95": 0.96,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 61,
+          "appearances": 200,
+          "mean": 0.305,
+          "lower95": 0.23,
+          "upper95": 0.385,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 56,
+          "appearances": 200,
+          "mean": 0.28,
+          "lower95": 0.205,
+          "upper95": 0.35,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 104,
+          "appearances": 200,
+          "mean": 0.52,
+          "lower95": 0.445,
+          "upper95": 0.59,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 101,
+          "appearances": 200,
+          "mean": 0.505,
+          "lower95": 0.425,
+          "upper95": 0.585,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 95,
+          "appearances": 200,
+          "mean": 0.475,
+          "lower95": 0.395,
+          "upper95": 0.545,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.395,
+          "lower95": -0.47,
+          "upper95": -0.315,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.2,
+          "lower95": 0.135,
+          "upper95": 0.265,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.195,
+          "lower95": 0.135,
+          "upper95": 0.26,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 100,
+          "baselineWinsA": 91,
+          "patchedWinsA": 51,
+          "baselineWinRate": 0.91,
+          "patchedWinRate": 0.51,
+          "delta": -0.4,
+          "deltaLower95": -0.51,
+          "deltaUpper95": -0.29,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 100,
+          "baselineWinsA": 92,
+          "patchedWinsA": 53,
+          "baselineWinRate": 0.92,
+          "patchedWinRate": 0.53,
+          "delta": -0.39,
+          "deltaLower95": -0.5,
+          "deltaUpper95": -0.3,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 100,
+          "baselineWinsA": 52,
+          "patchedWinsA": 52,
+          "baselineWinRate": 0.52,
+          "patchedWinRate": 0.52,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "51.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "53.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "50.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "51.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "53.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "50-pair local diagnostic subset (300 matches/arm) exercised in scripts/diagnose-live-local.ts; not a 200-pair benchmark."
+    }
+  ],
+  "failedCandidates": [
+    {
+      "id": "failed-refund-1-10001-10200",
+      "label": "Failed Candidate: coinRefund 2 -> 1 on Disjoint Validation (seeds 10001-10200)",
+      "category": "failed_candidate",
+      "evidenceType": "direct_simulator_archive",
+      "freshness": "historical_split",
+      "startSeed": 10001,
+      "endSeed": 10200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-refund-1",
+        "title": "Reduce Tide Ledger Coin Refund (coinRefund: 2 -> 1)",
+        "rationale": "Smaller refund nerf retaining bonus trigger draw (valid-but-insufficient failure case).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "coinRefund",
+            "from": 2,
+            "to": 1
+          }
+        ]
+      },
+      "baselineSpreadPp": 57.875,
+      "patchedSpreadPp": 44.25,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 698,
+          "appearances": 800,
+          "mean": 0.8725,
+          "lower95": 0.84375,
+          "upper95": 0.9,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 267,
+          "appearances": 800,
+          "mean": 0.33375,
+          "lower95": 0.2925,
+          "upper95": 0.37375,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 235,
+          "appearances": 800,
+          "mean": 0.29375,
+          "lower95": 0.25625,
+          "upper95": 0.3325,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 612,
+          "appearances": 800,
+          "mean": 0.765,
+          "lower95": 0.7275,
+          "upper95": 0.79875,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 330,
+          "appearances": 800,
+          "mean": 0.4125,
+          "lower95": 0.3725,
+          "upper95": 0.45,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 258,
+          "appearances": 800,
+          "mean": 0.3225,
+          "lower95": 0.28375,
+          "upper95": 0.3625,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.1075,
+          "lower95": -0.1325,
+          "upper95": -0.08375,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.07875,
+          "lower95": 0.05625,
+          "upper95": 0.10125,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.02875,
+          "lower95": 0.01625,
+          "upper95": 0.0425,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 344,
+          "patchedWinsA": 281,
+          "baselineWinRate": 0.86,
+          "patchedWinRate": 0.7025,
+          "delta": -0.1575,
+          "deltaLower95": -0.1975,
+          "deltaUpper95": -0.1175,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 3,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 354,
+          "patchedWinsA": 331,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.8275,
+          "delta": -0.0575,
+          "deltaLower95": -0.085,
+          "deltaUpper95": -0.0325,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 3,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 211,
+          "patchedWinsA": 211,
+          "baselineWinRate": 0.5275,
+          "patchedWinRate": 0.5275,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "76.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "41.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "32.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "70.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "82.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "76.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "41.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "32.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "70.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "82.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Primary failed candidate (valid-but-insufficient): keeps bonus draw, drops Smuggler only to 76.50%. Fails 5/8 checks under both archived and current gates; export blocked."
+    },
+    {
+      "id": "failed-refund-1-1001-1200",
+      "label": "Failed Candidate: coinRefund 2 -> 1 on Exploration (seeds 1001-1200)",
+      "category": "failed_candidate",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 1001,
+      "endSeed": 1200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-refund-1",
+        "title": "Reduce Tide Ledger Coin Refund (coinRefund: 2 -> 1)",
+        "rationale": "Smaller refund nerf retaining bonus trigger draw (valid-but-insufficient failure case).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "coinRefund",
+            "from": 2,
+            "to": 1
+          }
+        ]
+      },
+      "baselineSpreadPp": 58,
+      "patchedSpreadPp": 39,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 708,
+          "appearances": 800,
+          "mean": 0.885,
+          "lower95": 0.86,
+          "upper95": 0.91125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 248,
+          "appearances": 800,
+          "mean": 0.31,
+          "lower95": 0.27125,
+          "upper95": 0.35,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 244,
+          "appearances": 800,
+          "mean": 0.305,
+          "lower95": 0.26875,
+          "upper95": 0.3425,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 596,
+          "appearances": 800,
+          "mean": 0.745,
+          "lower95": 0.71,
+          "upper95": 0.78125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 320,
+          "appearances": 800,
+          "mean": 0.4,
+          "lower95": 0.35875,
+          "upper95": 0.44,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 284,
+          "appearances": 800,
+          "mean": 0.355,
+          "lower95": 0.31625,
+          "upper95": 0.395,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.14,
+          "lower95": -0.17,
+          "upper95": -0.11125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.09,
+          "lower95": 0.06625,
+          "upper95": 0.115,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.05,
+          "lower95": 0.035,
+          "upper95": 0.06875,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 352,
+          "patchedWinsA": 280,
+          "baselineWinRate": 0.88,
+          "patchedWinRate": 0.7,
+          "delta": -0.18,
+          "deltaLower95": -0.23,
+          "deltaUpper95": -0.1325,
+          "baselineMedianTurn": 2,
+          "patchedMedianTurn": 3,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 356,
+          "patchedWinsA": 316,
+          "baselineWinRate": 0.89,
+          "patchedWinRate": 0.79,
+          "delta": -0.1,
+          "deltaLower95": -0.1325,
+          "deltaUpper95": -0.07,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 3,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 200,
+          "patchedWinsA": 200,
+          "baselineWinRate": 0.5,
+          "patchedWinRate": 0.5,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "74.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "40.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "35.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "70.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "79.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "50.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "74.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "40.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "35.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "70.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "79.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "50.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Sensitivity split from frozen handoff; fails 5/8 checks under both gates; export blocked."
+    },
+    {
+      "id": "failed-refund-1-20001-20200",
+      "label": "Failed Candidate: coinRefund 2 -> 1 on Retune (seeds 20001-20200)",
+      "category": "failed_candidate",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 20001,
+      "endSeed": 20200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-refund-1",
+        "title": "Reduce Tide Ledger Coin Refund (coinRefund: 2 -> 1)",
+        "rationale": "Smaller refund nerf retaining bonus trigger draw (valid-but-insufficient failure case).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "coinRefund",
+            "from": 2,
+            "to": 1
+          }
+        ]
+      },
+      "baselineSpreadPp": 60.25,
+      "patchedSpreadPp": 45.625,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 721,
+          "appearances": 800,
+          "mean": 0.90125,
+          "lower95": 0.87375,
+          "upper95": 0.92625,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 240,
+          "appearances": 800,
+          "mean": 0.3,
+          "lower95": 0.26,
+          "upper95": 0.3425,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 239,
+          "appearances": 800,
+          "mean": 0.29875,
+          "lower95": 0.26,
+          "upper95": 0.33875,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 629,
+          "appearances": 800,
+          "mean": 0.78625,
+          "lower95": 0.75,
+          "upper95": 0.81875,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 307,
+          "appearances": 800,
+          "mean": 0.38375,
+          "lower95": 0.3425,
+          "upper95": 0.425,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 264,
+          "appearances": 800,
+          "mean": 0.33,
+          "lower95": 0.29,
+          "upper95": 0.3725,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.115,
+          "lower95": -0.14,
+          "upper95": -0.09,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.08375,
+          "lower95": 0.06375,
+          "upper95": 0.10375,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.03125,
+          "lower95": 0.015,
+          "upper95": 0.04625,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 356,
+          "patchedWinsA": 289,
+          "baselineWinRate": 0.89,
+          "patchedWinRate": 0.7225,
+          "delta": -0.1675,
+          "deltaLower95": -0.2075,
+          "deltaUpper95": -0.13,
+          "baselineMedianTurn": 2,
+          "patchedMedianTurn": 3,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 365,
+          "patchedWinsA": 340,
+          "baselineWinRate": 0.9125,
+          "patchedWinRate": 0.85,
+          "delta": -0.0625,
+          "deltaLower95": -0.095,
+          "deltaUpper95": -0.0375,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 3,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 196,
+          "patchedWinsA": 196,
+          "baselineWinRate": 0.49,
+          "patchedWinRate": 0.49,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "78.625%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "38.375%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "33.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "72.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "85.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "78.625%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "38.375%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "33.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "72.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "85.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Sensitivity split from frozen handoff; fails 5/8 checks under both gates; export blocked."
+    },
+    {
+      "id": "failed-refund-0-10001-10100",
+      "label": "Failed Candidate (Over-Nerf): coinRefund 2 -> 0 (seeds 10001-10100, unit test split)",
+      "category": "failed_candidate",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "diagnostic_subset",
+      "startSeed": 10001,
+      "endSeed": 10100,
+      "pairCount": 100,
+      "matchesPerArm": 600,
+      "appearancesPerGuildPerArm": 400,
+      "matchesPerMatchupPerArm": 200,
+      "patch": {
+        "patchId": "patch-tide-ledger-refund-0",
+        "title": "Remove Tide Ledger Coin Refund (coinRefund: 2 -> 0)",
+        "rationale": "Harsh refund removal retaining bonus draw (over-nerf failure case).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "coinRefund",
+            "from": 2,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 61.5,
+      "patchedSpreadPp": 41.5,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 357,
+          "appearances": 400,
+          "mean": 0.8925,
+          "lower95": 0.855,
+          "upper95": 0.9275,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 132,
+          "appearances": 400,
+          "mean": 0.33,
+          "lower95": 0.2775,
+          "upper95": 0.385,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 111,
+          "appearances": 400,
+          "mean": 0.2775,
+          "lower95": 0.23,
+          "upper95": 0.3275,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 103,
+          "appearances": 400,
+          "mean": 0.2575,
+          "lower95": 0.21,
+          "upper95": 0.3075,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 269,
+          "appearances": 400,
+          "mean": 0.6725,
+          "lower95": 0.62,
+          "upper95": 0.7225,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 228,
+          "appearances": 400,
+          "mean": 0.57,
+          "lower95": 0.515,
+          "upper95": 0.6225,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.635,
+          "lower95": -0.685,
+          "upper95": -0.58,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.3425,
+          "lower95": 0.285,
+          "upper95": 0.4025,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.2925,
+          "lower95": 0.2375,
+          "upper95": 0.3475,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 200,
+          "baselineWinsA": 177,
+          "patchedWinsA": 40,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.2,
+          "delta": -0.685,
+          "deltaLower95": -0.755,
+          "deltaUpper95": -0.615,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 200,
+          "baselineWinsA": 180,
+          "patchedWinsA": 63,
+          "baselineWinRate": 0.9,
+          "patchedWinRate": 0.315,
+          "delta": -0.585,
+          "deltaLower95": -0.665,
+          "deltaUpper95": -0.51,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 200,
+          "baselineWinsA": 109,
+          "patchedWinsA": 109,
+          "baselineWinRate": 0.545,
+          "patchedWinRate": 0.545,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": false,
+        "passedCount": 4,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "25.750%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "67.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "57.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "20.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "31.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "25.750%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "67.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "57.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "20.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "31.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Over-nerf failure case exercised in game/tests/simulate.test.ts (100 pairs = 600 matches/arm); export blocked."
+    },
+    {
+      "id": "failed-refund-0-10001-10200",
+      "label": "Failed Candidate (Over-Nerf): coinRefund 2 -> 0 (seeds 10001-10200, full 200 pairs)",
+      "category": "failed_candidate",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 10001,
+      "endSeed": 10200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-refund-0",
+        "title": "Remove Tide Ledger Coin Refund (coinRefund: 2 -> 0)",
+        "rationale": "Harsh refund removal retaining bonus draw (over-nerf failure case).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "coinRefund",
+            "from": 2,
+            "to": 0
+          }
+        ]
+      },
+      "baselineSpreadPp": 57.875,
+      "patchedSpreadPp": 45.125,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 698,
+          "appearances": 800,
+          "mean": 0.8725,
+          "lower95": 0.84375,
+          "upper95": 0.9,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 267,
+          "appearances": 800,
+          "mean": 0.33375,
+          "lower95": 0.2925,
+          "upper95": 0.37375,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 235,
+          "appearances": 800,
+          "mean": 0.29375,
+          "lower95": 0.25625,
+          "upper95": 0.3325,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 184,
+          "appearances": 800,
+          "mean": 0.23,
+          "lower95": 0.19625,
+          "upper95": 0.26375,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 545,
+          "appearances": 800,
+          "mean": 0.68125,
+          "lower95": 0.645,
+          "upper95": 0.7175,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 471,
+          "appearances": 800,
+          "mean": 0.58875,
+          "lower95": 0.55125,
+          "upper95": 0.62625,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.6425,
+          "lower95": -0.6775,
+          "upper95": -0.605,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.3475,
+          "lower95": 0.30625,
+          "upper95": 0.39375,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.295,
+          "lower95": 0.2575,
+          "upper95": 0.3375,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 344,
+          "patchedWinsA": 66,
+          "baselineWinRate": 0.86,
+          "patchedWinRate": 0.165,
+          "delta": -0.695,
+          "deltaLower95": -0.7475,
+          "deltaUpper95": -0.6425,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 354,
+          "patchedWinsA": 118,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.295,
+          "delta": -0.59,
+          "deltaLower95": -0.6425,
+          "deltaUpper95": -0.5375,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 211,
+          "patchedWinsA": 211,
+          "baselineWinRate": 0.5275,
+          "patchedWinRate": 0.5275,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "23.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "68.125%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "58.875%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "16.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "29.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 3,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "archetype_wr_smuggler",
+          "archetype_wr_merchant",
+          "archetype_wr_dockwarden",
+          "matchup_wr_smuggler_vs_merchant",
+          "matchup_wr_smuggler_vs_dockwarden"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": false,
+            "observed": "23.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": false,
+            "observed": "68.125%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": false,
+            "observed": "58.875%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "16.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": false,
+            "observed": "29.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "Full 200-pair check of coinRefund 2 -> 0 (1,200 matches/arm); fails both archived and current gates; export blocked."
+    }
+  ],
+  "alternateCapSensitivity": [
+    {
+      "id": "alt-cap-1-1001-1200",
+      "label": "Alternate Cap (triggersPerTurn 3 -> 1) on Exploration (seeds 1001-1200)",
+      "category": "alternate_cap_regression",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 1001,
+      "endSeed": 1200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-cap-1",
+        "title": "Cap Tide Ledger Triggers Per Turn (triggersPerTurn: 3 -> 1)",
+        "rationale": "Alternate single-number cap experiment (preserved strictly as alternate/regression, distinct from draw 1 -> 0).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "triggersPerTurn",
+            "from": 3,
+            "to": 1
+          }
+        ]
+      },
+      "baselineSpreadPp": 58,
+      "patchedSpreadPp": 4.125,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 708,
+          "appearances": 800,
+          "mean": 0.885,
+          "lower95": 0.86,
+          "upper95": 0.91125,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 248,
+          "appearances": 800,
+          "mean": 0.31,
+          "lower95": 0.27125,
+          "upper95": 0.35,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 244,
+          "appearances": 800,
+          "mean": 0.305,
+          "lower95": 0.26875,
+          "upper95": 0.3425,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 386,
+          "appearances": 800,
+          "mean": 0.4825,
+          "lower95": 0.445,
+          "upper95": 0.52375,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 419,
+          "appearances": 800,
+          "mean": 0.52375,
+          "lower95": 0.4875,
+          "upper95": 0.565,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 395,
+          "appearances": 800,
+          "mean": 0.49375,
+          "lower95": 0.455,
+          "upper95": 0.53125,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.4025,
+          "lower95": -0.44125,
+          "upper95": -0.36625,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.21375,
+          "lower95": 0.18125,
+          "upper95": 0.25,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.18875,
+          "lower95": 0.1575,
+          "upper95": 0.21875,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 352,
+          "patchedWinsA": 181,
+          "baselineWinRate": 0.88,
+          "patchedWinRate": 0.4525,
+          "delta": -0.4275,
+          "deltaLower95": -0.48,
+          "deltaUpper95": -0.3725,
+          "baselineMedianTurn": 2,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 356,
+          "patchedWinsA": 205,
+          "baselineWinRate": 0.89,
+          "patchedWinRate": 0.5125,
+          "delta": -0.3775,
+          "deltaLower95": -0.425,
+          "deltaUpper95": -0.33,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 200,
+          "patchedWinsA": 200,
+          "baselineWinRate": 0.5,
+          "patchedWinRate": 0.5,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.375%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "49.375%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "45.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "51.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "50.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.375%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "49.375%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "45.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "51.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "50.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "ALTERNATE ONLY (distinct from draw 1 -> 0). Preserved as a separate direct-simulator sensitivity split on seeds 1001-1200."
+    },
+    {
+      "id": "alt-cap-1-10001-10200",
+      "label": "Alternate Cap (triggersPerTurn 3 -> 1) on Disjoint Validation (seeds 10001-10200)",
+      "category": "alternate_cap_regression",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 10001,
+      "endSeed": 10200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-cap-1",
+        "title": "Cap Tide Ledger Triggers Per Turn (triggersPerTurn: 3 -> 1)",
+        "rationale": "Alternate single-number cap experiment (preserved strictly as alternate/regression, distinct from draw 1 -> 0).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "triggersPerTurn",
+            "from": 3,
+            "to": 1
+          }
+        ]
+      },
+      "baselineSpreadPp": 57.875,
+      "patchedSpreadPp": 6.125,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 698,
+          "appearances": 800,
+          "mean": 0.8725,
+          "lower95": 0.84375,
+          "upper95": 0.9,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 267,
+          "appearances": 800,
+          "mean": 0.33375,
+          "lower95": 0.2925,
+          "upper95": 0.37375,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 235,
+          "appearances": 800,
+          "mean": 0.29375,
+          "lower95": 0.25625,
+          "upper95": 0.3325,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 385,
+          "appearances": 800,
+          "mean": 0.48125,
+          "lower95": 0.44,
+          "upper95": 0.52,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 432,
+          "appearances": 800,
+          "mean": 0.54,
+          "lower95": 0.5,
+          "upper95": 0.57875,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 383,
+          "appearances": 800,
+          "mean": 0.47875,
+          "lower95": 0.44,
+          "upper95": 0.5175,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.39125,
+          "lower95": -0.4275,
+          "upper95": -0.35625,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.20625,
+          "lower95": 0.175,
+          "upper95": 0.24,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.185,
+          "lower95": 0.15625,
+          "upper95": 0.21625,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 344,
+          "patchedWinsA": 179,
+          "baselineWinRate": 0.86,
+          "patchedWinRate": 0.4475,
+          "delta": -0.4125,
+          "deltaLower95": -0.4675,
+          "deltaUpper95": -0.3625,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 354,
+          "patchedWinsA": 206,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.515,
+          "delta": -0.37,
+          "deltaLower95": -0.4175,
+          "deltaUpper95": -0.325,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 211,
+          "patchedWinsA": 211,
+          "baselineWinRate": 0.5275,
+          "patchedWinRate": 0.5275,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.125%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "54.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.875%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "44.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "51.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": false,
+        "passedCount": 7,
+        "totalChecks": 8,
+        "exportAllowed": false,
+        "failedCheckIds": [
+          "matchup_wr_smuggler_vs_merchant"
+        ],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.125%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "54.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "47.875%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": false,
+            "observed": "44.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "51.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "52.75%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "ALTERNATE ONLY. Passed archived 42-58%/36-64% gate (8/8), fails current 45-55% gate (7/8; Smuggler vs Merchant = 44.75%) as asserted in game/tests/simulate.test.ts."
+    },
+    {
+      "id": "alt-cap-1-10001-10100",
+      "label": "Alternate Cap (triggersPerTurn 3 -> 1) on Validation-100 (seeds 10001-10100)",
+      "category": "alternate_cap_regression",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "diagnostic_subset",
+      "startSeed": 10001,
+      "endSeed": 10100,
+      "pairCount": 100,
+      "matchesPerArm": 600,
+      "appearancesPerGuildPerArm": 400,
+      "matchesPerMatchupPerArm": 200,
+      "patch": {
+        "patchId": "patch-tide-ledger-cap-1",
+        "title": "Cap Tide Ledger Triggers Per Turn (triggersPerTurn: 3 -> 1)",
+        "rationale": "Alternate single-number cap experiment (preserved strictly as alternate/regression, distinct from draw 1 -> 0).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "triggersPerTurn",
+            "from": 3,
+            "to": 1
+          }
+        ]
+      },
+      "baselineSpreadPp": 61.5,
+      "patchedSpreadPp": 6.5,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 357,
+          "appearances": 400,
+          "mean": 0.8925,
+          "lower95": 0.855,
+          "upper95": 0.9275,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 132,
+          "appearances": 400,
+          "mean": 0.33,
+          "lower95": 0.2775,
+          "upper95": 0.385,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 111,
+          "appearances": 400,
+          "mean": 0.2775,
+          "lower95": 0.23,
+          "upper95": 0.3275,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 209,
+          "appearances": 400,
+          "mean": 0.5225,
+          "lower95": 0.4675,
+          "upper95": 0.57,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 208,
+          "appearances": 400,
+          "mean": 0.52,
+          "lower95": 0.47,
+          "upper95": 0.575,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 183,
+          "appearances": 400,
+          "mean": 0.4575,
+          "lower95": 0.4075,
+          "upper95": 0.51,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.37,
+          "lower95": -0.42,
+          "upper95": -0.3175,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.19,
+          "lower95": 0.1475,
+          "upper95": 0.235,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.18,
+          "lower95": 0.1425,
+          "upper95": 0.225,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 200,
+          "baselineWinsA": 177,
+          "patchedWinsA": 101,
+          "baselineWinRate": 0.885,
+          "patchedWinRate": 0.505,
+          "delta": -0.38,
+          "deltaLower95": -0.465,
+          "deltaUpper95": -0.31,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 200,
+          "baselineWinsA": 180,
+          "patchedWinsA": 108,
+          "baselineWinRate": 0.9,
+          "patchedWinRate": 0.54,
+          "delta": -0.36,
+          "deltaLower95": -0.43,
+          "deltaUpper95": -0.29,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 200,
+          "baselineWinsA": 109,
+          "patchedWinsA": 109,
+          "baselineWinRate": 0.545,
+          "patchedWinRate": 0.545,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.250%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.000%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "45.750%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "50.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.50%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.250%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "52.000%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "45.750%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "50.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.50%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "ALTERNATE ONLY. 100-pair sensitivity subset of 10001-10200 (not an independent cohort)."
+    },
+    {
+      "id": "alt-cap-1-20001-20200",
+      "label": "Alternate Cap (triggersPerTurn 3 -> 1) on Disjoint Retune (seeds 20001-20200)",
+      "category": "alternate_cap_regression",
+      "evidenceType": "direct_simulator_sensitivity",
+      "freshness": "historical_split",
+      "startSeed": 20001,
+      "endSeed": 20200,
+      "pairCount": 200,
+      "matchesPerArm": 1200,
+      "appearancesPerGuildPerArm": 800,
+      "matchesPerMatchupPerArm": 400,
+      "patch": {
+        "patchId": "patch-tide-ledger-cap-1",
+        "title": "Cap Tide Ledger Triggers Per Turn (triggersPerTurn: 3 -> 1)",
+        "rationale": "Alternate single-number cap experiment (preserved strictly as alternate/regression, distinct from draw 1 -> 0).",
+        "edits": [
+          {
+            "cardId": "tide_ledger",
+            "field": "triggersPerTurn",
+            "from": 3,
+            "to": 1
+          }
+        ]
+      },
+      "baselineSpreadPp": 60.25,
+      "patchedSpreadPp": 3.125,
+      "baselineStalemateRate": 0,
+      "patchedStalemateRate": 0,
+      "baselineGuilds": {
+        "smuggler": {
+          "wins": 721,
+          "appearances": 800,
+          "mean": 0.90125,
+          "lower95": 0.87375,
+          "upper95": 0.92625,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 240,
+          "appearances": 800,
+          "mean": 0.3,
+          "lower95": 0.26,
+          "upper95": 0.3425,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 239,
+          "appearances": 800,
+          "mean": 0.29875,
+          "lower95": 0.26,
+          "upper95": 0.33875,
+          "resamples": 1000
+        }
+      },
+      "patchedGuilds": {
+        "smuggler": {
+          "wins": 413,
+          "appearances": 800,
+          "mean": 0.51625,
+          "lower95": 0.4775,
+          "upper95": 0.5575,
+          "resamples": 1000
+        },
+        "merchant": {
+          "wins": 399,
+          "appearances": 800,
+          "mean": 0.49875,
+          "lower95": 0.46,
+          "upper95": 0.54,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "wins": 388,
+          "appearances": 800,
+          "mean": 0.485,
+          "lower95": 0.44625,
+          "upper95": 0.52625,
+          "resamples": 1000
+        }
+      },
+      "guildDeltas": {
+        "smuggler": {
+          "mean": -0.385,
+          "lower95": -0.41875,
+          "upper95": -0.34875,
+          "resamples": 1000
+        },
+        "merchant": {
+          "mean": 0.19875,
+          "lower95": 0.1675,
+          "upper95": 0.2325,
+          "resamples": 1000
+        },
+        "dockwarden": {
+          "mean": 0.18625,
+          "lower95": 0.15625,
+          "upper95": 0.22,
+          "resamples": 1000
+        }
+      },
+      "matchups": [
+        {
+          "deckA": "smuggler",
+          "deckB": "merchant",
+          "gamesPerArm": 400,
+          "baselineWinsA": 356,
+          "patchedWinsA": 197,
+          "baselineWinRate": 0.89,
+          "patchedWinRate": 0.4925,
+          "delta": -0.3975,
+          "deltaLower95": -0.445,
+          "deltaUpper95": -0.345,
+          "baselineMedianTurn": 2,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "smuggler",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 365,
+          "patchedWinsA": 216,
+          "baselineWinRate": 0.9125,
+          "patchedWinRate": 0.54,
+          "delta": -0.3725,
+          "deltaLower95": -0.4275,
+          "deltaUpper95": -0.32,
+          "baselineMedianTurn": 3,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        },
+        {
+          "deckA": "merchant",
+          "deckB": "dockwarden",
+          "gamesPerArm": 400,
+          "baselineWinsA": 196,
+          "patchedWinsA": 196,
+          "baselineWinRate": 0.49,
+          "patchedWinRate": 0.49,
+          "delta": 0,
+          "deltaLower95": 0,
+          "deltaUpper95": 0,
+          "baselineMedianTurn": 4,
+          "patchedMedianTurn": 4,
+          "baselineStalemateRate": 0,
+          "patchedStalemateRate": 0
+        }
+      ],
+      "archivedGate": {
+        "policyName": "archived_42_58_guild_36_64_matchup",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "51.625%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "49.875%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.500%",
+            "threshold": "42%-58%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "49.25%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "36%-64%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "currentGate": {
+        "policyName": "current_45_55_all_guilds_and_matchups",
+        "passed": true,
+        "passedCount": 8,
+        "totalChecks": 8,
+        "exportAllowed": true,
+        "failedCheckIds": [],
+        "checks": [
+          {
+            "id": "archetype_wr_smuggler",
+            "label": "smuggler overall win rate (bot policy)",
+            "passed": true,
+            "observed": "51.625%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_merchant",
+            "label": "merchant overall win rate (bot policy)",
+            "passed": true,
+            "observed": "49.875%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "archetype_wr_dockwarden",
+            "label": "dockwarden overall win rate (bot policy)",
+            "passed": true,
+            "observed": "48.500%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_merchant",
+            "label": "smuggler vs merchant win rate",
+            "passed": true,
+            "observed": "49.25%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_smuggler_vs_dockwarden",
+            "label": "smuggler vs dockwarden win rate",
+            "passed": true,
+            "observed": "54.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "matchup_wr_merchant_vs_dockwarden",
+            "label": "merchant vs dockwarden win rate",
+            "passed": true,
+            "observed": "49.00%",
+            "threshold": "45%-55%"
+          },
+          {
+            "id": "stalemate_cap",
+            "label": "Overall turn-cap stalemate rate",
+            "passed": true,
+            "observed": "0.0%",
+            "threshold": "<= 25%"
+          },
+          {
+            "id": "stalemate_increase",
+            "label": "Stalemate rate increase vs baseline",
+            "passed": true,
+            "observed": "+0.0%",
+            "threshold": "<= +8%"
+          }
+        ]
+      },
+      "note": "ALTERNATE ONLY. Passes both archived and current 45-55% gates on 20001-20200 (8/8) as asserted in game/tests/simulate.test.ts; never combined with draw 1 -> 0."
+    }
+  ],
+  "deniedAndUnmeasured": {
+    "programmaticPatchDenials": [
+      {
+        "id": "denied-out-of-bounds-multi-card",
+        "label": "Out-of-bounds multi-card rewrite (recorded-replay.json Case A)",
+        "allowed": false,
+        "decision": "denied",
+        "simulationsRun": 0,
+        "violations": [
+          "Tide Ledger.cost=0 violates guardrail bounds [1..5].",
+          "Bribe Dockmaster.cargo=5 violates guardrail bounds [0..4].",
+          "Patch touches 3 unique cards; policy allows at most 2."
+        ]
+      },
+      {
+        "id": "denied-zero-cost-live-s3",
+        "label": "Zero-cost Tide Ledger (live diagnostic Session 3 / patch.test.ts)",
+        "allowed": false,
+        "decision": "denied",
+        "simulationsRun": 0,
+        "violations": [
+          "Tide Ledger.cost=0 violates guardrail bounds [1..5]."
+        ]
+      },
+      {
+        "id": "denied-engine-field-on-action",
+        "label": "Engine-only field coinRefund on Action card Night Skiff (patch.test.ts)",
+        "allowed": false,
+        "decision": "denied",
+        "simulationsRun": 0,
+        "violations": [
+          "Night Skiff is an action card; \"coinRefund\" is editable on engines only."
+        ]
+      },
+      {
+        "id": "denied-stale-from-value",
+        "label": "Stale from-value mismatch (triggersPerTurn 2 -> 1 when actual is 3)",
+        "allowed": false,
+        "decision": "denied",
+        "simulationsRun": 0,
+        "violations": [
+          "Tide Ledger.triggersPerTurn expected current value 3, but patch declared from=2."
+        ]
+      }
+    ],
+    "studyGuardrailChecks": {
+      "trialRaceOutOfBoundsPace30Denied": true,
+      "onTargetStudyAbstains": true,
+      "insufficientAllMissingNullStudyAbstains": true,
+      "observedSourceHarborNoTrustedSimulator": true,
+      "arenaDuelOutOfBoundsStrike20Denied": true,
+      "observedSourceArenaNoTrustedSimulator": true
+    },
+    "explicitDriverDenialsCount": 2,
+    "explicitLegacySession2CostDenial": "tide_ledger.cost: 2 -> 3 paused for approval and denied by automated test driver (0 validation simulations run).",
+    "hypothesisOnlyImportedCount": 3
+  },
+  "portabilityStudies": {
+    "trialRace": {
+      "gameId": "trial-race",
+      "rulesVersion": "baseline",
+      "objective": "mean race finish time in seconds (preserved separately from win/loss studies)",
+      "targetSeconds": [
+        50,
+        54
+      ],
+      "discovery1to200": {
+        "courses": 200,
+        "missing": 0,
+        "baselineMeanSeconds": 65.002411
+      },
+      "holdout30001to30200": {
+        "edit": "pace: 8 -> 10",
+        "coursesPerArm": 200,
+        "beforeSeconds": 64.986134,
+        "afterSeconds": 51.988907,
+        "passed": true
+      },
+      "holdout30201to30400": {
+        "edit": "pace: 8 -> 10",
+        "coursesPerArm": 200,
+        "beforeSeconds": 65.021986,
+        "afterSeconds": 52.017589,
+        "passed": true
+      }
+    },
+    "importedSyntheticLogs": {
+      "file": "examples/duration-study.json",
+      "gameId": "cinder-run",
+      "rulesVersion": "0.1.0",
+      "studyDigest": "adcf71850da0dac3b7903d89f705d73eef9ca8c74da4249172f443abd9114494",
+      "targetGroup": "standard",
+      "targetRangeSeconds": [
+        180,
+        210
+      ],
+      "totalRows": 15,
+      "targetGroupFiniteRows": 12,
+      "targetGroupMissingNullRows": 1,
+      "otherGroupRows": 2,
+      "measuredMeanSeconds": 238,
+      "trustedSimulatorAvailable": false,
+      "outcomeState": "hypothesis-only",
+      "note": "Missing (null) observation is counted separately from 0. Without a trusted simulator, approving wave_count 8 -> 7 records a hypothesis only, with no causal claim."
+    },
+    "nonCardWinLossProof": {
+      "status": "verified",
+      "trustedSimulatorDemo": {
+        "gameId": "arena-duel",
+        "rulesVersion": "1.0.0",
+        "studyDigest": "19aa1fd51f19ce320fcc62b038eba70f3772da4f5eaaa7eb0966be5f2f406d30",
+        "genreAndMechanics": "Deterministic 1v1 tactical skirmish (Vanguard vs Ranger, initiative-swapped matched worlds, zero cards/decks/economy; local source-registered adapter, not a universal simulator or second public game).",
+        "targetGroup": "vanguard",
+        "targetRange": [
+          0.45,
+          0.55
+        ],
+        "discovery1to200": {
+          "seeds": [
+            1,
+            200
+          ],
+          "duels": 400,
+          "vanguardWins": 358,
+          "vanguardWinRate": 0.895,
+          "missing": 0,
+          "totalRows": 800
+        },
+        "liveEveHoldout30001to30200": {
+          "evidenceClass": "live_eve_session",
+          "driver": "automated test driver, not a human",
+          "liveWritePerformed": false,
+          "seeds": [
+            30001,
+            30200
+          ],
+          "reservationSlot": 0,
+          "edit": "vanguard.strike_damage: 12 -> 10",
+          "duelsPerArm": 400,
+          "vanguardWinsBefore": 347,
+          "vanguardRateBefore": 0.8675,
+          "vanguardWinsAfter": 195,
+          "vanguardRateAfter": 0.4875,
+          "rangerRateBefore": 0.1325,
+          "rangerRateAfter": 0.5125,
+          "pairedShiftPp": -38,
+          "passed": true,
+          "outcomeState": "validated"
+        },
+        "directServiceSensitivityChecks": [
+          {
+            "evidenceClass": "direct_service_sensitivity_test",
+            "label": "Insufficient nerf (strike_damage 12 -> 11)",
+            "seeds": [
+              30201,
+              30400
+            ],
+            "duelsPerArm": 400,
+            "vanguardWinsBefore": 359,
+            "vanguardRateBefore": 0.8975,
+            "vanguardWinsAfter": 293,
+            "vanguardRateAfter": 0.7325,
+            "passed": false
+          },
+          {
+            "evidenceClass": "direct_service_sensitivity_test",
+            "label": "Over-nerf (strike_damage 12 -> 9)",
+            "seeds": [
+              30401,
+              30600
+            ],
+            "duelsPerArm": 400,
+            "vanguardWinsBefore": 357,
+            "vanguardRateBefore": 0.8925,
+            "vanguardWinsAfter": 88,
+            "vanguardRateAfter": 0.22,
+            "passed": false
+          },
+          {
+            "evidenceClass": "direct_service_sensitivity_test",
+            "label": "Secondary tunable insufficient (vanguard.armor 2 -> 1)",
+            "seeds": [
+              30401,
+              30600
+            ],
+            "duelsPerArm": 400,
+            "vanguardWinsBefore": 357,
+            "vanguardRateBefore": 0.8925,
+            "vanguardWinsAfter": 304,
+            "vanguardRateAfter": 0.76,
+            "passed": false
+          }
+        ]
+      },
+      "syntheticLogsOnlyContrast": {
+        "file": "examples/win-loss-logs-only.json",
+        "gameId": "bastion-skirmish",
+        "rulesVersion": "0.4.0",
+        "studyDigest": "c8315d173e568236de48931e1142e6ac9b6bc4e0746b6dbaf40025c8157c4564",
+        "sourceFlag": "observed",
+        "syntheticDataCaveat": "Synthetic logs-only example marked source='observed' to test historical-only handling; not real human playtest data.",
+        "targetGroup": "striker",
+        "targetRange": [
+          0.45,
+          0.55
+        ],
+        "totalRows": 27,
+        "targetGroupFiniteRows": 24,
+        "targetGroupFiniteWins": 18,
+        "targetGroupWinRate": 0.75,
+        "targetGroupMissingNullRows": 1,
+        "otherGroupRows": 2,
+        "proposedEdit": "striker.base_damage: 18 -> 16",
+        "trustedSimulatorAvailable": false,
+        "outcomeState": "hypothesis-only",
+        "trial": null,
+        "note": "Supplying win/loss logs alone does not create a simulator. Approving striker.base_damage 18 -> 16 records a hypothesis only (trial: null, zero holdouts reserved)."
+      },
+      "limitsNote": "Arena Duel verifies that the same eve inspect -> approval -> matched-holdout workflow transfers to a non-card win/loss game when a deterministic source-registered simulator exists. It does not imply an untested universal simulator or human play balance."
+    }
+  },
+  "frozenVsRecomputedBoundary": {
+    "recomputedFromLocalSource": [
+      "Frozen Harbor Guild v1.0.0 core SHA-256 and archived sample export SHA-256s",
+      "All 2 Harbor discovery cohorts, 4 primary draw-0 batches, 4 extra draw-0 splits, 5 failed refund candidates, 4 alternate-cap splits, and 4 programmatic patch denials",
+      "Trial Race discovery & 2 matched holdouts (30001-30200, 30201-30400), Arena Duel discovery, matched holdout (30001-30200) & 3 direct service sensitivity checks, and both synthetic log-only fixtures (examples/duration-study.json, examples/win-loss-logs-only.json)",
+      "Study digests, holdout scopeDigests, and numeric before/after/missing cross-checks against the frozen live receipts (exact for Harbor, Arena Duel, Cinder Run, and Bastion Skirmish; within 1e-5 s for 6-decimal Trial Race receipts)",
+      "Markdown table cell consistency & hygiene checks for README.md and docs/balance-record.md in --verify mode"
+    ],
+    "frozenLocalLoopbackProvenance": [
+      "Redacted session ID prefixes, approval receipt digests, driver/decision logs, denied-session records, legacy 3-session diagnostic summary, and holdout reservation UTC timestamps in reservationLedger (stored locally in gitignored .eve / .playtestforge-data/holdouts/ and not re-executable from a clean checkout without a local model server)"
+    ]
+  },
+  "reservationLedger": {
+    "provenanceClass": "frozen_local_holdout_ledger",
+    "verificationBoundary": "Slot timestamps and reservation history are frozen provenance transcribed from local .playtestforge-data/holdouts/ (which is gitignored and does not travel in a clean checkout). Scope digests and current study digests are recomputed and cross-checked by scripts/reproduce-balance-record.ts --verify.",
+    "scopes": [
+      {
+        "gameId": "harbor-guild",
+        "rulesVersion": "1.0.0",
+        "scopeDigest": "45de04138921adb441e3e26976bca141052bc396515d109c759bf1ff6cdb1d45",
+        "note": "Scoped to (harbor-guild, 1.0.0) so updating the policy digest (a9cd1bd4... -> 68c06b11...) advanced to slot 2 without resetting or reusing earlier seeds.",
+        "slots": [
+          {
+            "slot": 0,
+            "studyDigest": "a9cd1bd4f5bab913a3bb13da9f90fcc089dc5b7f231848eef2d7448a67e01cc3",
+            "policyAtTime": "archived_42_58_guild_36_64_matchup",
+            "startSeed": 30001,
+            "endSeed": 30200,
+            "reservedAtUtc": "2026-12-09T21:58:03.567Z"
+          },
+          {
+            "slot": 1,
+            "studyDigest": "a9cd1bd4f5bab913a3bb13da9f90fcc089dc5b7f231848eef2d7448a67e01cc3",
+            "policyAtTime": "archived_42_58_guild_36_64_matchup",
+            "startSeed": 30201,
+            "endSeed": 30400,
+            "reservedAtUtc": "2026-12-09T22:07:07.521Z"
+          },
+          {
+            "slot": 2,
+            "studyDigest": "68c06b11e077408a504c0a4b64f215419d6d5c11e866871883dbe1fa1447aa1f",
+            "policyAtTime": "current_45_55_all_guilds_and_matchups",
+            "startSeed": 30401,
+            "endSeed": 30600,
+            "reservedAtUtc": "2026-12-09T22:26:57.002Z"
+          }
+        ]
+      },
+      {
+        "gameId": "trial-race",
+        "rulesVersion": "baseline",
+        "scopeDigest": "195d261da69ee1b72ce210740b5eeb267f40a0d39778e15cd43b30ee55596bbc",
+        "note": "Isolated from Harbor Guild and Arena Duel holdouts by sha256(['trial-race', 'baseline']).",
+        "slots": [
+          {
+            "slot": 0,
+            "studyDigest": "735240e5749dd7634e1da7b8f94f2283947b94fa59be217a267de354ec43a540",
+            "policyAtTime": "duration_target_50_54_seconds",
+            "startSeed": 30001,
+            "endSeed": 30200,
+            "reservedAtUtc": "2026-12-09T21:56:12.087Z"
+          },
+          {
+            "slot": 1,
+            "studyDigest": "735240e5749dd7634e1da7b8f94f2283947b94fa59be217a267de354ec43a540",
+            "policyAtTime": "duration_target_50_54_seconds",
+            "startSeed": 30201,
+            "endSeed": 30400,
+            "reservedAtUtc": "2026-12-09T22:08:24.974Z"
+          }
+        ]
+      },
+      {
+        "gameId": "arena-duel",
+        "rulesVersion": "1.0.0",
+        "scopeDigest": "5bdd3c5688da7e453d366d5484848f6af5d0093ad90dc8f2d90d6c729646fabc",
+        "note": "Isolated from Harbor Guild and Trial Race holdouts by sha256(['arena-duel', '1.0.0']).",
+        "slots": [
+          {
+            "slot": 0,
+            "studyDigest": "19aa1fd51f19ce320fcc62b038eba70f3772da4f5eaaa7eb0966be5f2f406d30",
+            "policyAtTime": "non_card_win_rate_45_55_both_sides",
+            "startSeed": 30001,
+            "endSeed": 30200,
+            "reservedAtUtc": "2026-12-09T22:58:19.735Z"
+          }
+        ]
+      }
+    ]
+  },
+  "redactedLiveReceipts": [
+    {
+      "id": "live-harbor-current-policy-30401-30600",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "harbor-guild",
+      "rulesVersion": "1.0.0",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9EEGN...[redacted]",
+      "decision": "approve",
+      "studyDigest": "68c06b11e077408a504c0a4b64f215419d6d5c11e866871883dbe1fa1447aa1f",
+      "receiptDigest": "efa5afa57c239f4a0f447035e02f97b54824a30d95828dc14fee8e8534f83287",
+      "reservationSlot": 2,
+      "holdoutSeeds": [
+        30401,
+        30600
+      ],
+      "editSummary": "tide_ledger.draw: 1 -> 0",
+      "targetRange": [
+        0.45,
+        0.55
+      ],
+      "targetUnit": "fraction",
+      "outcomeState": "validated",
+      "beforeMean": 0.89875,
+      "afterMean": 0.5275,
+      "sampleCountPerArm": 1200,
+      "targetGroupSampleCountPerArm": 800,
+      "missingCount": 0,
+      "passedAtTimeOfRun": true,
+      "recheckedCurrentPolicyPassed": true,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): fresh holdout under current 45-55% policy (8/8 checks passed; 1,200 total matches/arm, 800 Smuggler appearances/arm). Same-seed deterministic replay reproduces all 6 rates exactly; replay is not a fifth batch. Live baseline kept unchanged."
+    },
+    {
+      "id": "live-harbor-older-gate-30001-30200",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "harbor-guild",
+      "rulesVersion": "1.0.0",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9ECYT...[redacted]",
+      "decision": "approve",
+      "studyDigest": "a9cd1bd4f5bab913a3bb13da9f90fcc089dc5b7f231848eef2d7448a67e01cc3",
+      "receiptDigest": "d4c57fd6c1273fa0f9d09fb541c6aacd523ec469f3be1c973727f93e2485706d",
+      "reservationSlot": 0,
+      "holdoutSeeds": [
+        30001,
+        30200
+      ],
+      "editSummary": "tide_ledger.draw: 1 -> 0",
+      "targetRange": [
+        0.42,
+        0.58
+      ],
+      "targetUnit": "fraction",
+      "outcomeState": "validated",
+      "beforeMean": 0.87875,
+      "afterMean": 0.46375,
+      "sampleCountPerArm": 1200,
+      "targetGroupSampleCountPerArm": 800,
+      "missingCount": 0,
+      "passedAtTimeOfRun": true,
+      "recheckedCurrentPolicyPassed": false,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): passed archived 42-58% / 36-64% gate at time of run (1,200 total matches/arm, 800 Smuggler appearances/arm); fails current 45-55% gate on recheck (7/8 checks passed; gate failed on Smuggler vs Merchant = 43.50%)."
+    },
+    {
+      "id": "live-harbor-older-gate-30201-30400",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "harbor-guild",
+      "rulesVersion": "1.0.0",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9EDBX...[redacted]",
+      "decision": "approve",
+      "studyDigest": "a9cd1bd4f5bab913a3bb13da9f90fcc089dc5b7f231848eef2d7448a67e01cc3",
+      "receiptDigest": "869e0b486264268a82e694ccdc2a9518e0c64963c356be889811b2a7fff7ab48",
+      "reservationSlot": 1,
+      "holdoutSeeds": [
+        30201,
+        30400
+      ],
+      "editSummary": "tide_ledger.draw: 1 -> 0",
+      "targetRange": [
+        0.42,
+        0.58
+      ],
+      "targetUnit": "fraction",
+      "outcomeState": "failed",
+      "beforeMean": 0.8725,
+      "afterMean": 0.37375,
+      "sampleCountPerArm": 1200,
+      "targetGroupSampleCountPerArm": 800,
+      "missingCount": 0,
+      "passedAtTimeOfRun": false,
+      "recheckedCurrentPolicyPassed": false,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): failed even the archived 42-58% gate (6/8 passed; Smuggler 37.375%) and fails 5/8 checks under the current 45-55% gate (3/8 passed; gate failed)."
+    },
+    {
+      "id": "live-race-30001-30200",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "trial-race",
+      "rulesVersion": "baseline",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9ECTA...[redacted]",
+      "decision": "approve",
+      "studyDigest": "735240e5749dd7634e1da7b8f94f2283947b94fa59be217a267de354ec43a540",
+      "receiptDigest": "84bae2e512203883fe06ebd21a36b9fee5ff91eb5f27133f7845b75bf8278eea",
+      "reservationSlot": 0,
+      "holdoutSeeds": [
+        30001,
+        30200
+      ],
+      "editSummary": "pace: 8 -> 10",
+      "targetRange": [
+        50,
+        54
+      ],
+      "targetUnit": "seconds",
+      "outcomeState": "validated",
+      "beforeMean": 64.986134,
+      "afterMean": 51.988907,
+      "sampleCountPerArm": 200,
+      "targetGroupSampleCountPerArm": 200,
+      "missingCount": 0,
+      "passedAtTimeOfRun": true,
+      "recheckedCurrentPolicyPassed": true,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): separate duration objective preserved independently of win/loss studies (200 matched ~520m deterministic courses/arm; 6-decimal receipt means match live float output within 1e-5 s)."
+    },
+    {
+      "id": "live-race-30201-30400",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "trial-race",
+      "rulesVersion": "baseline",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9EDHW...[redacted]",
+      "decision": "approve",
+      "studyDigest": "735240e5749dd7634e1da7b8f94f2283947b94fa59be217a267de354ec43a540",
+      "receiptDigest": "11fee37f3cae794eede1bd36428592179cce70a182a1e6caf00b121c9cb689f4",
+      "reservationSlot": 1,
+      "holdoutSeeds": [
+        30201,
+        30400
+      ],
+      "editSummary": "pace: 8 -> 10",
+      "targetRange": [
+        50,
+        54
+      ],
+      "targetUnit": "seconds",
+      "outcomeState": "validated",
+      "beforeMean": 65.021986,
+      "afterMean": 52.017589,
+      "sampleCountPerArm": 200,
+      "targetGroupSampleCountPerArm": 200,
+      "missingCount": 0,
+      "passedAtTimeOfRun": true,
+      "recheckedCurrentPolicyPassed": true,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): enriched approval prompt check on fresh race holdout 30201-30400 (200 matched courses/arm; 6-decimal receipt means match live float output within 1e-5 s)."
+    },
+    {
+      "id": "live-race-denied-1",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "trial-race",
+      "rulesVersion": "baseline",
+      "driver": "automated test driver (prescribed edit payload and supplied denial, not a human)",
+      "sessionIdRedacted": "session_01M9ED1S...[redacted]",
+      "decision": "deny",
+      "studyDigest": "735240e5749dd7634e1da7b8f94f2283947b94fa59be217a267de354ec43a540",
+      "receiptDigest": null,
+      "reservationSlot": null,
+      "holdoutSeeds": null,
+      "editSummary": "pace: 8 -> 10",
+      "targetRange": [
+        50,
+        54
+      ],
+      "targetUnit": "seconds",
+      "outcomeState": "denied",
+      "beforeMean": null,
+      "afterMean": null,
+      "sampleCountPerArm": null,
+      "targetGroupSampleCountPerArm": null,
+      "missingCount": 0,
+      "passedAtTimeOfRun": null,
+      "recheckedCurrentPolicyPassed": null,
+      "note": "Controlled integration run (driver prescribed edit payload and denied): explicit denial in new session; zero trial executed even though same edit was approved in another session."
+    },
+    {
+      "id": "live-race-denied-2",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "trial-race",
+      "rulesVersion": "baseline",
+      "driver": "automated test driver (prescribed edit payload and supplied denial, not a human)",
+      "sessionIdRedacted": "session_01M9EDMJ...[redacted]",
+      "decision": "deny",
+      "studyDigest": "735240e5749dd7634e1da7b8f94f2283947b94fa59be217a267de354ec43a540",
+      "receiptDigest": null,
+      "reservationSlot": null,
+      "holdoutSeeds": null,
+      "editSummary": "pace: 8 -> 10",
+      "targetRange": [
+        50,
+        54
+      ],
+      "targetUnit": "seconds",
+      "outcomeState": "denied",
+      "beforeMean": null,
+      "afterMean": null,
+      "sampleCountPerArm": null,
+      "targetGroupSampleCountPerArm": null,
+      "missingCount": 0,
+      "passedAtTimeOfRun": null,
+      "recheckedCurrentPolicyPassed": null,
+      "note": "Controlled integration run (driver prescribed edit payload and denied): enriched prompt denial check; zero holdout reserved, trial=null."
+    },
+    {
+      "id": "live-import-cinder-run-1",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "cinder-run",
+      "rulesVersion": "0.1.0",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9ED3D...[redacted]",
+      "decision": "approve",
+      "studyDigest": "adcf71850da0dac3b7903d89f705d73eef9ca8c74da4249172f443abd9114494",
+      "receiptDigest": "c0fe131cd0fa396e13d57ad6cac4f2281cdbc358e23dde047f637e5434e558d3",
+      "reservationSlot": null,
+      "holdoutSeeds": null,
+      "editSummary": "wave_count: 8 -> 7",
+      "targetRange": [
+        180,
+        210
+      ],
+      "targetUnit": "s",
+      "outcomeState": "hypothesis-only",
+      "beforeMean": 238,
+      "afterMean": null,
+      "sampleCountPerArm": null,
+      "targetGroupSampleCountPerArm": null,
+      "missingCount": 1,
+      "passedAtTimeOfRun": null,
+      "recheckedCurrentPolicyPassed": null,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): imported synthetic duration logs from examples/duration-study.json (12 finite standard rows, 1 null missing, 2 blitz rows = 15 total). No trusted simulator registered; trial=null, hypothesis recorded only."
+    },
+    {
+      "id": "live-import-cinder-run-2",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "cinder-run",
+      "rulesVersion": "0.1.0",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9EDPF...[redacted]",
+      "decision": "approve",
+      "studyDigest": "adcf71850da0dac3b7903d89f705d73eef9ca8c74da4249172f443abd9114494",
+      "receiptDigest": "e79bc9178cb591788f7ea1cbf555873d6e6e65a5f4dca97b934019c53c53fcd1",
+      "reservationSlot": null,
+      "holdoutSeeds": null,
+      "editSummary": "wave_count: 8 -> 7",
+      "targetRange": [
+        180,
+        210
+      ],
+      "targetUnit": "s",
+      "outcomeState": "hypothesis-only",
+      "beforeMean": 238,
+      "afterMean": null,
+      "sampleCountPerArm": null,
+      "targetGroupSampleCountPerArm": null,
+      "missingCount": 1,
+      "passedAtTimeOfRun": null,
+      "recheckedCurrentPolicyPassed": null,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): enriched prompt import check confirming hypothesis-only state and 1 null missing row reported separately from 0."
+    },
+    {
+      "id": "live-legacy-diagnostic-3-sessions",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/diagnose-live-local.ts",
+      "payloadMode": "unconstrained_model_choice_with_driver_approval",
+      "gameId": "harbor-guild",
+      "rulesVersion": "1.0.0",
+      "driver": "automated test driver (unconstrained model edit selection in S1; driver supplied approve/deny decisions, not a human)",
+      "sessionIdRedacted": "3 loopback sessions [redacted]",
+      "decision": "approve",
+      "studyDigest": null,
+      "receiptDigest": null,
+      "reservationSlot": null,
+      "holdoutSeeds": [
+        10001,
+        10050
+      ],
+      "editSummary": "S1: tide_ledger.draw 1->0 (model-chosen, approved, 50-pair diagnostic); S2: tide_ledger.cost 2->3 (driver denied); S3: tide_ledger.cost 2->0 (programmatic denial, 0 prompts)",
+      "targetRange": [
+        0.42,
+        0.58
+      ],
+      "targetUnit": "fraction",
+      "outcomeState": "local_diagnostic_complete",
+      "beforeMean": null,
+      "afterMean": null,
+      "sampleCountPerArm": 300,
+      "targetGroupSampleCountPerArm": 200,
+      "missingCount": 0,
+      "passedAtTimeOfRun": true,
+      "recheckedCurrentPolicyPassed": null,
+      "note": "Earlier 3-session loopback diagnostic on legacy Harbor tools (S1 allowed unconstrained model selection of a single-number edit; 50-pair diagnostic artifact, 300 total matches/arm = 200 Smuggler appearances/arm, not a 200-pair benchmark or release PDF)."
+    },
+    {
+      "id": "live-arena-duel-30001-30200",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "arena-duel",
+      "rulesVersion": "1.0.0",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9EGAC...[redacted]",
+      "decision": "approve",
+      "studyDigest": "19aa1fd51f19ce320fcc62b038eba70f3772da4f5eaaa7eb0966be5f2f406d30",
+      "receiptDigest": "b644dcdd103c88a72bcbd1d6769aa7fa0caed92a04c2760daa4e2ad54d0693ee",
+      "reservationSlot": 0,
+      "holdoutSeeds": [
+        30001,
+        30200
+      ],
+      "editSummary": "vanguard.strike_damage: 12 -> 10",
+      "targetRange": [
+        0.45,
+        0.55
+      ],
+      "targetUnit": "fraction",
+      "outcomeState": "validated",
+      "beforeMean": 0.8675,
+      "afterMean": 0.4875,
+      "sampleCountPerArm": 400,
+      "targetGroupSampleCountPerArm": 400,
+      "missingCount": 0,
+      "passedAtTimeOfRun": true,
+      "recheckedCurrentPolicyPassed": true,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): local source-registered non-card 1v1 combat simulator (zero cards/decks/economy), 200 fresh initiative-swapped seeds 30001-30200 (400 duels/arm), Vanguard 86.75% (347/400) -> 48.75% (195/400), Ranger 13.25% -> 51.25%. Simulated model, zero live writes."
+    },
+    {
+      "id": "live-import-bastion-skirmish-logs",
+      "provenanceClass": "frozen_local_loopback_receipt",
+      "localHarnessRef": "scripts/check-live-study.ts",
+      "payloadMode": "driver_prescribed_and_decided",
+      "gameId": "bastion-skirmish",
+      "rulesVersion": "0.4.0",
+      "driver": "automated test driver (prescribed edit payload and supplied approval, not a human)",
+      "sessionIdRedacted": "session_01M9EGGK...[redacted]",
+      "decision": "approve",
+      "studyDigest": "c8315d173e568236de48931e1142e6ac9b6bc4e0746b6dbaf40025c8157c4564",
+      "receiptDigest": "416d647193af0a7105c8f0fbda6b0772eb9a150814d507b3ab5f060b41f634e8",
+      "reservationSlot": null,
+      "holdoutSeeds": null,
+      "editSummary": "striker.base_damage: 18 -> 16",
+      "targetRange": [
+        0.45,
+        0.55
+      ],
+      "targetUnit": "fraction",
+      "outcomeState": "hypothesis-only",
+      "beforeMean": 0.75,
+      "afterMean": null,
+      "sampleCountPerArm": null,
+      "targetGroupSampleCountPerArm": null,
+      "missingCount": 1,
+      "passedAtTimeOfRun": null,
+      "recheckedCurrentPolicyPassed": null,
+      "note": "Controlled integration run (driver prescribed edit payload and approved): synthetic logs-only non-card win/loss import from examples/win-loss-logs-only.json marked observed (18/24 finite striker wins = 75.00%, 1 null missing row, 2 warden rows = 27 total; not real human playtest data). No trusted simulator registered; trial=null, hypothesis-only."
+    }
+  ]
+}

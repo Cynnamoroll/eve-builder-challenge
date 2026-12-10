@@ -9,3 +9,14 @@ node_modules
 dist
 .DS_Store
 *.tsbuildinfo
+
+# Next.js & PlaytestForge local runtime data
+.next/
+.playtestforge-data/
+.playtestforge-artifacts/
+out/
+
+# Python bytecode & local model caches
+__pycache__/
+*.py[cod]
+*.gguf

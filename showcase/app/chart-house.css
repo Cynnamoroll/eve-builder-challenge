@@ -1,0 +1,858 @@
+@scope (.chart-room) {
+:scope {
+    --harbor-abyss: #07111b;
+    --harbor-deep: #0c1a29;
+    --harbor-ink: #112233;
+    --lantern-glow: rgba(218, 164, 84, 0.16);
+    --lantern-soft: rgba(218, 164, 84, 0.08);
+
+    --brass-bright: #e6c684;
+    --brass: #c7a059;
+    --brass-muted: rgba(199, 160, 89, 0.42);
+    --brass-hairline: rgba(199, 160, 89, 0.24);
+
+    --oxblood-light: #521a21;
+    --oxblood: #3d1217;
+    --oxblood-deep: #290b0f;
+    --oxblood-spine: #22080c;
+
+    --ivory-bright: #f6eedc;
+    --ivory: #efe4cd;
+    --ivory-aged: #e4d5b8;
+    --ivory-edge: #cfc0a2;
+
+    --ink-on-ivory: #142230;
+    --ink-muted: #32404d;
+    --ink-rule: rgba(40, 68, 92, 0.15);
+    --oxblood-rule: rgba(126, 36, 42, 0.36);
+
+    --serif-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Baskerville, Georgia, serif;
+    --serif-body: Charter, "Bitstream Charter", Georgia, Cambria, "Times New Roman", serif;
+    --sans-label: "Optima", "Gill Sans", "Trebuchet MS", system-ui, -apple-system, sans-serif;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+
+
+  :scope {
+    margin: 0;
+    min-height: 100svh;
+    font-family: var(--serif-body);
+    background-color: var(--harbor-abyss);
+    color: var(--ivory-bright);
+    position: relative;
+    overflow-x: clip;
+  }
+
+  /* Authentic sea painting backdrop sculpted by lantern light and harbor ink */
+  .harbor-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-color: var(--harbor-abyss);
+    background-image:
+      radial-gradient(ellipse 52% 48% at 22% 16%, var(--lantern-glow) 0%, transparent 70%),
+      radial-gradient(ellipse 46% 52% at 62% 58%, var(--lantern-soft) 0%, transparent 72%),
+      linear-gradient(
+        106deg,
+        rgba(6, 15, 24, 0.92) 0%,
+        rgba(8, 18, 29, 0.80) 36%,
+        rgba(10, 22, 35, 0.44) 68%,
+        rgba(7, 16, 26, 0.72) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(6, 14, 23, 0.48) 0%,
+        rgba(8, 18, 28, 0.30) 34%,
+        rgba(6, 14, 23, 0.78) 78%,
+        rgba(5, 11, 18, 0.94) 100%
+      ),
+      url("/art/arena-playmat-1440.webp");
+    background-size: cover;
+    background-position: center 32%;
+    background-repeat: no-repeat;
+  }
+
+  /* Subtle salt & copperplate grain */
+  .harbor-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.055;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+    background-size: 180px 180px;
+  }
+
+  /* Engraved thin brass chart border framing the one-screen room */
+  .room-frame {
+    position: fixed;
+    inset: 16px;
+    z-index: 1;
+    pointer-events: none;
+    border: 1px solid var(--brass-hairline);
+  }
+
+  .room-frame::before,
+  .room-frame::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    pointer-events: none;
+  }
+
+  .room-frame::before {
+    border: 1px solid rgba(199, 160, 89, 0.10);
+  }
+
+  .room-frame::after {
+    inset: -1px;
+    background:
+      linear-gradient(var(--brass), var(--brass)) top left / 14px 1px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) top left / 1px 14px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) top right / 14px 1px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) top right / 1px 14px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom left / 14px 1px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom left / 1px 14px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom right / 14px 1px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) bottom right / 1px 14px no-repeat;
+    opacity: 0.7;
+  }
+
+  /* Main one-screen composition container */
+  .chart-house {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1320px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: clamp(24px, 3.2vw, 40px) clamp(24px, 4.4vw, 60px) clamp(26px, 3.2vw, 40px);
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+
+  /* Editorial masthead */
+  .masthead {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: clamp(18px, 2.4vw, 28px);
+    position: relative;
+  }
+
+  .masthead::after {
+    content: "";
+    display: block;
+    width: 100%;
+    height: 1px;
+    margin-top: clamp(16px, 2vw, 22px);
+    background: linear-gradient(
+      90deg,
+      rgba(199, 160, 89, 0.56) 0%,
+      rgba(199, 160, 89, 0.24) 48%,
+      rgba(199, 160, 89, 0.04) 100%
+    );
+  }
+
+  .top-nav {
+    margin: 0 0 12px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 2px;
+    font-family: var(--sans-label);
+    font-size: 0.84rem;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--brass-bright);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(230, 198, 132, 0.32);
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .back-link:hover {
+    color: var(--ivory-bright);
+    border-bottom-color: var(--ivory-bright);
+  }
+
+  .back-link:focus-visible {
+    outline: 2px solid var(--brass-bright);
+    outline-offset: 5px;
+    border-radius: 1px;
+  }
+
+  .back-link svg {
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+
+  .back-link:hover svg {
+    transform: translateX(-3px);
+  }
+
+  .room-title {
+    margin: 0;
+    font-family: var(--serif-display);
+    font-weight: 500;
+    font-size: clamp(2.35rem, 4.7vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.014em;
+    color: var(--ivory-bright);
+    text-shadow: 0 3px 22px rgba(4, 10, 17, 0.72);
+  }
+
+  .room-intro {
+    margin: 12px 0 0;
+    max-width: 56ch;
+    font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+    line-height: 1.54;
+    color: #ded4c1;
+    text-shadow: 0 1px 12px rgba(4, 10, 17, 0.85);
+  }
+
+  /* Printer's desk stage holding two distinct tactile objects */
+  .desk {
+    align-self: center;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1.52fr) minmax(0, 0.96fr);
+    gap: clamp(28px, 4vw, 60px);
+    align-items: start;
+    padding: clamp(6px, 1vw, 12px) 0;
+    position: relative;
+  }
+
+  /* Subtle brass scoring line across the desk surface uniting the two objects */
+  .desk::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 48%;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(199, 160, 89, 0.16) 14%,
+      rgba(199, 160, 89, 0.22) 86%,
+      transparent 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* =====================================================================
+     OBJECT 1: OXBLOOD ILLUSTRATED DECK FOLIO + NARROW PEEKING PROOF SHEET
+     ===================================================================== */
+  .folio-assembly {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 174px;
+    align-items: stretch;
+  }
+
+  .folio-cover {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    min-height: 432px;
+    padding: 34px 36px 34px 56px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 26px;
+    color: var(--ivory-bright);
+    border-radius: 2px 3px 3px 2px;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(255, 240, 220, 0.022) 0px,
+        rgba(255, 240, 220, 0.022) 1px,
+        transparent 1px,
+        transparent 4px
+      ),
+      repeating-linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.06) 0px,
+        rgba(0, 0, 0, 0.06) 1px,
+        transparent 1px,
+        transparent 5px
+      ),
+      radial-gradient(ellipse 85% 75% at 18% 12%, rgba(128, 42, 48, 0.42) 0%, transparent 66%),
+      linear-gradient(158deg, var(--oxblood-light) 0%, var(--oxblood) 48%, var(--oxblood-deep) 100%);
+    box-shadow:
+      inset 1px 1px 0 rgba(235, 194, 128, 0.24),
+      inset -1px 0 0 rgba(18, 4, 6, 0.65),
+      inset 0 -2px 0 rgba(16, 4, 6, 0.55),
+      10px 0 22px -4px rgba(10, 4, 6, 0.62),
+      0 26px 48px -12px rgba(2, 6, 13, 0.78);
+  }
+
+  /* Left cloth-bound spine groove */
+  .folio-cover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 24px;
+    border-radius: 2px 0 0 2px;
+    background: linear-gradient(
+      90deg,
+      var(--oxblood-spine) 0%,
+      #340e13 42%,
+      #1a0508 66%,
+      rgba(220, 174, 102, 0.24) 76%,
+      rgba(78, 24, 30, 0.35) 88%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Thin brass foil scoring frame blind-stamped into the oxblood board */
+  .folio-cover::after {
+    content: "";
+    position: absolute;
+    inset: 14px 14px 14px 34px;
+    border: 1px solid rgba(206, 166, 96, 0.44);
+    box-shadow:
+      inset 0 0 0 4px transparent,
+      inset 0 0 0 5px rgba(206, 166, 96, 0.14);
+    pointer-events: none;
+  }
+
+  .folio-head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .format-stamp {
+    font-family: var(--sans-label);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .format-stamp--brass {
+    color: var(--brass-bright);
+    padding: 3px 9px 3px 10px;
+    border: 1px solid rgba(230, 198, 132, 0.48);
+    background: rgba(24, 6, 9, 0.34);
+  }
+
+  .folio-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(206, 166, 96, 0.48), rgba(206, 166, 96, 0.08));
+  }
+
+  .folio-body {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .object-title {
+    margin: 0;
+    font-family: var(--serif-display);
+    font-weight: 500;
+    font-size: clamp(1.55rem, 2.2vw, 2.15rem);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+
+  .object-title--folio {
+    color: var(--ivory-bright);
+  }
+
+  .object-copy {
+    margin: 0;
+    font-size: clamp(0.93rem, 1.05vw, 1.02rem);
+    line-height: 1.55;
+  }
+
+  .object-copy--folio {
+    color: #e6d7be;
+    max-width: 34ch;
+  }
+
+  .folio-foot {
+    position: relative;
+    z-index: 1;
+    padding-top: 16px;
+    border-top: 1px solid rgba(206, 166, 96, 0.24);
+  }
+
+  /* Tactile brass press-plate download link for the PDF folio */
+  :scope .download-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 48px;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-family: var(--sans-label);
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  :scope .download-link svg {
+    flex-shrink: 0;
+    transition: transform 180ms ease;
+  }
+
+  :scope .download-link:hover svg {
+    transform: translateY(2px);
+  }
+
+  :scope .download-link--folio {
+    color: #1c090b;
+    background: linear-gradient(180deg, #e5c37c 0%, #cca255 100%);
+    border: 1px solid #f0d79c;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 230, 0.55),
+      0 6px 18px rgba(14, 3, 5, 0.45);
+  }
+
+  :scope .download-link--folio:hover {
+    background: linear-gradient(180deg, #eed293 0%, #d8b065 100%);
+    border-color: #faf0d2;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 238, 0.65),
+      0 10px 22px rgba(14, 3, 5, 0.52);
+  }
+
+  :scope .download-link--folio:active {
+    transform: translateY(0);
+  }
+
+  :scope .download-link--folio:focus-visible {
+    outline: 2px solid var(--ivory-bright);
+    outline-offset: 4px;
+  }
+
+  /* Narrow peeking illustrated proof sheet tucked inside the oxblood cover */
+  .proof-sheet {
+    position: relative;
+    z-index: 1;
+    margin: 14px 0 14px -2px;
+    padding: 14px 14px 14px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    border-radius: 0 2px 2px 0;
+    background:
+      linear-gradient(
+        90deg,
+        #b8aa8d 0%,
+        #e5d8bd 11%,
+        #f3ebd8 30%,
+        #eee3cb 92%,
+        #e0d2b4 100%
+      );
+    box-shadow:
+      inset 0 1px 0 rgba(255, 251, 240, 0.72),
+      inset -1px 0 0 rgba(120, 98, 66, 0.22),
+      3px 4px 0 -1px #d7c9ac,
+      12px 22px 36px -8px rgba(2, 6, 13, 0.72);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Subtle printer's crop marks on outer corners of the ivory proof sheet */
+  .proof-sheet::before,
+  .proof-sheet::after {
+    content: "";
+    position: absolute;
+    right: 6px;
+    width: 9px;
+    height: 9px;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .proof-sheet::before {
+    top: 6px;
+    border-top: 1px solid #3c2f24;
+    border-right: 1px solid #3c2f24;
+  }
+
+  .proof-sheet::after {
+    bottom: 6px;
+    border-bottom: 1px solid #3c2f24;
+    border-right: 1px solid #3c2f24;
+  }
+
+  .folio-assembly:hover .proof-sheet,
+  .folio-assembly:focus-within .proof-sheet {
+    transform: translateX(6px);
+  }
+
+  .card-plate {
+    margin: 0;
+    padding: 3px;
+    background: #fbf6ea;
+    border: 1px solid rgba(58, 43, 30, 0.24);
+    box-shadow: 0 3px 8px rgba(28, 18, 10, 0.18);
+  }
+
+  .card-plate img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 192px;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* =====================================================================
+     OBJECT 2: WARM IVORY RULED MATCH LEDGER
+     ===================================================================== */
+  .ledger {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    margin-top: 40px;
+    margin-right: 8px;
+    padding: 30px 32px 32px 54px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 392px;
+    color: var(--ink-on-ivory);
+    border-radius: 1px 2px 2px 1px;
+    transform: rotate(0.45deg);
+    background:
+      repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 27px,
+        var(--ink-rule) 27px,
+        var(--ink-rule) 28px
+      ) 0 88px / 100% calc(100% - 88px) no-repeat,
+      radial-gradient(ellipse 90% 70% at 15% 10%, rgba(255, 250, 238, 0.65) 0%, transparent 68%),
+      linear-gradient(166deg, var(--ivory-bright) 0%, var(--ivory) 55%, var(--ivory-aged) 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 253, 245, 0.85),
+      inset 0 0 0 1px rgba(108, 86, 56, 0.22),
+      4px 4px 0 -1px #ddd0b4,
+      4px 4px 0 0 rgba(16, 26, 36, 0.34),
+      8px 8px 0 -1px #cbbba0,
+      8px 8px 0 0 rgba(16, 26, 36, 0.24),
+      0 26px 48px -10px rgba(2, 6, 13, 0.72);
+  }
+
+  /* Double vertical oxblood accounting margin rule */
+  .ledger::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 28px;
+    width: 4px;
+    border-left: 1px solid var(--oxblood-rule);
+    border-right: 1px solid var(--oxblood-rule);
+    pointer-events: none;
+  }
+
+  /* Subtle brass register ticks in the upper-right and lower-right corners */
+  .ledger::after {
+    content: "";
+    position: absolute;
+    inset: 10px 10px 10px 38px;
+    background:
+      linear-gradient(rgba(126, 36, 42, 0.34), rgba(126, 36, 42, 0.34)) top right / 10px 1px no-repeat,
+      linear-gradient(rgba(126, 36, 42, 0.34), rgba(126, 36, 42, 0.34)) top right / 1px 10px no-repeat,
+      linear-gradient(rgba(126, 36, 42, 0.34), rgba(126, 36, 42, 0.34)) bottom right / 10px 1px no-repeat,
+      linear-gradient(rgba(126, 36, 42, 0.34), rgba(126, 36, 42, 0.34)) bottom right / 1px 10px no-repeat;
+    pointer-events: none;
+  }
+
+  .ledger-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    border-bottom: 3px double rgba(32, 52, 72, 0.34);
+  }
+
+  .format-stamp--ink {
+    color: #6d1d23;
+    padding: 3px 9px 3px 10px;
+    border: 1px solid rgba(109, 29, 35, 0.42);
+    background: rgba(109, 29, 35, 0.06);
+  }
+
+  .ledger-rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(40, 68, 92, 0.32), rgba(40, 68, 92, 0.06));
+  }
+
+  .ledger-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .object-title--ledger {
+    color: var(--ink-on-ivory);
+  }
+
+  .object-copy--ledger {
+    color: var(--ink-muted);
+    max-width: 30ch;
+  }
+
+  .ledger-foot {
+    padding-top: 16px;
+    border-top: 1px solid rgba(32, 52, 72, 0.24);
+  }
+
+  /* Crisp harbor-ink download link for the CSV ledger */
+  :scope .download-link--ledger {
+    color: var(--ivory-bright);
+    background: linear-gradient(180deg, #172b3e 0%, #0f1e2c 100%);
+    border: 1px solid #0b1620;
+    box-shadow:
+      inset 0 0 0 1px rgba(199, 160, 89, 0.36),
+      0 6px 16px rgba(16, 26, 36, 0.24);
+  }
+
+  :scope .download-link--ledger:hover {
+    background: linear-gradient(180deg, #213c56 0%, #162a3d 100%);
+    color: #fffaf0;
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 0 0 1px rgba(230, 198, 132, 0.56),
+      0 10px 20px rgba(16, 26, 36, 0.30);
+  }
+
+  :scope .download-link--ledger:active {
+    transform: translateY(0);
+  }
+
+  :scope .download-link--ledger:focus-visible {
+    outline: 2px solid #751f26;
+    outline-offset: 4px;
+  }
+
+  /* =====================================================================
+     RESPONSIVE BREAKPOINTS (TABLET & 399x802 MOBILE)
+     ===================================================================== */
+  @media (max-width: 1020px) {
+    .desk {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+      align-self: start;
+    }
+
+    .desk::before {
+      display: none;
+    }
+
+    .folio-assembly {
+      max-width: 720px;
+    }
+
+    .ledger {
+      margin-top: 0;
+      margin-right: 8px;
+      max-width: 560px;
+      min-height: 0;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .room-frame {
+      inset: 8px;
+    }
+
+    .chart-house {
+      padding: 18px 16px 26px;
+    }
+
+    .masthead {
+      padding-bottom: 14px;
+    }
+
+    .masthead::after {
+      margin-top: 14px;
+    }
+
+    .top-nav {
+      margin-bottom: 8px;
+    }
+
+    .back-link {
+      font-size: 0.78rem;
+      letter-spacing: 0.09em;
+    }
+
+    .room-title {
+      font-size: clamp(2rem, 8.8vw, 2.35rem);
+      line-height: 1.02;
+    }
+
+    .room-intro {
+      margin-top: 8px;
+      font-size: 0.92rem;
+      line-height: 1.48;
+    }
+
+    .desk {
+      gap: 20px;
+      padding: 4px 0 0;
+    }
+
+    /* Keep the narrow peeking card proof sheet tucked neatly on the right at 399px */
+    .folio-assembly {
+      grid-template-columns: minmax(0, 1fr) 104px;
+    }
+
+    .folio-cover {
+      min-height: 0;
+      padding: 20px 18px 20px 28px;
+      gap: 16px;
+    }
+
+    .folio-cover::before {
+      width: 14px;
+    }
+
+    .folio-cover::after {
+      inset: 9px 9px 9px 20px;
+    }
+
+    .proof-sheet {
+      margin: 10px 0 10px -2px;
+      padding: 8px 8px 8px 11px;
+      gap: 8px;
+    }
+
+    .folio-assembly:hover .proof-sheet,
+    .folio-assembly:focus-within .proof-sheet {
+      transform: none;
+    }
+
+    .card-plate {
+      padding: 2px;
+    }
+
+    .card-plate img {
+      max-height: 118px;
+    }
+
+    .object-title {
+      font-size: 1.35rem;
+    }
+
+    .object-copy {
+      font-size: 0.88rem;
+      line-height: 1.46;
+    }
+
+    .folio-foot,
+    .ledger-foot {
+      padding-top: 12px;
+    }
+
+    :scope .download-link {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .ledger {
+      margin-right: 6px;
+      padding: 20px 20px 22px 34px;
+      gap: 14px;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 24px,
+          var(--ink-rule) 24px,
+          var(--ink-rule) 25px
+        ) 0 68px / 100% calc(100% - 68px) no-repeat,
+        linear-gradient(166deg, var(--ivory-bright) 0%, var(--ivory) 55%, var(--ivory-aged) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 253, 245, 0.85),
+        inset 0 0 0 1px rgba(108, 86, 56, 0.22),
+        3px 3px 0 -1px #ddd0b4,
+        3px 3px 0 0 rgba(16, 26, 36, 0.34),
+        6px 6px 0 -1px #cbbba0,
+        6px 6px 0 0 rgba(16, 26, 36, 0.24),
+        0 18px 34px -8px rgba(2, 6, 13, 0.68);
+    }
+
+    .ledger::before {
+      left: 16px;
+    }
+
+    .ledger::after {
+      inset: 8px 8px 8px 24px;
+    }
+
+    .ledger-head {
+      padding-bottom: 10px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .back-link,
+    .back-link svg,
+    :scope .download-link,
+    :scope .download-link svg,
+    .proof-sheet {
+      transition: none;
+    }
+
+    .folio-assembly:hover .proof-sheet,
+    .folio-assembly:focus-within .proof-sheet,
+    :scope .download-link:hover,
+    :scope .download-link:hover svg,
+    .back-link:hover svg {
+      transform: none;
+    }
+  }
+:scope .back-link { background: transparent; border: 0; border-bottom: 1px solid var(--brass-muted); cursor: pointer; }
+}
+html body main.guild-room[data-room="exports"] { padding:0; }
+html body .guild-shell[data-room="exports"] > .guild-nav { position:absolute; top:20px; left:auto; right:clamp(22px,4vw,66px); width:auto; z-index:12; margin:0; }
+@media(max-width:600px){
+  html body .guild-shell[data-room="exports"] > .guild-nav { top:14px; left:16px; right:16px; width:auto; max-width:none; justify-content:space-between; }
+  html body .guild-shell[data-room="exports"] .guild-nav-status { display:inline-flex; }
+  html body .guild-shell[data-room="exports"] .chart-house { padding-top:66px; }
+}

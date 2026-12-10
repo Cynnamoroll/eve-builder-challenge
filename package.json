@@ -1,31 +1,49 @@
 {
   "name": "playtestforge",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "type": "module",
   "imports": {
     "#*": "./agent/*",
     "#evals/*": "./evals/*"
   },
   "scripts": {
-    "build": "eve build",
-    "deploy": "eve deploy",
-    "dev": "eve dev",
+    "dev": "next dev",
+    "dev:eve": "eve dev",
+    "dev:eve:headless": "eve dev --no-ui",
+    "build": "eve build && next build",
+    "build:eve": "eve build",
+    "build:web": "next build",
+    "start": "next start",
+    "deploy": "node -e \"console.error('BLOCKED: Root PlaytestForge lab is local-only and must never be deployed publicly. Use showcase/ for the read-only static showcase.'); process.exit(1)\"",
     "eval": "eve eval",
-    "start": "eve start",
-    "typecheck": "tsc"
+    "typecheck": "tsc --noEmit",
+    "capture:replay": "node scripts/capture-recorded-replay.ts"
   },
   "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.103",
+    "@ui-sdk/core": "^0.1.0-beta.24",
+    "@ui-sdk/react": "^0.1.0-beta.24",
+    "@vercel/blob": "^2.9.0",
     "@vercel/connect": "2.9.2",
+    "@vercel/oidc": "^5.0.2",
+    "@vgpu/wgsl": "^0.6.0",
     "ai": "^7.0.172",
     "eve": "^1.10.0",
+    "next": "^16.5.1",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vgpu": "^0.6.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "26.x",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
     "typescript": "7.0.2"
   },
   "engines": {
     "node": "26.x"
   }
-
 }

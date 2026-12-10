@@ -1,0 +1,33 @@
+/* A portrait and its cards form one station. Nothing in a quay floats over the channel. */
+.hq-quay {position:relative;z-index:3;min-width:0;background:linear-gradient(90deg,#172429dd,#392c22db 50%,#172429dd);color:#fff1d1}
+.hq-captain-line {position:relative;display:flex;gap:9px;align-items:center;justify-content:center;min-height:58px;max-width:750px;margin:auto;padding:2px 8px}
+.hq-manifest {flex:0 1 130px;display:grid;gap:1px;justify-items:end;text-align:right}
+.hq-manifest strong {font:700 15px/1.05 Georgia,serif}.hq-manifest small,.hq-stores span,.hq-backs b {font:700 9px/1.2 ui-monospace,monospace;color:#ecd2a2}
+.hq-manifest span {font:600 11px/1.2 system-ui,sans-serif;color:#f1e6d2}
+.hq-portrait {width:55px;height:58px;flex:none;padding:3px;border-radius:45% 45% 38% 38%;border:2px solid #d0ab68;background:linear-gradient(120deg,#eed18b,#623e24 45%,#c39a54);box-shadow:0 2px 5px #080c0dcc,inset 0 0 0 2px #53442d}
+.hq-portrait img {width:100%;height:100%;display:block;object-fit:cover;border:1px solid #3e3123;border-radius:inherit}
+.hq-stores {display:flex;align-items:center;gap:6px;min-width:62px}.hq-stores .hg-deck-back {width:24px;flex:none}.hq-stores b {font-size:11px}
+.hq-backs {position:relative;width:68px;height:36px}.hq-backs i {position:absolute;top:0;left:calc(var(--i)*6px);width:17px;height:23px;transform:rotate(calc((var(--i) - 2)*5deg));border-radius:2px;border:1px solid #ba9756;background:repeating-linear-gradient(45deg,#143438 0 3px,#285052 3px 4px);box-shadow:-1px 1px 1px #0008}.hq-backs b {position:absolute;bottom:0;left:4px;font-size:8px}
+.hq-far {border-bottom:1px solid #c0a36c80}.hq-near {border-top:1px solid #c0a36c80}
+.hq-channel {position:relative;z-index:3;min-height:clamp(178px,27vh,350px);display:grid;place-items:center;align-content:end;padding:8px;background:transparent;color:#fff4da}
+.hq-round {position:absolute;top:8px;left:12px;display:flex;gap:6px;align-items:center;color:#f7e9cb;text-shadow:0 1px 4px #000;font:700 10px/1.3 ui-monospace,monospace;letter-spacing:.06em}
+.hq-token-row {display:flex;align-items:end;justify-content:center;gap:12px}
+.hq-target {width:52px;height:51px;display:grid;align-items:end;justify-items:center}
+.hq-piece {display:inline-grid;justify-items:center;max-width:90px;gap:1px}
+.hq-piece-art {border:2px solid #ccad6e;box-shadow:inset 0 0 0 1px #3f3016,0 3px 4px #06151ba8;background:#1f3937;color:#edcea0;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;overflow:hidden}
+.hq-piece-art img {width:100%;height:100%;object-fit:cover}.hq-piece-name {width:max-content;max-width:84px;color:#fff1d7;background:#13272de8;border-radius:4px;padding:1px 4px;font:600 9px/1.15 system-ui,sans-serif;text-align:center}
+.hg-table:has(.hq-quay) {grid-template-rows:auto minmax(160px,1fr) auto}
+.hg-table .hq-near .hg-hand {width:fit-content;max-width:100%;margin:auto;padding:4px 8px 6px;gap:5px}
+.hg-table .hq-near .hg-slot {flex:0 0 clamp(142px,13.4cqw,168px)}
+.hg-table .hq-near .hg-inspect-card {white-space:normal}
+.hg-table .hq-near {background:linear-gradient(#262a24ec,#34291fee);padding-bottom:0}
+.hg-table .hq-near .hq-captain-line {min-height:47px;padding-block:0}.hg-table .hq-near .hq-portrait {height:55px;margin-top:-5px}
+.hg-table .hq-channel .pfm-burst-layer {position:absolute;inset:auto 0 5%;max-width:340px;height:110px;margin:auto;pointer-events:none}
+.hq-replay-content {position:relative;z-index:3;min-width:0;display:flex;flex-direction:column;justify-content:space-between;flex:1}
+.hq-replay-content .hq-channel {flex:1;min-height:215px}
+.hq-replay-board.ptf-arena-board {min-height:335px}
+.hq-chronicle {display:flex;align-items:center;flex-wrap:wrap;gap:5px;padding:7px 3px}
+.hq-chronicle>strong {font:700 11px system-ui,sans-serif;margin-right:4px}
+.hq-chronicle button {border:1px solid #98805a;color:#303429;background:#efe6d1;padding:5px 8px;border-radius:5px;font:600 12px/1.1 system-ui,sans-serif;cursor:pointer}
+.hq-chronicle button[aria-pressed=true] {color:#fff4d9;background:#19383a;border-color:#b49a67}
+@media(max-width:600px){.hq-channel {min-height:170px}.hq-captain-line {min-height:46px;gap:6px}.hq-portrait {width:43px;height:46px}.hq-manifest {flex:0 1 96px}.hq-near .hq-manifest {flex-basis:100px}.hq-stores {min-width:53px}.hq-backs {width:49px}.hq-round {font-size:9px}.hq-replay-content .hq-channel {min-height:200px}}
